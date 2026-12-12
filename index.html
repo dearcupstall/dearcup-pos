@@ -208,40 +208,6 @@
       background: #fff; border-radius: 16px; padding: 14px;
       max-width: 420px; width: 100%; max-height: 92vh; overflow-y: auto;
     }
-    /* Lebar penuh 58mm (384px), tinggi dinamis mengikuti jumlah item (1–5+ item) */
-    .struk-58 {
-      width: 384px;
-      height: auto;
-      background: #ffffff;
-      color: #000000;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.35;
-      padding: 10px 14px 14px;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: none;
-    }
-    .struk-logo-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 4px;
-      width: 100%;
-    }
-    .struk-logo-img {
-      display: block;
-      width: 168px;
-      max-width: 56%;
-      height: auto;
-      object-fit: contain;
-    }
-    .struk-center { text-align: center; }
-    .struk-bold { font-weight: 800; }
-    .struk-hr { border-top: 1.5px dashed #000000; margin: 6px 0; }
-    .struk-item { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 2.5px 0; }
-    .struk-footer-space { margin-top: 8px; padding-top: 2px; }
     .struk-hd-img {
       display: block;
       width: 100%;
@@ -268,7 +234,7 @@
   <header>
     <div>
       <div class="brand-title">DEAR CUP POS</div>
-      <div class="brand-sub">Web Kasir • Struk 58mm • Google Drive</div>
+      <div class="brand-sub">Web Kasir • Struk Super HD 58mm • Google Drive</div>
     </div>
     <div id="syncStatus" class="badge-sync">Mode Lokal (Siap)</div>
   </header>
@@ -317,7 +283,7 @@
           <span id="cartTotal">Rp0</span>
         </div>
 
-        <button class="btn-primary" onclick="submitOrder()">Simpan Order & Buat Struk</button>
+        <button class="btn-primary" onclick="submitOrder()">Simpan Order & Buat Struk Super HD</button>
       </div>
     </section>
 
@@ -446,15 +412,12 @@
 
   <div id="receiptModal" class="modal-bg hidden">
     <div class="modal-card">
-      <h2 style="margin-top:0;">Struk Thermal (58mm)</h2>
+      <h2 style="margin-top:0;">Struk Thermal Super HD (58mm)</h2>
       <div class="hint-box">
         Tekan &amp; tahan (<em>long-press</em>) gambar struk → pilih <strong>Share</strong> → ketuk <strong>Print Fast</strong>.
       </div>
       <div id="receiptImageContainer">
-        <div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk...</div>
-      </div>
-      <div style="position:fixed;left:-9999px;top:0;">
-        <div id="receiptPreview" class="struk-58"></div>
+        <div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk Super HD...</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-primary" style="flex:1;" onclick="shareOrDownloadReceiptImage()">Share / Save Image</button>
@@ -463,36 +426,11 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
   <script>
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz0VXikJ-aXIlw4wiFD3gNmQ-t78m-i2e79pMoBl5Yo14iAby3PBt0raKzh8kq5EHyL_g/exec';
     const STORAGE_KEY_GAS = 'dearcup_gas_url_v1';
     const STORAGE_KEY_MENUS = 'dearcup_menus_v1';
     const STORAGE_KEY_ORDERS = 'dearcup_orders_v1';
-
-    const DEAR_CUP_LOGO_SVG = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 155" class="struk-logo-img" aria-label="Dear Cup Logo" shape-rendering="geometricPrecision">
-        <rect width="420" height="155" fill="#ffffff"/>
-        <text x="26" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#000000" transform="rotate(-8 26 54)">D</text>
-        <text x="52" y="122" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#000000" transform="rotate(-5 52 122)">e</text>
-        <text x="82" y="84" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="700" fill="#000000" transform="rotate(-3 82 84)">a</text>
-        <text x="114" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#000000" transform="rotate(4 114 132)">r</text>
-        <g transform="translate(148, 36)">
-          <path d="M12,18 C25,5 68,2 88,18 C102,29 103,56 89,76 C77,92 48,96 24,87 C12,82 6,66 7,46 C8,31 7,23 12,18 Z" fill="#000000"/>
-          <path d="M96,42 C115,40 123,54 116,69 C110,80 96,81 88,75 L94,65 C100,69 107,67 109,60 C111,53 106,49 95,50 Z" fill="#000000"/>
-          <ellipse cx="52" cy="24" rx="27" ry="10" fill="#ffffff" transform="rotate(-10 52 24)"/>
-          <g transform="translate(53, 56)" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round">
-            <line x1="0" y1="-15" x2="0" y2="15"/>
-            <line x1="-15" y1="0" x2="15" y2="0"/>
-            <line x1="-11" y1="-11" x2="11" y2="11"/>
-            <line x1="-11" y1="11" x2="11" y2="-11"/>
-          </g>
-        </g>
-        <text x="278" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#000000" transform="rotate(6 278 66)">c</text>
-        <text x="292" y="124" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#000000" transform="rotate(4 292 124)">u</text>
-        <text x="334" y="88" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="700" fill="#000000" transform="rotate(10 334 88)">p</text>
-      </svg>
-    `;
 
     const DEFAULT_MENUS = [
       { id: 'B01', nama: 'Creamy Mood', kategori: 'Coffee Creamy', harga: 18000, status: 'tersedia' },
@@ -773,66 +711,211 @@
       }
     }
 
-    async function renderReceiptCanvas() {
-      if (typeof html2canvas !== 'function') return null;
-      const el = document.getElementById('receiptPreview');
-      const measuredHeight = Math.ceil(el.getBoundingClientRect().height || el.scrollHeight || 240);
-      return html2canvas(el, {
-        backgroundColor: '#ffffff',
-        scale: 1.5,
-        width: 384,
-        height: measuredHeight,
-        windowWidth: 384,
-        windowHeight: measuredHeight,
-        useCORS: true
-      });
-    }
-
-    function openReceiptModal(order) {
+    /* Render langsung ke Canvas Super HD (lebar 1152px = 3x dari 384px / 58mm) dengan proporsi presisi */
+    function buildSuperHdReceiptCanvas(order) {
+      const S = 3; // 3x resolusi HD (1152px lebar penuh 58mm)
+      const W = 384 * S;
+      const padX = 14 * S;
+      const innerW = W - padX * 2;
+      const items = order.items || [];
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
       const jamBersih = formatCleanTime(order.created_at);
       const canceled = isOrderCanceled(order);
       const custName = String(order.nama_customer || '').trim();
-      const itemsHtml = (order.items || []).map(it => `
-        <div class="struk-item">
-          <span>${it.qty}x ${it.nama}</span>
-          <span>${fmtRp(it.harga * it.qty)}</span>
-        </div>
-      `).join('');
 
-      document.getElementById('receiptPreview').innerHTML = `
-        <div class="struk-logo-wrap">${DEAR_CUP_LOGO_SVG}</div>
-        <div class="struk-center struk-bold" style="font-size:12.5px;">No: ${noBulan}</div>
-        <div class="struk-center" style="font-size:11.5px;">${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}</div>
-        ${custName ? `<div class="struk-center struk-bold" style="font-size:12.5px;margin-top:2px;">Customer: ${custName}</div>` : ''}
-        ${canceled ? `<div class="struk-center struk-bold" style="font-size:12.5px;margin-top:2px;">*** DIBATALKAN ***</div>` : ''}
-        <div class="struk-hr"></div>
-        ${itemsHtml}
-        ${order.catatan ? `<div style="font-size:11.5px;margin-top:4px;">Catatan: ${order.catatan}</div>` : ''}
-        <div class="struk-hr"></div>
-        <div class="struk-item struk-bold" style="font-size:15px;">
-          <span>TOTAL</span>
-          <span>${fmtRp(order.total)}</span>
-        </div>
-        <div class="struk-hr"></div>
-        <div class="struk-footer-space">
-          <div class="struk-center" style="font-size:12px;">Thank you for being part of us ♥︎</div>
-        </div>
-      `;
+      let h = 10 * S;
+      const logoW = 168 * S;
+      const logoH = Math.round(logoW * (155 / 420));
+      h += logoH + 5 * S;
+      h += 18 * S; // No: 000X
+      h += 17 * S; // Tanggal + jam + tipe
+      if (custName) h += 18 * S;
+      if (canceled) h += 18 * S;
+      h += 14 * S; // HR 1
+      h += Math.max(items.length, 1) * 21 * S;
+      if (order.catatan) h += 18 * S;
+      h += 14 * S; // HR 2
+      h += 24 * S; // TOTAL
+      h += 14 * S; // HR 3
+      h += 26 * S; // Footer + padding bawah
 
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, h);
+      ctx.fillStyle = '#000000';
+      ctx.strokeStyle = '#000000';
+      ctx.textBaseline = 'top';
+
+      let y = 10 * S;
+
+      // Logo Dear Cup (D a e r + cangkir bintang + c u p)
+      const lx = Math.round((W - logoW) / 2);
+      const scaleLogo = logoW / 420;
+      ctx.save();
+      ctx.translate(lx, y);
+      ctx.scale(scaleLogo, scaleLogo);
+      ctx.fillStyle = '#000000';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 3.6;
+
+      const drawRotText = (txt, x, yPos, size, deg) => {
+        ctx.save();
+        ctx.translate(x, yPos);
+        ctx.rotate((deg * Math.PI) / 180);
+        ctx.font = `700 ${size}px Georgia, "Times New Roman", serif`;
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(txt, 0, 0);
+        ctx.restore();
+      };
+
+      drawRotText('D', 26, 54, 46, -8);
+      drawRotText('e', 52, 122, 46, -5);
+      drawRotText('a', 82, 84, 48, -3);
+      drawRotText('r', 114, 132, 46, 4);
+
+      ctx.save();
+      ctx.translate(148, 36);
+      ctx.beginPath();
+      ctx.moveTo(12, 18);
+      ctx.bezierCurveTo(25, 5, 68, 2, 88, 18);
+      ctx.bezierCurveTo(102, 29, 103, 56, 89, 76);
+      ctx.bezierCurveTo(77, 92, 48, 96, 24, 87);
+      ctx.bezierCurveTo(12, 82, 6, 66, 7, 46);
+      ctx.bezierCurveTo(8, 31, 7, 23, 12, 18);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(96, 42);
+      ctx.bezierCurveTo(115, 40, 123, 54, 116, 69);
+      ctx.bezierCurveTo(110, 80, 96, 81, 88, 75);
+      ctx.lineTo(94, 65);
+      ctx.bezierCurveTo(100, 69, 107, 67, 109, 60);
+      ctx.bezierCurveTo(111, 53, 106, 49, 95, 50);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(52, 24);
+      ctx.rotate((-10 * Math.PI) / 180);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 27, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(53, 56);
+      ctx.beginPath();
+      ctx.moveTo(0, -15); ctx.lineTo(0, 15);
+      ctx.moveTo(-15, 0); ctx.lineTo(15, 0);
+      ctx.moveTo(-11, -11); ctx.lineTo(11, 11);
+      ctx.moveTo(-11, 11); ctx.lineTo(11, -11);
+      ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+
+      drawRotText('c', 278, 66, 46, 6);
+      drawRotText('u', 292, 124, 46, 4);
+      drawRotText('p', 334, 88, 48, 10);
+      ctx.restore();
+
+      y += logoH + 5 * S;
+
+      const drawCentered = (txt, fontStr, rowH) => {
+        ctx.font = fontStr;
+        ctx.textAlign = 'center';
+        ctx.fillText(txt, W / 2, y);
+        ctx.textAlign = 'left';
+        y += rowH;
+      };
+
+      const drawDashedLine = () => {
+        y += 5 * S;
+        ctx.save();
+        ctx.setLineDash([5 * S, 4 * S]);
+        ctx.lineWidth = 1.6 * S;
+        ctx.beginPath();
+        ctx.moveTo(padX, y);
+        ctx.lineTo(W - padX, y);
+        ctx.stroke();
+        ctx.restore();
+        y += 9 * S;
+      };
+
+      drawCentered(`No: ${noBulan}`, `800 ${12.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 18 * S);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `600 ${11.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 17 * S);
+      if (custName) {
+        drawCentered(`Customer: ${custName}`, `800 ${12.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 18 * S);
+      }
+      if (canceled) {
+        drawCentered('*** DIBATALKAN ***', `800 ${12.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 18 * S);
+      }
+
+      drawDashedLine();
+
+      ctx.font = `600 ${13.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      items.forEach(it => {
+        const leftTxt = `${it.qty}x ${it.nama}`;
+        const rightTxt = fmtRp(it.harga * it.qty);
+        ctx.textAlign = 'left';
+        ctx.fillText(leftTxt, padX, y);
+        ctx.textAlign = 'right';
+        ctx.fillText(rightTxt, W - padX, y);
+        ctx.textAlign = 'left';
+        y += 21 * S;
+      });
+
+      if (order.catatan) {
+        ctx.font = `600 ${11.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
+        y += 18 * S;
+      }
+
+      drawDashedLine();
+
+      ctx.font = `800 ${15 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.textAlign = 'left';
+      ctx.fillText('TOTAL', padX, y);
+      ctx.textAlign = 'right';
+      ctx.fillText(fmtRp(order.total), W - padX, y);
+      ctx.textAlign = 'left';
+      y += 24 * S;
+
+      drawDashedLine();
+
+      y += 4 * S;
+      drawCentered('Thank you for being part of us ♥︎', `600 ${12 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 18 * S);
+
+      return canvas;
+    }
+
+    function openReceiptModal(order) {
+      const noBulan = getMonthlyCustomerNumber(order);
+      const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
       lastReceiptFileName = `dearcup-${tanggalBersih}-no-${noBulan}-58mm.png`;
       lastReceiptBlob = null;
+
       const imgContainer = document.getElementById('receiptImageContainer');
-      imgContainer.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk...</div>';
+      imgContainer.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk Super HD...</div>';
       document.getElementById('receiptModal').classList.remove('hidden');
 
-      renderReceiptCanvas().then(canvas => {
-        if (!canvas) return;
-        const dataUrl = canvas.toDataURL('image/png');
-        imgContainer.innerHTML = `<img src="${dataUrl}" alt="Struk Dear Cup 58mm" class="struk-hd-img" />`;
-        canvas.toBlob(blob => { lastReceiptBlob = blob; }, 'image/png');
-      }).catch(() => {});
+      setTimeout(() => {
+        try {
+          const canvas = buildSuperHdReceiptCanvas(order);
+          const dataUrl = canvas.toDataURL('image/png');
+          imgContainer.innerHTML = `<img src="${dataUrl}" alt="Struk Dear Cup 58mm Super HD" class="struk-hd-img" />`;
+          canvas.toBlob(blob => { lastReceiptBlob = blob; }, 'image/png');
+        } catch (e) {
+          imgContainer.innerHTML = '<div style="text-align:center;padding:18px;color:var(--danger);">Gagal membuat gambar struk.</div>';
+        }
+      }, 20);
     }
 
     function closeReceiptModal() {
@@ -840,12 +923,6 @@
     }
 
     async function shareOrDownloadReceiptImage() {
-      if (!lastReceiptBlob) {
-        const canvas = await renderReceiptCanvas();
-        if (canvas) {
-          lastReceiptBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-        }
-      }
       if (!lastReceiptBlob) {
         alert('Gambar struk sedang disiapkan. Coba tekan & tahan gambar struk lalu pilih Share.');
         return;
@@ -893,7 +970,7 @@
               </span>
             </td>
             <td style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn-secondary" onclick="openReceiptModal(orders[${i}])">Struk</button>
+              <button class="btn-secondary" onclick="openReceiptModal(orders[${i}])">Struk HD</button>
               ${canceled ? '' : `<button class="btn-danger" onclick="cancelOrder(${i})">Cancel</button>`}
             </td>
           </tr>

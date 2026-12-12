@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dear Cup — Kasir Web 58mm</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #1b1815;
+      --muted: #6e655f;
+      --accent: #2c5e3b;
+      --accent-ink: #ffffff;
+      --danger: #b42318;
+      --border: #e4ddd3;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 40px;
+    }
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 0.75rem; color: #d6cfc7; }
+    .badge-sync {
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      white-space: nowrap;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px;
+      background: #efeae2;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    nav button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    nav button.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    main { max-width: 1040px; margin: 0 auto; padding: 12px; }
+    .grid-pos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+    @media (max-width: 820px) { .grid-pos { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0 0 10px; font-size: 1rem; }
+    .cat-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #faf8f5;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .menu-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 88px;
+    }
+    .menu-item:active { transform: scale(0.99); }
+    .menu-item.habis { opacity: 0.45; cursor: not-allowed; }
+    .menu-cat { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+    .menu-name { font-weight: 700; font-size: 0.92rem; margin: 3px 0; }
+    .menu-price { font-weight: 800; color: var(--accent); font-size: 0.88rem; }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      gap: 8px;
+    }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .btn-mini {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #faf8f5;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .field-group { margin: 8px 0; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-danger {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .status-ok { background: #e7f5ec; color: #1f5c35; }
+    .status-cancel { background: #fdecea; color: #b42318; }
+    .order-canceled-text { text-decoration: line-through; opacity: 0.6; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 0.76rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kpi { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #faf8f5; }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); }
+    .kpi-val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
+    .hidden { display: none !important; }
+
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; z-index: 50;
+    }
+    .modal-card {
+      background: #fff; border-radius: 16px; padding: 14px;
+      max-width: 420px; width: 100%; max-height: 92vh; overflow-y: auto;
+    }
+    .struk-58 {
+      width: 384px;
+      max-width: 100%;
+      min-height: 460px;
+      background: #ffffff;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      padding: 14px 12px 48px;
+      border: 1px dashed #000;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    .struk-center { text-align: center; }
+    .struk-bold { font-weight: 800; }
+    .struk-hr { border-top: 1.5px dashed #000; margin: 9px 0; }
+    .struk-item { display: flex; justify-content: space-between; gap: 8px; margin: 3px 0; }
+    .struk-footer-space { margin-top: auto; padding-top: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand-title">DEAR CUP POS</div>
+      <div class="brand-sub">Web Kasir • Struk PNG 58mm • Google Drive</div>
+    </div>
+    <div id="syncStatus" class="badge-sync">Mode Lokal (Siap)</div>
+  </header>
+
+  <nav>
+    <button class="active" data-tab="kasir" onclick="switchTab('kasir')">Kasir</button>
+    <button data-tab="orders" onclick="switchTab('orders')">Tracking Order</button>
+    <button data-tab="menu" onclick="switchTab('menu')">Kelola Menu</button>
+    <button data-tab="rekap" onclick="switchTab('rekap')">Rekap & Drive</button>
+  </nav>
+
+  <main>
+    <section id="tab-kasir" class="grid-pos">
+      <div class="card">
+        <h2>Pilih Menu</h2>
+        <div class="cat-bar" id="categoryBar"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Order Aktif</h2>
+        <div id="cartList">Belum ada item dipilih.</div>
+
+        <div class="field-group">
+          <label style="font-size:0.78rem;font-weight:700;">Nama Customer</label>
+          <input id="customerName" type="text" placeholder="Contoh: Kak Wulan / Sansan" />
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Tipe Order</label>
+            <select id="orderType">
+              <option value="Regular">Regular</option>
+              <option value="Promo">Promo</option>
+              <option value="Event/Brief">Event / Brief</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Catatan</label>
+            <input id="orderNote" type="text" placeholder="Less ice, dll." />
+          </div>
+        </div>
+
+        <div class="total-line">
+          <span>Total</span>
+          <span id="cartTotal">Rp0</span>
+        </div>
+
+        <button class="btn-primary" onclick="submitOrder()">Simpan Order & Buat Struk PNG</button>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <h2 style="margin:0;">Tracking & Riwayat Order</h2>
+        <button class="btn-secondary" onclick="refreshAll()">Refresh Data</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Tanggal</th>
+              <th>Customer</th>
+              <th>Item</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-menu" class="card hidden">
+      <h2 id="menuFormTitle">Tambah / Edit Menu</h2>
+      <form onsubmit="saveMenu(event)">
+        <input type="hidden" id="menuId" />
+        <div class="row-2">
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Nama Menu</label>
+            <input id="menuName" type="text" required placeholder="Contoh: Matcha Latte" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Harga (Rp)</label>
+            <input id="menuPrice" type="number" min="0" step="500" required placeholder="18000" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Kategori</label>
+            <input id="menuCategory" type="text" required placeholder="Coffee Creamy / Cokelat / Chatramue" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;font-weight:700;">Status</label>
+            <select id="menuStatus">
+              <option value="tersedia">Tersedia</option>
+              <option value="habis">Habis</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="submit" class="btn-primary">Simpan Menu</button>
+          <button type="button" class="btn-secondary" onclick="resetMenuForm()">Reset</button>
+        </div>
+      </form>
+
+      <h2 style="margin-top:18px;">Daftar Menu</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Menu</th>
+              <th>Kategori</th>
+              <th>Harga</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="menuTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-rekap" class="hidden">
+      <div class="card">
+        <h2>Progress Penjualan</h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Omzet 7 Hari Terakhir (Weekly)</div>
+            <div class="kpi-val" id="kpiWeekly">Rp0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Omzet Bulan Ini (Monthly)</div>
+            <div class="kpi-val" id="kpiMonthly">Rp0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Jumlah Customer Bulan Ini</div>
+            <div class="kpi-val" id="kpiCountMonthly">0</div>
+          </div>
+        </div>
+
+        <h2>Menu Terlaris (Bulan Ini)</h2>
+        <table>
+          <thead>
+            <tr><th>Menu</th><th>Terjual</th><th>Omzet</th></tr>
+          </thead>
+          <tbody id="topMenuBody"></tbody>
+        </table>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn-primary" style="width:auto;" onclick="exportMonthlyCSV()">Download Rekap Bulanan (CSV)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Koneksi Google Apps Script (Google Drive)</h2>
+        <label style="font-size:0.78rem;font-weight:700;">Web App URL Apps Script</label>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <button class="btn-secondary" onclick="saveGasUrl()">Simpan & Sync</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Pembersihan Data Lama (&gt; 6 Bulan)</h2>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+          Download dulu rekap bulanan sebelum menghapus transaksi yang lebih lama dari 6 bulan.
+        </p>
+        <button class="btn-danger" onclick="purgeOldOrders()">Hapus Transaksi &gt; 6 Bulan</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="receiptModal" class="modal-bg hidden">
+    <div class="modal-card">
+      <h2 style="margin-top:0;">Preview Struk Thermal (58mm)</h2>
+      <div id="receiptPreview" class="struk-58"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-primary" style="flex:1;" onclick="shareOrDownloadReceiptPng()">Save / Share PNG</button>
+        <button class="btn-secondary" onclick="closeReceiptModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script>
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz0VXikJ-aXIlw4wiFD3gNmQ-t78m-i2e79pMoBl5Yo14iAby3PBt0raKzh8kq5EHyL_g/exec';
+    const STORAGE_KEY_GAS = 'dearcup_gas_url_v1';
+    const STORAGE_KEY_MENUS = 'dearcup_menus_v1';
+    const STORAGE_KEY_ORDERS = 'dearcup_orders_v1';
+
+    const DEFAULT_MENUS = [
+      { id: 'B01', nama: 'Creamy Mood', kategori: 'Coffee Creamy', harga: 18000, status: 'tersedia' },
+      { id: 'B02', nama: 'After Hours', kategori: 'Coffee Strong', harga: 18000, status: 'tersedia' },
+      { id: 'B03', nama: 'Siam Affair', kategori: 'Chatramue Thai Tea', harga: 15000, status: 'tersedia' },
+      { id: 'B04', nama: 'Green Siam Affair', kategori: 'Chatramue Green Thai Tea', harga: 15000, status: 'tersedia' },
+      { id: 'B05', nama: 'Velvet Noir', kategori: 'Cokelat', harga: 19000, status: 'tersedia' },
+      { id: 'B06', nama: 'Chocomint Bliss', kategori: 'Cokelat Mint', harga: 20000, status: 'tersedia' }
+    ];
+
+    function loadInitialMenus() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_MENUS) || 'null');
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      } catch (e) {}
+      return DEFAULT_MENUS.slice();
+    }
+
+    function loadInitialOrders() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {}
+      return [];
+    }
+
+    let menus = loadInitialMenus();
+    let orders = loadInitialOrders();
+    let cart = [];
+    let activeCategory = 'Semua';
+    let lastReceiptPngBlob = null;
+    let lastReceiptFileName = 'struk-dearcup-58mm.png';
+
+    const fmtRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+    const getGasUrl = () => localStorage.getItem(STORAGE_KEY_GAS) || DEFAULT_GAS_URL;
+    const isOrderCanceled = (o) => {
+      const s = String(o && o.status_order || '').toLowerCase();
+      return s === 'dibatalkan' || s === 'canceled' || s === 'cancelled';
+    };
+
+    function formatCleanDate(rawDate, fallbackCreatedAt) {
+      const candidate = String(rawDate || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(candidate)) return candidate;
+      const dt = new Date(candidate || fallbackCreatedAt || Date.now());
+      if (isNaN(dt.getTime())) return new Date().toISOString().slice(0, 10);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatCleanTime(createdAt) {
+      const dt = new Date(createdAt || Date.now());
+      if (isNaN(dt.getTime())) return '00.00';
+      return dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+    }
+
+    function getMonthKey(order) {
+      const cleanDate = formatCleanDate(order.tanggal, order.created_at);
+      return cleanDate.slice(0, 7);
+    }
+
+    function getMonthlyCustomerNumber(order) {
+      if (order.no_urut_bulan) {
+        return String(order.no_urut_bulan).padStart(4, '0');
+      }
+      const targetMonth = getMonthKey(order);
+      const targetTs = new Date(order.created_at || `${formatCleanDate(order.tanggal)}T00:00:00`).getTime();
+      let count = 0;
+      orders.forEach(o => {
+        if (getMonthKey(o) !== targetMonth) return;
+        const ts = new Date(o.created_at || `${formatCleanDate(o.tanggal)}T00:00:00`).getTime();
+        if (ts < targetTs || (ts === targetTs && String(o.order_id || '') <= String(order.order_id || ''))) {
+          count += 1;
+        }
+      });
+      return String(Math.max(count, 1)).padStart(4, '0');
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY_MENUS, JSON.stringify(menus));
+        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+      } catch (e) {}
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      ['kasir', 'orders', 'menu', 'rekap'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+      if (tabName === 'orders') renderOrders();
+      if (tabName === 'menu') renderMenuTable();
+      if (tabName === 'rekap') renderRekap();
+    }
+
+    function saveGasUrl() {
+      const val = document.getElementById('gasUrlInput').value.trim();
+      localStorage.setItem(STORAGE_KEY_GAS, val);
+      refreshAll();
+    }
+
+    async function callGasPost(payload) {
+      const url = getGasUrl();
+      if (!url) return null;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function refreshAll() {
+      const url = getGasUrl();
+      const badge = document.getElementById('syncStatus');
+      if (!url) {
+        badge.textContent = 'Mode Lokal (Siap)';
+        renderPos(); renderOrders(); renderMenuTable(); renderRekap();
+        return;
+      }
+      badge.textContent = 'Syncing...';
+      try {
+        const res = await fetch(url + '?action=init');
+        const data = await res.json();
+        if (data.ok) {
+          if (Array.isArray(data.menus) && data.menus.length) menus = data.menus;
+          if (Array.isArray(data.orders)) {
+            orders = data.orders.map(o => ({
+              ...o,
+              tanggal: formatCleanDate(o.tanggal, o.created_at)
+            }));
+          }
+          saveLocal();
+          badge.textContent = 'Drive Connected';
+        } else {
+          badge.textContent = 'Sync Error';
+        }
+      } catch (e) {
+        badge.textContent = 'Offline / Cek URL';
+      }
+      renderPos(); renderOrders(); renderMenuTable(); renderRekap();
+    }
+
+    function renderPos() {
+      const cats = ['Semua', ...new Set(menus.map(m => m.kategori || 'Umum'))];
+      document.getElementById('categoryBar').innerHTML = cats.map(c =>
+        `<button class="chip ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join('');
+
+      const filtered = activeCategory === 'Semua'
+        ? menus
+        : menus.filter(m => (m.kategori || 'Umum') === activeCategory);
+
+      document.getElementById('menuGrid').innerHTML = filtered.map(m => {
+        const isHabis = String(m.status || '').toLowerCase() === 'habis';
+        return `
+          <button class="menu-item ${isHabis ? 'habis' : ''}" ${isHabis ? 'disabled' : ''} onclick="addToCart('${m.id}')">
+            <div>
+              <div class="menu-cat">${m.kategori || 'Menu'}</div>
+              <div class="menu-name">${m.nama}</div>
+            </div>
+            <div class="menu-price">${isHabis ? 'HABIS' : fmtRp(m.harga)}</div>
+          </button>
+        `;
+      }).join('');
+      renderCart();
+    }
+
+    function setCategory(c) {
+      activeCategory = c;
+      renderPos();
+    }
+
+    function addToCart(menuId) {
+      const item = menus.find(m => String(m.id) === String(menuId));
+      if (!item || String(item.status || '').toLowerCase() === 'habis') return;
+      const existing = cart.find(c => String(c.id) === String(menuId));
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, nama: item.nama, harga: Number(item.harga), qty: 1 });
+      renderCart();
+    }
+
+    function changeQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cartList');
+      if (!cart.length) {
+        list.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;">Belum ada item dipilih.</div>';
+        document.getElementById('cartTotal').textContent = 'Rp0';
+        return;
+      }
+      let total = 0;
+      list.innerHTML = cart.map((c, idx) => {
+        const sub = c.harga * c.qty;
+        total += sub;
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">${c.nama}</div>
+              <div style="font-size:0.78rem;color:var(--muted);">${fmtRp(c.harga)} × ${c.qty} = ${fmtRp(sub)}</div>
+            </div>
+            <div class="qty-box">
+              <button class="btn-mini" onclick="changeQty(${idx}, -1)">-</button>
+              <span style="font-weight:700;min-width:18px;text-align:center;">${c.qty}</span>
+              <button class="btn-mini" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotal').textContent = fmtRp(total);
+    }
+
+    async function submitOrder() {
+      if (!cart.length) {
+        alert('Pilih minimal 1 menu terlebih dahulu.');
+        return;
+      }
+      const now = new Date();
+      const tanggal = formatCleanDate(now, now.toISOString());
+      const monthKey = tanggal.slice(0, 7);
+      const currentMonthCount = orders.filter(o => getMonthKey(o) === monthKey).length;
+      const noUrutBulan = String(currentMonthCount + 1).padStart(4, '0');
+      const orderId = `DC-${monthKey.replace('-', '')}-${noUrutBulan}-${String(now.getTime()).slice(-3)}`;
+
+      const namaCustomer = document.getElementById('customerName').value.trim();
+      const tipe = document.getElementById('orderType').value;
+      const catatan = document.getElementById('orderNote').value.trim();
+      const total = cart.reduce((sum, item) => sum + item.harga * item.qty, 0);
+      const device = /iPad/i.test(navigator.userAgent) ? 'iPad' : (/iPhone/i.test(navigator.userAgent) ? 'iPhone' : 'Browser');
+
+      const newOrder = {
+        order_id: orderId,
+        no_urut_bulan: noUrutBulan,
+        tanggal,
+        nama_customer: namaCustomer,
+        tipe_order: tipe,
+        catatan,
+        items: cart.map(x => ({ ...x })),
+        total,
+        status_order: 'Selesai',
+        perangkat: device,
+        created_at: now.toISOString()
+      };
+
+      orders.unshift(newOrder);
+      saveLocal();
+      if (getGasUrl()) callGasPost({ action: 'createOrder', order: newOrder }).catch(() => {});
+
+      cart = [];
+      document.getElementById('customerName').value = '';
+      document.getElementById('orderNote').value = '';
+      renderCart();
+      renderRekap();
+      openReceiptModal(newOrder);
+    }
+
+    async function cancelOrder(idx) {
+      const target = orders[idx];
+      if (!target || isOrderCanceled(target)) return;
+      const labelCust = target.nama_customer ? ` (${target.nama_customer})` : '';
+      if (!confirm(`Batalkan No. ${getMonthlyCustomerNumber(target)}${labelCust} - ${fmtRp(target.total)}?`)) return;
+
+      target.status_order = 'Dibatalkan';
+      saveLocal();
+      renderOrders();
+      renderRekap();
+
+      if (getGasUrl()) {
+        callGasPost({ action: 'updateOrderStatus', order_id: target.order_id, status_order: 'Dibatalkan' }).catch(() => {});
+      }
+    }
+
+    async function renderReceiptCanvas() {
+      if (typeof html2canvas !== 'function') return null;
+      const el = document.getElementById('receiptPreview');
+      const targetHeight = Math.max(el.scrollHeight, 460);
+      return html2canvas(el, {
+        backgroundColor: '#ffffff',
+        scale: 2,
+        width: 384,
+        height: targetHeight,
+        windowWidth: 384,
+        windowHeight: targetHeight
+      });
+    }
+
+    function openReceiptModal(order) {
+      const noBulan = getMonthlyCustomerNumber(order);
+      const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
+      const jamBersih = formatCleanTime(order.created_at);
+      const canceled = isOrderCanceled(order);
+      const custName = String(order.nama_customer || '').trim();
+      const itemsHtml = (order.items || []).map(it => `
+        <div class="struk-item">
+          <span>${it.qty}x ${it.nama}</span>
+          <span>${fmtRp(it.harga * it.qty)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('receiptPreview').innerHTML = `
+        <div class="struk-center struk-bold" style="font-size:19px;letter-spacing:0.5px;">DEAR CUP</div>
+        <div class="struk-center struk-bold" style="font-size:13px;margin-top:2px;">No: ${noBulan}</div>
+        <div class="struk-center" style="font-size:12px;">${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}</div>
+        ${custName ? `<div class="struk-center struk-bold" style="font-size:13px;margin-top:3px;">Customer: ${custName}</div>` : ''}
+        ${canceled ? `<div class="struk-center struk-bold" style="font-size:13px;margin-top:4px;">*** DIBATALKAN ***</div>` : ''}
+        <div class="struk-hr"></div>
+        ${itemsHtml}
+        ${order.catatan ? `<div style="font-size:12px;margin-top:6px;">Catatan: ${order.catatan}</div>` : ''}
+        <div class="struk-hr"></div>
+        <div class="struk-item struk-bold" style="font-size:17px;">
+          <span>TOTAL</span>
+          <span>${fmtRp(order.total)}</span>
+        </div>
+        <div class="struk-hr"></div>
+        <div class="struk-footer-space">
+          <div class="struk-center" style="font-size:12.5px;">Thank you for being part of us ♥︎</div>
+        </div>
+      `;
+
+      lastReceiptFileName = `dearcup-${tanggalBersih}-no-${noBulan}-58mm.png`;
+      lastReceiptPngBlob = null;
+      document.getElementById('receiptModal').classList.remove('hidden');
+
+      renderReceiptCanvas().then(canvas => {
+        if (canvas) canvas.toBlob(blob => { lastReceiptPngBlob = blob; }, 'image/png');
+      }).catch(() => {});
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.add('hidden');
+    }
+
+    async function shareOrDownloadReceiptPng() {
+      if (!lastReceiptPngBlob) {
+        const canvas = await renderReceiptCanvas();
+        if (canvas) {
+          lastReceiptPngBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        }
+      }
+      if (!lastReceiptPngBlob) {
+        alert('Renderer PNG sedang dimuat. Silakan coba klik Save / Share PNG sekali lagi.');
+        return;
+      }
+
+      const file = new File([lastReceiptPngBlob], lastReceiptFileName, { type: 'image/png' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'Struk Dear Cup 58mm' });
+          return;
+        } catch (e) {}
+      }
+
+      const url = URL.createObjectURL(lastReceiptPngBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = lastReceiptFileName;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function renderOrders() {
+      const tbody = document.getElementById('ordersTableBody');
+      if (!orders.length) {
+        tbody.innerHTML = '<tr><td colspan="7">Belum ada transaksi.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = orders.map((o, i) => {
+        const canceled = isOrderCanceled(o);
+        const noBulan = getMonthlyCustomerNumber(o);
+        const tanggalBersih = formatCleanDate(o.tanggal, o.created_at);
+        const custLabel = o.nama_customer || '-';
+        const ringkas = (o.items || []).map(x => `${x.qty}x ${x.nama}`).join(', ');
+        const strikeClass = canceled ? 'order-canceled-text' : '';
+        return `
+          <tr>
+            <td><strong class="${strikeClass}">#${noBulan}</strong></td>
+            <td class="${strikeClass}">${tanggalBersih}</td>
+            <td class="${strikeClass}"><strong>${custLabel}</strong></td>
+            <td class="${strikeClass}">${ringkas}</td>
+            <td><strong class="${strikeClass}">${fmtRp(o.total)}</strong></td>
+            <td>
+              <span class="status-pill ${canceled ? 'status-cancel' : 'status-ok'}">
+                ${canceled ? 'Dibatalkan' : (o.status_order || 'Selesai')}
+              </span>
+            </td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-secondary" onclick="openReceiptModal(orders[${i}])">PNG 58mm</button>
+              ${canceled ? '' : `<button class="btn-danger" onclick="cancelOrder(${i})">Cancel</button>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderMenuTable() {
+      document.getElementById('menuTableBody').innerHTML = menus.map(m => `
+        <tr>
+          <td><strong>${m.nama}</strong></td>
+          <td>${m.kategori}</td>
+          <td>${fmtRp(m.harga)}</td>
+          <td>${m.status}</td>
+          <td style="display:flex;gap:6px;">
+            <button class="btn-secondary" onclick="editMenu('${m.id}')">Edit</button>
+            <button class="btn-danger" onclick="deleteMenu('${m.id}')">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function editMenu(id) {
+      const m = menus.find(x => String(x.id) === String(id));
+      if (!m) return;
+      document.getElementById('menuId').value = m.id;
+      document.getElementById('menuName').value = m.nama;
+      document.getElementById('menuPrice').value = m.harga;
+      document.getElementById('menuCategory').value = m.kategori;
+      document.getElementById('menuStatus').value = m.status || 'tersedia';
+    }
+
+    function resetMenuForm() {
+      document.getElementById('menuId').value = '';
+      document.getElementById('menuName').value = '';
+      document.getElementById('menuPrice').value = '';
+      document.getElementById('menuCategory').value = '';
+      document.getElementById('menuStatus').value = 'tersedia';
+    }
+
+    async function saveMenu(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('menuId').value;
+      const nextNum = menus.length + 1;
+      const id = existingId || ('B' + String(nextNum).padStart(2, '0') + '-' + String(Date.now()).slice(-3));
+      const menuObj = {
+        id,
+        nama: document.getElementById('menuName').value.trim(),
+        harga: Number(document.getElementById('menuPrice').value) || 0,
+        kategori: document.getElementById('menuCategory').value.trim() || 'Umum',
+        status: document.getElementById('menuStatus').value
+      };
+      const idx = menus.findIndex(x => String(x.id) === String(id));
+      if (idx >= 0) menus[idx] = menuObj;
+      else menus.push(menuObj);
+
+      saveLocal();
+      resetMenuForm();
+      renderPos();
+      renderMenuTable();
+
+      if (getGasUrl()) {
+        const badge = document.getElementById('syncStatus');
+        const prevText = badge ? badge.textContent : 'Drive Connected';
+        if (badge) badge.textContent = 'Saving Menu...';
+        try {
+          const res = await callGasPost({ action: 'upsertMenu', menu: menuObj });
+          if (badge) badge.textContent = (res && res.ok) ? 'Drive Connected' : 'Sync Error';
+        } catch (err) {
+          if (badge) badge.textContent = prevText;
+        }
+      }
+    }
+
+    async function deleteMenu(id) {
+      if (!confirm('Hapus menu ini?')) return;
+      menus = menus.filter(x => String(x.id) !== String(id));
+      saveLocal(); renderPos(); renderMenuTable();
+      if (getGasUrl()) callGasPost({ action: 'deleteMenu', id }).catch(() => {});
+    }
+
+    function renderRekap() {
+      const now = new Date();
+      const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+      const currentYM = formatCleanDate(now, now.toISOString()).slice(0, 7);
+
+      let weeklyTotal = 0, monthlyTotal = 0, monthlyCount = 0;
+      const itemStats = {};
+
+      orders.forEach(o => {
+        const cleanDate = formatCleanDate(o.tanggal, o.created_at);
+        if (cleanDate.startsWith(currentYM)) monthlyCount += 1;
+        if (isOrderCanceled(o)) return;
+
+        const dt = new Date(o.created_at || `${cleanDate}T00:00:00`);
+        const total = Number(o.total) || 0;
+        if (!isNaN(dt.getTime()) && dt >= sevenDaysAgo) weeklyTotal += total;
+        if (cleanDate.startsWith(currentYM)) {
+          monthlyTotal += total;
+          (o.items || []).forEach(it => {
+            if (!itemStats[it.nama]) itemStats[it.nama] = { nama: it.nama, qty: 0, omzet: 0 };
+            itemStats[it.nama].qty += Number(it.qty) || 0;
+            itemStats[it.nama].omzet += (Number(it.qty) || 0) * (Number(it.harga) || 0);
+          });
+        }
+      });
+
+      document.getElementById('kpiWeekly').textContent = fmtRp(weeklyTotal);
+      document.getElementById('kpiMonthly').textContent = fmtRp(monthlyTotal);
+      document.getElementById('kpiCountMonthly').textContent = String(monthlyCount);
+
+      const topList = Object.values(itemStats).sort((a, b) => b.qty - a.qty);
+      document.getElementById('topMenuBody').innerHTML = topList.length
+        ? topList.map(x => `<tr><td>${x.nama}</td><td>${x.qty}</td><td>${fmtRp(x.omzet)}</td></tr>`).join('')
+        : '<tr><td colspan="3">Belum ada data bulan ini.</td></tr>';
+    }
+
+    function exportMonthlyCSV() {
+      const currentYM = formatCleanDate(new Date(), new Date().toISOString()).slice(0, 7);
+      const rows = [['no_bulan', 'order_id', 'tanggal', 'customer', 'tipe_order', 'status_order', 'catatan', 'items', 'total']];
+      orders
+        .filter(o => formatCleanDate(o.tanggal, o.created_at).startsWith(currentYM))
+        .forEach(o => {
+          const itemsStr = (o.items || []).map(x => `${x.qty}x ${x.nama}`).join(' | ');
+          rows.push([
+            getMonthlyCustomerNumber(o),
+            o.order_id,
+            formatCleanDate(o.tanggal, o.created_at),
+            o.nama_customer || '',
+            o.tipe_order || '',
+            o.status_order || 'Selesai',
+            o.catatan || '',
+            itemsStr,
+            o.total
+          ]);
+        });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rekap-dearcup-${currentYM}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function purgeOldOrders() {
+      if (!confirm('Yakin hapus transaksi lebih lama dari 6 bulan? Pastikan rekap sudah diunduh.')) return;
+      const cutoff = new Date();
+      cutoff.setMonth(cutoff.getMonth() - 6);
+
+      orders = orders.filter(o => {
+        const cleanDate = formatCleanDate(o.tanggal, o.created_at);
+        const dt = new Date(o.created_at || `${cleanDate}T00:00:00`);
+        return isNaN(dt.getTime()) || dt >= cutoff;
+      });
+      saveLocal(); renderOrders(); renderRekap();
+
+      if (getGasUrl()) {
+        try {
+          const res = await callGasPost({ action: 'purgeOldOrders', months: 6 });
+          alert('Selesai membersihkan data lama di Google Drive. Terhapus: ' + (res.deletedCount || 0) + ' baris.');
+        } catch (e) {
+          alert('Data lokal dibersihkan; cek koneksi Apps Script.');
+        }
+      } else {
+        alert('Transaksi > 6 bulan di perangkat ini sudah dibersihkan.');
+      }
+    }
+
+    document.getElementById('gasUrlInput').value = getGasUrl();
+    refreshAll();
+  </script>
+</body>
+</html>

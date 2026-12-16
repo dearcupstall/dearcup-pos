@@ -751,11 +751,10 @@
       ctx.fillRect(endX - 2, topY, 2, height);
     }
 
-    /* Layout struk ideal (IMG_4845.png): 1-2 item ada 1 baris kosong berspasi, 3-6 item 0 baris kosong, bawah dipotong rapat */
-    function buildFastCrispReceiptCanvas(order) {
+    /* Render struk dengan spasi persis acuan & tinggi kanvas diukur pas dari akhir angka tanggal agar tidak kepotong */
+    function renderReceiptOnCanvas(canvas, order) {
       const W = 384;
       const padX = 10;
-      const bottomMargin = 0; // Potong rapat di bawah teks tanggal agar tidak ada kertas putih berlebih saat di-print
       const items = (order.items || []).slice(0, 6);
       const emptyRowsCount = (items.length === 1 || items.length === 2) ? 1 : 0;
       const totalItemSlots = items.length + emptyRowsCount;
@@ -768,31 +767,12 @@
       const canceled = isOrderCanceled(order);
       const custName = String(order.nama_customer || '').trim();
       const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
-
       const logoW = 166;
       const logoH = Math.round(logoW * (155 / 420));
-      let estY = 44 + logoH + 10;
-      estY += 22 + 20;
-      if (custName) estY += 22;
-      if (canceled) estY += 22;
-      estY += 14;
-      estY += totalItemSlots * itemStep;
-      if (order.catatan) estY += 21;
-      estY += 14;
-      estY += 24;
-      estY += 14;
-      estY += 4 + 22;
-      estY += 12 + 30 + 6;
-      estY += 14; // Tinggi baris angka tanggal DDMMYY
-      const H = Math.max(240, Math.ceil(estY + bottomMargin));
 
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
       const ctx = canvas.getContext('2d', { alpha: false });
-
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = '#000000';
       ctx.strokeStyle = '#000000';
       ctx.textBaseline = 'top';
@@ -940,7 +920,7 @@
       drawDashedLine();
 
       y += 4;
-      drawCentered('Thank you for being part of us ♥', `400 14.5px ${FONT_FAMILY}`, 22);
+      drawCentered('Thank you for being part of us ♥︎', `400 14.5px ${FONT_FAMILY}`, 22);
 
       y += 12;
       const barW = 206;
@@ -948,9 +928,27 @@
       drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
       y += barH + 6;
 
-      drawCentered(tanggalAngka, `400 14px ${FONT_FAMILY}`, 14);
+      ctx.font = `400 14px ${FONT_FAMILY}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(tanggalAngka, W / 2, y);
+      ctx.textAlign = 'left';
 
-      return canvas;
+      // Tinggi bawah tepat di bawah teks tanggal (14px font + 4px buffer) agar utuh dan tidak menyisakan kertas putih berlebih
+      return Math.ceil(y + 18);
+    }
+
+    function buildFastCrispReceiptCanvas(order) {
+      const W = 384;
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = W;
+      tempCanvas.height = 900;
+      const exactH = renderReceiptOnCanvas(tempCanvas, order);
+
+      const finalCanvas = document.createElement('canvas');
+      finalCanvas.width = W;
+      finalCanvas.height = exactH;
+      renderReceiptOnCanvas(finalCanvas, order);
+      return finalCanvas;
     }
 
     function openReceiptModal(order) {

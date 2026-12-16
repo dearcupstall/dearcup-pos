@@ -234,7 +234,7 @@
   <header>
     <div>
       <div class="brand-title">DEAR CUP POS</div>
-      <div class="brand-sub">Web Kasir • Struk Super HD 58mm • Google Drive</div>
+      <div class="brand-sub">Web Kasir • Struk Cepat 58mm • Google Drive</div>
     </div>
     <div id="syncStatus" class="badge-sync">Mode Lokal (Siap)</div>
   </header>
@@ -283,7 +283,7 @@
           <span id="cartTotal">Rp0</span>
         </div>
 
-        <button class="btn-primary" onclick="submitOrder()">Simpan Order & Buat Struk Super HD</button>
+        <button class="btn-primary" onclick="submitOrder()">Simpan Order & Buat Struk</button>
       </div>
     </section>
 
@@ -412,12 +412,12 @@
 
   <div id="receiptModal" class="modal-bg hidden">
     <div class="modal-card">
-      <h2 style="margin-top:0;">Struk Thermal Super HD (58mm)</h2>
+      <h2 style="margin-top:0;">Struk Thermal 58mm (Cepat & Jelas)</h2>
       <div class="hint-box">
         Tekan &amp; tahan (<em>long-press</em>) gambar struk → pilih <strong>Share</strong> → ketuk <strong>Print Fast</strong>.
       </div>
       <div id="receiptImageContainer">
-        <div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk Super HD...</div>
+        <div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk...</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-primary" style="flex:1;" onclick="shareOrDownloadReceiptImage()">Share / Save Image</button>
@@ -711,12 +711,10 @@
       }
     }
 
-    /* Render langsung ke Canvas Super HD (lebar 1152px = 3x dari 384px / 58mm) dengan proporsi presisi */
-    function buildSuperHdReceiptCanvas(order) {
-      const S = 3; // 3x resolusi HD (1152px lebar penuh 58mm)
-      const W = 384 * S;
-      const padX = 14 * S;
-      const innerW = W - padX * 2;
+    /* Native 384px dengan spasi lega agar panjang struk mendekati struk tengah & cepat dicetak */
+    function buildFastCrispReceiptCanvas(order) {
+      const W = 384; // Ukuran native head thermal 58mm (203 dpi) -> ringan & cepat
+      const padX = 12;
       const items = order.items || [];
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
@@ -724,21 +722,21 @@
       const canceled = isOrderCanceled(order);
       const custName = String(order.nama_customer || '').trim();
 
-      let h = 10 * S;
-      const logoW = 168 * S;
+      let h = 24;
+      const logoW = 236;
       const logoH = Math.round(logoW * (155 / 420));
-      h += logoH + 5 * S;
-      h += 18 * S; // No: 000X
-      h += 17 * S; // Tanggal + jam + tipe
-      if (custName) h += 18 * S;
-      if (canceled) h += 18 * S;
-      h += 14 * S; // HR 1
-      h += Math.max(items.length, 1) * 21 * S;
-      if (order.catatan) h += 18 * S;
-      h += 14 * S; // HR 2
-      h += 24 * S; // TOTAL
-      h += 14 * S; // HR 3
-      h += 26 * S; // Footer + padding bawah
+      h += logoH + 18;
+      h += 38; // No: 000X
+      h += 36; // Tanggal + jam + tipe
+      if (custName) h += 38;
+      if (canceled) h += 38;
+      h += 32; // HR 1
+      h += Math.max(items.length, 1) * 44; // Spasi antar item lebih lega
+      if (order.catatan) h += 38;
+      h += 32; // HR 2
+      h += 48; // TOTAL
+      h += 32; // HR 3
+      h += 56; // Footer + ruang bawah
 
       const canvas = document.createElement('canvas');
       canvas.width = W;
@@ -751,9 +749,9 @@
       ctx.strokeStyle = '#000000';
       ctx.textBaseline = 'top';
 
-      let y = 10 * S;
+      let y = 24;
 
-      // Logo Dear Cup (D a e r + cangkir bintang + c u p)
+      // Logo Dear Cup
       const lx = Math.round((W - logoW) / 2);
       const scaleLogo = logoW / 420;
       ctx.save();
@@ -762,7 +760,7 @@
       ctx.fillStyle = '#000000';
       ctx.strokeStyle = '#ffffff';
       ctx.lineCap = 'round';
-      ctx.lineWidth = 3.6;
+      ctx.lineWidth = 3.8;
 
       const drawRotText = (txt, x, yPos, size, deg) => {
         ctx.save();
@@ -826,7 +824,7 @@
       drawRotText('p', 334, 88, 48, 10);
       ctx.restore();
 
-      y += logoH + 5 * S;
+      y += logoH + 18;
 
       const drawCentered = (txt, fontStr, rowH) => {
         ctx.font = fontStr;
@@ -837,30 +835,32 @@
       };
 
       const drawDashedLine = () => {
-        y += 5 * S;
+        y += 14;
         ctx.save();
-        ctx.setLineDash([5 * S, 4 * S]);
-        ctx.lineWidth = 1.6 * S;
+        ctx.setLineDash([7, 5]);
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(padX, y);
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 9 * S;
+        y += 18;
       };
 
-      drawCentered(`No: ${noBulan}`, `800 ${12.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 18 * S);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `600 ${11.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 17 * S);
+      const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
+
+      drawCentered(`No: ${noBulan}`, `700 20px ${FONT_FAMILY}`, 38);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `600 18px ${FONT_FAMILY}`, 36);
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `800 ${12.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 18 * S);
+        drawCentered(`Customer: ${custName}`, `700 20px ${FONT_FAMILY}`, 38);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `800 ${12.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 18 * S);
+        drawCentered('*** DIBATALKAN ***', `700 20px ${FONT_FAMILY}`, 38);
       }
 
       drawDashedLine();
 
-      ctx.font = `600 ${13.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.font = `600 21px ${FONT_FAMILY}`;
       items.forEach(it => {
         const leftTxt = `${it.qty}x ${it.nama}`;
         const rightTxt = fmtRp(it.harga * it.qty);
@@ -869,29 +869,29 @@
         ctx.textAlign = 'right';
         ctx.fillText(rightTxt, W - padX, y);
         ctx.textAlign = 'left';
-        y += 21 * S;
+        y += 44;
       });
 
       if (order.catatan) {
-        ctx.font = `600 ${11.5 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        ctx.font = `600 18px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 18 * S;
+        y += 38;
       }
 
       drawDashedLine();
 
-      ctx.font = `800 ${15 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.font = `800 25px ${FONT_FAMILY}`;
       ctx.textAlign = 'left';
       ctx.fillText('TOTAL', padX, y);
       ctx.textAlign = 'right';
       ctx.fillText(fmtRp(order.total), W - padX, y);
       ctx.textAlign = 'left';
-      y += 24 * S;
+      y += 48;
 
       drawDashedLine();
 
-      y += 4 * S;
-      drawCentered('Thank you for being part of us ♥︎', `600 ${12 * S}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, 18 * S);
+      y += 10;
+      drawCentered('Thank you for being part of us ♥︎', `600 19px ${FONT_FAMILY}`, 36);
 
       return canvas;
     }
@@ -903,14 +903,14 @@
       lastReceiptBlob = null;
 
       const imgContainer = document.getElementById('receiptImageContainer');
-      imgContainer.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk Super HD...</div>';
+      imgContainer.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk...</div>';
       document.getElementById('receiptModal').classList.remove('hidden');
 
       setTimeout(() => {
         try {
-          const canvas = buildSuperHdReceiptCanvas(order);
+          const canvas = buildFastCrispReceiptCanvas(order);
           const dataUrl = canvas.toDataURL('image/png');
-          imgContainer.innerHTML = `<img src="${dataUrl}" alt="Struk Dear Cup 58mm Super HD" class="struk-hd-img" />`;
+          imgContainer.innerHTML = `<img src="${dataUrl}" alt="Struk Dear Cup 58mm" class="struk-hd-img" />`;
           canvas.toBlob(blob => { lastReceiptBlob = blob; }, 'image/png');
         } catch (e) {
           imgContainer.innerHTML = '<div style="text-align:center;padding:18px;color:var(--danger);">Gagal membuat gambar struk.</div>';
@@ -970,7 +970,7 @@
               </span>
             </td>
             <td style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn-secondary" onclick="openReceiptModal(orders[${i}])">Struk HD</button>
+              <button class="btn-secondary" onclick="openReceiptModal(orders[${i}])">Struk</button>
               ${canceled ? '' : `<button class="btn-danger" onclick="cancelOrder(${i})">Cancel</button>`}
             </td>
           </tr>

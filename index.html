@@ -711,45 +711,33 @@
       }
     }
 
-    /* Native 384px -> cetak cepat, tidak terpotong di kanan, spasi tetap lega */
+    /* Native 384px -> margin atas lebih lega, font menu & harga normal (tidak bold), akhir sobekan konsisten */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384; // Lebar native head thermal 58mm (203 dpi) -> ringan & cepat
+      const H = 640; // Tinggi tetap agar titik sobek sejajar garis merah untuk 1–6+ menu
       const padX = 10;
-      const items = order.items || [];
+      const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
       const jamBersih = formatCleanTime(order.created_at);
       const canceled = isOrderCanceled(order);
       const custName = String(order.nama_customer || '').trim();
 
-      let h = 20;
-      const logoW = 190;
-      const logoH = Math.round(logoW * (155 / 420));
-      h += logoH + 14;
-      h += 32; // No: 000X
-      h += 30; // Tanggal + jam + tipe
-      if (custName) h += 32;
-      if (canceled) h += 32;
-      h += 28; // HR 1
-      h += Math.max(items.length, 1) * 38; // Spasi antar item lega tanpa terpotong
-      if (order.catatan) h += 32;
-      h += 28; // HR 2
-      h += 40; // TOTAL
-      h += 28; // HR 3
-      h += 48; // Footer + ruang bawah
-
       const canvas = document.createElement('canvas');
       canvas.width = W;
-      canvas.height = h;
+      canvas.height = H;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, W, h);
+      ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#000000';
       ctx.strokeStyle = '#000000';
       ctx.textBaseline = 'top';
 
-      let y = 20;
+      // Ruang atas lebih lega supaya logo tidak mepet ke area sobek atas
+      let y = 56;
+      const logoW = 186;
+      const logoH = Math.round(logoW * (155 / 420));
 
       // Logo Dear Cup
       const lx = Math.round((W - logoW) / 2);
@@ -835,7 +823,7 @@
       };
 
       const drawDashedLine = () => {
-        y += 12;
+        y += 8;
         ctx.save();
         ctx.setLineDash([6, 4]);
         ctx.lineWidth = 1.6;
@@ -844,23 +832,25 @@
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 16;
+        y += 12;
       };
 
       const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
 
-      drawCentered(`No: ${noBulan}`, `700 15px ${FONT_FAMILY}`, 32);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `600 13px ${FONT_FAMILY}`, 30);
+      drawCentered(`No: ${noBulan}`, `700 15px ${FONT_FAMILY}`, 26);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 13px ${FONT_FAMILY}`, 24);
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `700 14px ${FONT_FAMILY}`, 32);
+        drawCentered(`Customer: ${custName}`, `400 14px ${FONT_FAMILY}`, 26);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `700 14px ${FONT_FAMILY}`, 32);
+        drawCentered('*** DIBATALKAN ***', `700 14px ${FONT_FAMILY}`, 26);
       }
 
       drawDashedLine();
 
-      ctx.font = `600 15px ${FONT_FAMILY}`;
+      // Font menu & harga normal (tidak bold)
+      const itemStep = items.length >= 5 ? 28 : 32;
+      ctx.font = `400 15px ${FONT_FAMILY}`;
       items.forEach(it => {
         const leftTxt = `${it.qty}x ${it.nama}`;
         const rightTxt = fmtRp(it.harga * it.qty);
@@ -869,30 +859,31 @@
         ctx.textAlign = 'right';
         ctx.fillText(rightTxt, W - padX, y);
         ctx.textAlign = 'left';
-        y += 38;
+        y += itemStep;
       });
 
       if (order.catatan) {
-        ctx.font = `600 13.5px ${FONT_FAMILY}`;
+        ctx.font = `400 13.5px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 32;
+        y += 26;
       }
 
       drawDashedLine();
 
-      ctx.font = `800 18px ${FONT_FAMILY}`;
+      ctx.font = `700 17px ${FONT_FAMILY}`;
       ctx.textAlign = 'left';
       ctx.fillText('TOTAL', padX, y);
       ctx.textAlign = 'right';
       ctx.fillText(fmtRp(order.total), W - padX, y);
       ctx.textAlign = 'left';
-      y += 40;
+      y += 30;
 
       drawDashedLine();
 
-      y += 8;
-      drawCentered('Thank you for being part of us ♥︎', `600 14px ${FONT_FAMILY}`, 32);
+      y += 6;
+      drawCentered('Thank you for being part of us ♥︎', `400 14px ${FONT_FAMILY}`, 28);
 
+      // Sisa ruang putih di bagian bawah sampai H = 640 menjaga ujung sobekan tetap di garis merah
       return canvas;
     }
 

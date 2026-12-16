@@ -752,10 +752,10 @@
       ctx.fillRect(endX - 2, topY, 2, height);
     }
 
-    /* Native 384px, tinggi 620px -> spasi diperbesar lagi & render ringan supaya print ngebut */
+    /* Native 384px, tinggi 515px -> spasi lega & space putih bawah dipangkas biar proporsional */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384; // Lebar native head thermal 58mm (203 dpi) -> paling ringan & cepat
-      const H = 620; // Tinggi pas agar spasi lega & sisa putih bawah tetap proporsional
+      const H = 515; // Dipangkas agar sisa putih di bawah tidak kepanjangan
       const padX = 10;
       const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
@@ -777,8 +777,8 @@
       ctx.textBaseline = 'top';
 
       // Ruang atas lega dari area tear-off
-      let y = 56;
-      const logoW = 172;
+      let y = 44;
+      const logoW = 166;
       const logoH = Math.round(logoW * (155 / 420));
 
       // Logo Dear Cup
@@ -854,7 +854,7 @@
       drawRotText('p', 334, 88, 48, 10);
       ctx.restore();
 
-      y += logoH + 16;
+      y += logoH + 12;
 
       const drawCentered = (txt, fontStr, rowH) => {
         ctx.font = fontStr;
@@ -865,7 +865,7 @@
       };
 
       const drawDashedLine = () => {
-        y += 10;
+        y += 7;
         ctx.save();
         ctx.setLineDash([6, 4]);
         ctx.lineWidth = 1.6;
@@ -874,25 +874,25 @@
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 14;
+        y += 11;
       };
 
       const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
 
-      drawCentered(`No: ${noBulan}`, `700 16.5px ${FONT_FAMILY}`, 29);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14.5px ${FONT_FAMILY}`, 27);
+      drawCentered(`No: ${noBulan}`, `700 16px ${FONT_FAMILY}`, 25);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14px ${FONT_FAMILY}`, 23);
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `400 15.5px ${FONT_FAMILY}`, 29);
+        drawCentered(`Customer: ${custName}`, `400 15px ${FONT_FAMILY}`, 25);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `700 15.5px ${FONT_FAMILY}`, 29);
+        drawCentered('*** DIBATALKAN ***', `700 15px ${FONT_FAMILY}`, 25);
       }
 
       drawDashedLine();
 
-      // Spasi antar item dibuat lebih besar agar lebih lega
-      const itemStep = items.length >= 5 ? 27 : 31;
-      ctx.font = `400 16.5px ${FONT_FAMILY}`;
+      // Spasi antar item tetap lega
+      const itemStep = items.length >= 5 ? 23 : 26;
+      ctx.font = `400 16px ${FONT_FAMILY}`;
       items.forEach(it => {
         const leftTxt = `${it.qty}x ${it.nama}`;
         const rightTxt = fmtRp(it.harga * it.qty);
@@ -905,35 +905,35 @@
       });
 
       if (order.catatan) {
-        ctx.font = `400 15px ${FONT_FAMILY}`;
+        ctx.font = `400 14.5px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 28;
+        y += 24;
       }
 
       drawDashedLine();
 
-      ctx.font = `700 19px ${FONT_FAMILY}`;
+      ctx.font = `700 18.5px ${FONT_FAMILY}`;
       ctx.textAlign = 'left';
       ctx.fillText('TOTAL', padX, y);
       ctx.textAlign = 'right';
       ctx.fillText(fmtRp(order.total), W - padX, y);
       ctx.textAlign = 'left';
-      y += 32;
+      y += 27;
 
       drawDashedLine();
 
-      y += 8;
-      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_FAMILY}`, 30);
+      y += 5;
+      drawCentered('Thank you for being part of us ♥︎', `400 14.5px ${FONT_FAMILY}`, 25);
 
-      // Jarak ke barcode scan lebih besar & ringan dicetak
-      y += 26;
-      const barW = 210;
-      const barH = 38;
+      // Jarak ke barcode scan lega & ringan dicetak
+      y += 16;
+      const barW = 206;
+      const barH = 34;
       drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
-      y += barH + 12;
+      y += barH + 8;
 
       // Angka tanggal di bawah barcode (contoh: 161226)
-      drawCentered(tanggalAngka, `400 14.5px ${FONT_FAMILY}`, 24);
+      drawCentered(tanggalAngka, `400 14px ${FONT_FAMILY}`, 18);
 
       return canvas;
     }

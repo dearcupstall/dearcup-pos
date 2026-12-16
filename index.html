@@ -733,30 +733,32 @@
 
       const startX = Math.round(cx - width / 2);
       const endX = startX + width;
+      const yTop = Math.round(topY);
+      const hBar = Math.round(height);
 
       ctx.fillStyle = '#000000';
-      ctx.fillRect(startX, topY, 2, height);
-      ctx.fillRect(startX + 4, topY, 2, height);
+      ctx.fillRect(startX, yTop, 2, hBar);
+      ctx.fillRect(startX + 4, yTop, 2, hBar);
 
       let x = startX + 10;
       while (x < endX - 10) {
         const barW = nextRand() > 0.55 ? 4 : 2;
         const gapW = nextRand() > 0.6 ? 4 : 2;
         if (x + barW <= endX - 8) {
-          ctx.fillRect(x, topY, barW, height);
+          ctx.fillRect(x, yTop, barW, hBar);
         }
         x += barW + gapW;
       }
 
-      ctx.fillRect(endX - 6, topY, 2, height);
-      ctx.fillRect(endX - 2, topY, 2, height);
+      ctx.fillRect(endX - 6, yTop, 2, hBar);
+      ctx.fillRect(endX - 2, yTop, 2, hBar);
     }
 
-    /* Native 384px, tinggi 620px -> spasi diperbesar lagi & render ringan supaya print ngebut */
+    /* Native 384px, tinggi 652px -> posisi turun sedikit dari tear-off atas & font lebih tegas */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384; // Lebar native head thermal 58mm (203 dpi) -> paling ringan & cepat
-      const H = 620; // Tinggi pas agar spasi lega & sisa putih bawah tetap proporsional
-      const padX = 10;
+      const H = 652; // Sedikit lebih tinggi agar turun dari atas tanpa sisa bawah berlebih
+      const padX = 12;
       const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
@@ -774,10 +776,12 @@
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#000000';
       ctx.strokeStyle = '#000000';
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
       ctx.textBaseline = 'top';
 
-      // Ruang atas lega dari area tear-off
-      let y = 56;
+      // Turun sedikit dari area tear-off atas
+      let y = 76;
       const logoW = 172;
       const logoH = Math.round(logoW * (155 / 420));
 
@@ -789,12 +793,11 @@
       ctx.scale(scaleLogo, scaleLogo);
       ctx.fillStyle = '#000000';
       ctx.strokeStyle = '#ffffff';
-      ctx.lineCap = 'round';
-      ctx.lineWidth = 3.8;
+      ctx.lineWidth = 4.2;
 
       const drawRotText = (txt, x, yPos, size, deg) => {
         ctx.save();
-        ctx.translate(x, yPos);
+        ctx.translate(Math.round(x), Math.round(yPos));
         ctx.rotate((deg * Math.PI) / 180);
         ctx.font = `700 ${size}px Georgia, "Times New Roman", serif`;
         ctx.textBaseline = 'alphabetic';
@@ -854,86 +857,86 @@
       drawRotText('p', 334, 88, 48, 10);
       ctx.restore();
 
-      y += logoH + 16;
+      y = Math.round(y + logoH + 16);
+
+      // Font tegas & jelas (weight 600/700, ukuran bulat) supaya tidak berbayang saat print
+      const FONT_STACK = 'Arial, Helvetica, sans-serif';
 
       const drawCentered = (txt, fontStr, rowH) => {
         ctx.font = fontStr;
         ctx.textAlign = 'center';
-        ctx.fillText(txt, W / 2, y);
+        ctx.fillText(txt, Math.round(W / 2), Math.round(y));
         ctx.textAlign = 'left';
-        y += rowH;
+        y = Math.round(y + rowH);
       };
 
       const drawDashedLine = () => {
-        y += 10;
+        y = Math.round(y + 10);
         ctx.save();
         ctx.setLineDash([6, 4]);
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(padX, y);
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 14;
+        y = Math.round(y + 14);
       };
 
-      const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
-
-      drawCentered(`No: ${noBulan}`, `700 16.5px ${FONT_FAMILY}`, 29);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14.5px ${FONT_FAMILY}`, 27);
+      drawCentered(`No: ${noBulan}`, `700 17px ${FONT_STACK}`, 29);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `600 15px ${FONT_STACK}`, 27);
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `400 15.5px ${FONT_FAMILY}`, 29);
+        drawCentered(`Customer: ${custName}`, `600 16px ${FONT_STACK}`, 29);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `700 15.5px ${FONT_FAMILY}`, 29);
+        drawCentered('*** DIBATALKAN ***', `700 16px ${FONT_STACK}`, 29);
       }
 
       drawDashedLine();
 
-      // Spasi antar item dibuat lebih besar agar lebih lega
       const itemStep = items.length >= 5 ? 27 : 31;
-      ctx.font = `400 16.5px ${FONT_FAMILY}`;
+      ctx.font = `600 17px ${FONT_STACK}`;
       items.forEach(it => {
+        const yRow = Math.round(y);
         const leftTxt = `${it.qty}x ${it.nama}`;
         const rightTxt = fmtRp(it.harga * it.qty);
         ctx.textAlign = 'left';
-        ctx.fillText(leftTxt, padX, y);
+        ctx.fillText(leftTxt, padX, yRow);
         ctx.textAlign = 'right';
-        ctx.fillText(rightTxt, W - padX, y);
+        ctx.fillText(rightTxt, W - padX, yRow);
         ctx.textAlign = 'left';
-        y += itemStep;
+        y = Math.round(y + itemStep);
       });
 
       if (order.catatan) {
-        ctx.font = `400 15px ${FONT_FAMILY}`;
-        ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 28;
+        ctx.font = `600 15px ${FONT_STACK}`;
+        ctx.fillText(`Catatan: ${order.catatan}`, padX, Math.round(y));
+        y = Math.round(y + 28);
       }
 
       drawDashedLine();
 
-      ctx.font = `700 19px ${FONT_FAMILY}`;
+      ctx.font = `700 20px ${FONT_STACK}`;
+      const yTotal = Math.round(y);
       ctx.textAlign = 'left';
-      ctx.fillText('TOTAL', padX, y);
+      ctx.fillText('TOTAL', padX, yTotal);
       ctx.textAlign = 'right';
-      ctx.fillText(fmtRp(order.total), W - padX, y);
+      ctx.fillText(fmtRp(order.total), W - padX, yTotal);
       ctx.textAlign = 'left';
-      y += 32;
+      y = Math.round(y + 32);
 
       drawDashedLine();
 
-      y += 8;
-      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_FAMILY}`, 30);
+      y = Math.round(y + 8);
+      drawCentered('Thank you for being part of us ♥︎', `600 15px ${FONT_STACK}`, 30);
 
-      // Jarak ke barcode scan lebih besar & ringan dicetak
-      y += 26;
+      y = Math.round(y + 24);
       const barW = 210;
       const barH = 38;
       drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
-      y += barH + 12;
+      y = Math.round(y + barH + 12);
 
-      // Angka tanggal di bawah barcode (contoh: 161226)
-      drawCentered(tanggalAngka, `400 14.5px ${FONT_FAMILY}`, 24);
+      drawCentered(tanggalAngka, `600 15px ${FONT_STACK}`, 24);
 
       return canvas;
     }

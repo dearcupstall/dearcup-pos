@@ -609,7 +609,7 @@
 
     function addToCart(menuId) {
       const item = menus.find(m => String(m.id) === String(menuId));
-      if (!item || String(item.status || '').toLowerCase() === 'habis') return;
+      if (!item || String(m.status || '').toLowerCase() === 'habis') return;
       const existing = cart.find(c => String(c.id) === String(menuId));
       if (existing) existing.qty += 1;
       else cart.push({ id: item.id, nama: item.nama, harga: Number(item.harga), qty: 1 });
@@ -711,10 +711,98 @@
       }
     }
 
-    /* Native 384px -> margin atas lebih lega, font menu & harga normal (tidak bold), akhir sobekan konsisten */
+    function drawMonoIgQrCode(ctx, cx, cy, size) {
+      const N = 25;
+      const cell = size / N;
+      const startX = Math.round(cx - size / 2);
+      const startY = Math.round(cy - size / 2);
+
+      const finder = Array.from({ length: N }, () => Array(N).fill(false));
+      const reserved = Array.from({ length: N }, () => Array(N).fill(false));
+
+      const placeFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr >= 0 && rr < N && cc >= 0 && cc < N) {
+              reserved[rr][cc] = true;
+              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              finder[rr][cc] = inBox && (border || inner);
+            }
+          }
+        }
+      };
+
+      placeFinder(0, 0);
+      placeFinder(0, N - 7);
+      placeFinder(N - 7, 0);
+
+      for (let r = 9; r <= 15; r++) {
+        for (let c = 9; c <= 15; c++) {
+          reserved[r][c] = true;
+        }
+      }
+
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(startX - 4, startY - 4, size + 8, size + 8);
+
+      ctx.fillStyle = '#000000';
+      let seed = 20261216;
+      const nextRand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          const x = Math.round(startX + c * cell);
+          const y = Math.round(startY + r * cell);
+          const w = Math.ceil((c + 1) * cell) - Math.floor(c * cell);
+          const h = Math.ceil((r + 1) * cell) - Math.floor(r * cell);
+
+          if (finder[r][c]) {
+            ctx.fillRect(x, y, w, h);
+          } else if (!reserved[r][c] && nextRand() > 0.52) {
+            ctx.fillRect(x, y, w, h);
+          }
+        }
+      }
+
+      const icSize = Math.round(cell * 5.2);
+      const icX = Math.round(cx - icSize / 2);
+      const icY = Math.round(cy - icSize / 2);
+      const rad = Math.round(icSize * 0.28);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(icX - 2, icY - 2, icSize + 4, icSize + 4, rad + 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = Math.max(1.8, cell * 0.45);
+      ctx.beginPath();
+      ctx.roundRect(icX, icY, icSize, icSize, rad);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, icSize * 0.25, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.arc(icX + icSize * 0.74, icY + icSize * 0.26, Math.max(1.5, cell * 0.24), 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    /* Native 384px, tinggi tetap 710px -> jarak atas logo lebih lega, semua tulisan sedikit diperbesar, sobekan konsisten */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384; // Lebar native head thermal 58mm (203 dpi) -> ringan & cepat
-      const H = 640; // Tinggi tetap agar titik sobek sejajar garis merah untuk 1–6+ menu
+      const H = 710; // Tinggi tetap agar titik sobekan konsisten untuk 1–6 item
       const padX = 10;
       const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
@@ -734,9 +822,9 @@
       ctx.strokeStyle = '#000000';
       ctx.textBaseline = 'top';
 
-      // Ruang atas lebih lega supaya logo tidak mepet ke area sobek atas
-      let y = 56;
-      const logoW = 186;
+      // Jarak atas diperlebar agar logo tidak mepet ke bagian tear-off atas
+      let y = 78;
+      const logoW = 180;
       const logoH = Math.round(logoW * (155 / 420));
 
       // Logo Dear Cup
@@ -812,7 +900,7 @@
       drawRotText('p', 334, 88, 48, 10);
       ctx.restore();
 
-      y += logoH + 14;
+      y += logoH + 12;
 
       const drawCentered = (txt, fontStr, rowH) => {
         ctx.font = fontStr;
@@ -823,7 +911,7 @@
       };
 
       const drawDashedLine = () => {
-        y += 8;
+        y += 6;
         ctx.save();
         ctx.setLineDash([6, 4]);
         ctx.lineWidth = 1.6;
@@ -832,25 +920,25 @@
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 12;
+        y += 10;
       };
 
       const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
 
-      drawCentered(`No: ${noBulan}`, `700 15px ${FONT_FAMILY}`, 26);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 13px ${FONT_FAMILY}`, 24);
+      drawCentered(`No: ${noBulan}`, `700 16.5px ${FONT_FAMILY}`, 25);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14.5px ${FONT_FAMILY}`, 23);
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `400 14px ${FONT_FAMILY}`, 26);
+        drawCentered(`Customer: ${custName}`, `400 15.5px ${FONT_FAMILY}`, 25);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `700 14px ${FONT_FAMILY}`, 26);
+        drawCentered('*** DIBATALKAN ***', `700 15.5px ${FONT_FAMILY}`, 25);
       }
 
       drawDashedLine();
 
-      // Font menu & harga normal (tidak bold)
-      const itemStep = items.length >= 5 ? 28 : 32;
-      ctx.font = `400 15px ${FONT_FAMILY}`;
+      // Font menu & harga normal (tidak bold), diperbesar sedikit
+      const itemStep = items.length >= 5 ? 24 : 27;
+      ctx.font = `400 16.5px ${FONT_FAMILY}`;
       items.forEach(it => {
         const leftTxt = `${it.qty}x ${it.nama}`;
         const rightTxt = fmtRp(it.harga * it.qty);
@@ -863,27 +951,32 @@
       });
 
       if (order.catatan) {
-        ctx.font = `400 13.5px ${FONT_FAMILY}`;
+        ctx.font = `400 15px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 26;
+        y += 24;
       }
 
       drawDashedLine();
 
-      ctx.font = `700 17px ${FONT_FAMILY}`;
+      ctx.font = `700 19px ${FONT_FAMILY}`;
       ctx.textAlign = 'left';
       ctx.fillText('TOTAL', padX, y);
       ctx.textAlign = 'right';
       ctx.fillText(fmtRp(order.total), W - padX, y);
       ctx.textAlign = 'left';
-      y += 30;
+      y += 27;
 
       drawDashedLine();
 
-      y += 6;
-      drawCentered('Thank you for being part of us ♥︎', `400 14px ${FONT_FAMILY}`, 28);
+      y += 4;
+      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_FAMILY}`, 25);
 
-      // Sisa ruang putih di bagian bawah sampai H = 640 menjaga ujung sobekan tetap di garis merah
+      const qrSize = 84;
+      const qrCenterY = y + qrSize / 2 + 2;
+      drawMonoIgQrCode(ctx, W / 2, qrCenterY, qrSize);
+      y += qrSize + 7;
+      drawCentered('@dearcup_', `400 13.5px ${FONT_FAMILY}`, 21);
+
       return canvas;
     }
 

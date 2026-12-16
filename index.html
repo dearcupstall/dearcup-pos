@@ -754,10 +754,9 @@
       ctx.fillRect(endX - 2, yTop, 2, hBar);
     }
 
-    /* Native 384px, tinggi 652px -> bold hanya pada Nomor dan TOTAL */
+    /* Native 384px, di-crop pas tepat di bawah angka tanggal barcode */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384; // Lebar native head thermal 58mm (203 dpi) -> paling ringan & cepat
-      const H = 652;
       const padX = 12;
       const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
@@ -769,11 +768,11 @@
 
       const canvas = document.createElement('canvas');
       canvas.width = W;
-      canvas.height = H;
+      canvas.height = 720;
       const ctx = canvas.getContext('2d', { alpha: false });
 
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, W, canvas.height);
       ctx.fillStyle = '#000000';
       ctx.strokeStyle = '#000000';
       ctx.lineJoin = 'round';
@@ -880,11 +879,8 @@
         y = Math.round(y + 14);
       };
 
-      // Bold hanya pada Nomor
       drawCentered(`No: ${noBulan}`, `700 17px ${FONT_STACK}`, 29);
-      // Tanggal, jam, dan tipe order (Regular) tidak bold
       drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 15px ${FONT_STACK}`, 27);
-      // Nama customer tidak bold
       if (custName) {
         drawCentered(`Customer: ${custName}`, `400 16px ${FONT_STACK}`, 29);
       }
@@ -894,7 +890,6 @@
 
       drawDashedLine();
 
-      // Menu dan harga tidak bold
       const itemStep = items.length >= 5 ? 27 : 31;
       ctx.font = `400 17px ${FONT_STACK}`;
       items.forEach(it => {
@@ -917,7 +912,6 @@
 
       drawDashedLine();
 
-      // Bold hanya pada TOTAL
       ctx.font = `700 20px ${FONT_STACK}`;
       const yTotal = Math.round(y);
       ctx.textAlign = 'left';
@@ -929,19 +923,30 @@
 
       drawDashedLine();
 
-      // Thank you & tanggal barcode tidak bold
       y = Math.round(y + 8);
       drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_STACK}`, 30);
 
-      y = Math.round(y + 24);
+      y = Math.round(y + 22);
       const barW = 210;
       const barH = 38;
       drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
-      y = Math.round(y + barH + 12);
+      y = Math.round(y + barH + 8);
 
-      drawCentered(tanggalAngka, `400 15px ${FONT_STACK}`, 24);
+      // Crop mepet pas di bawah angka tanggal (contoh: 151226)
+      const dateFontSize = 15;
+      ctx.font = `400 ${dateFontSize}px ${FONT_STACK}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(tanggalAngka, Math.round(W / 2), Math.round(y));
+      ctx.textAlign = 'left';
 
-      return canvas;
+      const finalH = Math.round(y + dateFontSize + 6);
+      const cropped = document.createElement('canvas');
+      cropped.width = W;
+      cropped.height = finalH;
+      const cctx = cropped.getContext('2d', { alpha: false });
+      cctx.drawImage(canvas, 0, 0, W, finalH, 0, 0, W, finalH);
+
+      return cropped;
     }
 
     function openReceiptModal(order) {

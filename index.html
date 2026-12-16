@@ -617,7 +617,7 @@
 
     function addToCart(menuId) {
       const item = menus.find(m => String(m.id) === String(menuId));
-      if (!item || String(item.status || '').toLowerCase() === 'habis') return;
+      if (!item || String(m.status || '').toLowerCase() === 'habis') return;
       const existing = cart.find(c => String(c.id) === String(menuId));
       if (existing) existing.qty += 1;
       else cart.push({ id: item.id, nama: item.nama, harga: Number(item.harga), qty: 1 });
@@ -752,18 +752,41 @@
       ctx.fillRect(endX - 2, topY, 2, height);
     }
 
-    /* Native 384px, tinggi 515px -> spasi lega & space putih bawah dipangkas biar proporsional */
+    /* Native 384px, fit-to-content: 1-2 item punya 1 baris kosong berspasi; 3-6 item 0 baris kosong */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384; // Lebar native head thermal 58mm (203 dpi) -> paling ringan & cepat
-      const H = 515; // Dipangkas agar sisa putih di bawah tidak kepanjangan
       const padX = 10;
+      const bottomMargin = 16; // Margin bawah ringkas agar benar-benar fit to content
       const items = (order.items || []).slice(0, 6);
+      const emptyRowsCount = (items.length === 1 || items.length === 2) ? 1 : 0;
+      const totalItemSlots = items.length + emptyRowsCount;
+      const slotStep = 22;
+
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
       const tanggalAngka = formatDDMMYY(tanggalBersih);
       const jamBersih = formatCleanTime(order.created_at);
       const canceled = isOrderCanceled(order);
       const custName = String(order.nama_customer || '').trim();
+      const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
+
+      // Hitung tinggi konten persis sebelum membuat kanvas agar fit to content
+      const logoW = 166;
+      const logoH = Math.round(logoW * (155 / 420));
+      let estY = 34 + logoH + 8; // Margin atas 34px + logo + jarak ke info
+      estY += 21 + 19; // No. + Tanggal/Jam/Tipe
+      if (custName) estY += 21;
+      if (canceled) estY += 21;
+      estY += 13; // Garis putus-putus pertama (4 + 9)
+      estY += totalItemSlots * slotStep; // Item terisi + 1 baris kosong (hanya jika 1 atau 2 item)
+      if (order.catatan) estY += 20;
+      estY += 13; // Garis putus-putus kedua
+      estY += 23; // TOTAL
+      estY += 13; // Garis putus-putus ketiga
+      estY += 3 + 21; // Thank you
+      estY += 10 + 29 + 5; // Jarak + barcode + jarak ke angka tanggal
+      estY += 15; // Angka tanggal
+      const H = Math.max(250, Math.ceil(estY + bottomMargin));
 
       const canvas = document.createElement('canvas');
       canvas.width = W;
@@ -776,10 +799,7 @@
       ctx.strokeStyle = '#000000';
       ctx.textBaseline = 'top';
 
-      // Ruang atas lega dari area tear-off
-      let y = 44;
-      const logoW = 166;
-      const logoH = Math.round(logoW * (155 / 420));
+      let y = 34;
 
       // Logo Dear Cup
       const lx = Math.round((W - logoW) / 2);
@@ -854,7 +874,7 @@
       drawRotText('p', 334, 88, 48, 10);
       ctx.restore();
 
-      y += logoH + 12;
+      y += logoH + 8;
 
       const drawCentered = (txt, fontStr, rowH) => {
         ctx.font = fontStr;
@@ -865,7 +885,7 @@
       };
 
       const drawDashedLine = () => {
-        y += 7;
+        y += 4;
         ctx.save();
         ctx.setLineDash([6, 4]);
         ctx.lineWidth = 1.6;
@@ -874,40 +894,40 @@
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 11;
+        y += 9;
       };
 
-      const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
-
-      drawCentered(`No: ${noBulan}`, `700 16px ${FONT_FAMILY}`, 25);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14px ${FONT_FAMILY}`, 23);
+      drawCentered(`No: ${noBulan}`, `700 16px ${FONT_FAMILY}`, 21);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14px ${FONT_FAMILY}`, 19);
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `400 15px ${FONT_FAMILY}`, 25);
+        drawCentered(`Customer: ${custName}`, `400 15px ${FONT_FAMILY}`, 21);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `700 15px ${FONT_FAMILY}`, 25);
+        drawCentered('*** DIBATALKAN ***', `700 15px ${FONT_FAMILY}`, 21);
       }
 
       drawDashedLine();
 
-      // Spasi antar item tetap lega
-      const itemStep = items.length >= 5 ? 23 : 26;
       ctx.font = `400 16px ${FONT_FAMILY}`;
-      items.forEach(it => {
-        const leftTxt = `${it.qty}x ${it.nama}`;
-        const rightTxt = fmtRp(it.harga * it.qty);
-        ctx.textAlign = 'left';
-        ctx.fillText(leftTxt, padX, y);
-        ctx.textAlign = 'right';
-        ctx.fillText(rightTxt, W - padX, y);
-        ctx.textAlign = 'left';
-        y += itemStep;
-      });
+      for (let slot = 0; slot < totalItemSlots; slot++) {
+        const it = items[slot];
+        if (it) {
+          const leftTxt = `${it.qty}x ${it.nama}`;
+          const rightTxt = fmtRp(it.harga * it.qty);
+          ctx.textAlign = 'left';
+          ctx.fillText(leftTxt, padX, y);
+          ctx.textAlign = 'right';
+          ctx.fillText(rightTxt, W - padX, y);
+          ctx.textAlign = 'left';
+        }
+        // Baris kosong (saat items.length === 1 atau 2) tetap mendapat spasi 22px yang utuh
+        y += slotStep;
+      }
 
       if (order.catatan) {
         ctx.font = `400 14.5px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 24;
+        y += 20;
       }
 
       drawDashedLine();
@@ -918,22 +938,20 @@
       ctx.textAlign = 'right';
       ctx.fillText(fmtRp(order.total), W - padX, y);
       ctx.textAlign = 'left';
-      y += 27;
+      y += 23;
 
       drawDashedLine();
 
-      y += 5;
-      drawCentered('Thank you for being part of us ♥︎', `400 14.5px ${FONT_FAMILY}`, 25);
+      y += 3;
+      drawCentered('Thank you for being part of us ♥︎', `400 14.5px ${FONT_FAMILY}`, 21);
 
-      // Jarak ke barcode scan lega & ringan dicetak
-      y += 16;
+      y += 10;
       const barW = 206;
-      const barH = 34;
+      const barH = 29;
       drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
-      y += barH + 8;
+      y += barH + 5;
 
-      // Angka tanggal di bawah barcode (contoh: 161226)
-      drawCentered(tanggalAngka, `400 14px ${FONT_FAMILY}`, 18);
+      drawCentered(tanggalAngka, `400 14px ${FONT_FAMILY}`, 15);
 
       return canvas;
     }

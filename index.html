@@ -77,6 +77,7 @@
       color: var(--accent);
       border: 1.5px solid var(--border);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     nav {
       display: flex;
@@ -289,6 +290,7 @@
       color: #fff;
       border: 1px solid var(--border);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .size-pill-event {
       background: var(--blue);
@@ -330,6 +332,10 @@
       border-bottom: 1px dashed var(--border-soft);
       gap: 8px;
     }
+    .recipe-specs li > span:first-child {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
     .recipe-specs li:last-child { border-bottom: none; }
     .spec-qty {
       font-weight: 800;
@@ -339,6 +345,7 @@
       border-radius: 8px;
       font-size: 0.8rem;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .recipe-subbox {
       font-size: 0.8rem;
@@ -367,7 +374,7 @@
       border-bottom: 1px dashed var(--border-soft);
       gap: 8px;
     }
-    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .qty-box { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .btn-mini {
       width: 30px; height: 30px;
       border-radius: 999px;
@@ -386,6 +393,17 @@
     }
     .field-group { margin: 8px 0; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+    .gas-connect-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .gas-connect-row input {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
 
     .pay-toggle {
       display: grid;
@@ -418,6 +436,7 @@
       font-size: 0.72rem;
       font-weight: 800;
       border: 1px solid var(--border);
+      white-space: nowrap;
     }
     .pay-pill-qris { background: var(--blue-soft); color: var(--blue); }
     .pay-pill-cash { background: var(--mint-soft); color: var(--accent); }
@@ -459,6 +478,7 @@
       font-weight: 800;
       font-size: 0.82rem;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-danger {
       padding: 8px 12px;
@@ -469,6 +489,7 @@
       font-weight: 800;
       font-size: 0.82rem;
       cursor: pointer;
+      white-space: nowrap;
     }
     .status-pill {
       display: inline-block;
@@ -476,14 +497,22 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 800;
+      white-space: nowrap;
     }
     .status-ok { background: #e7f5ec; color: #1f5c35; }
     .status-cancel { background: #fdecea; color: #b42318; }
     .order-canceled-text { text-decoration: line-through; opacity: 0.6; }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: middle; }
-    th { color: var(--muted); font-size: 0.76rem; }
+    th, td { padding: 8px 8px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-size: 0.76rem; white-space: nowrap; }
+    td.col-nowrap { white-space: nowrap; }
+    .action-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .kpi { border: 1.5px solid var(--border); border-radius: 14px; padding: 10px; background: #fffaf4; }
     .kpi-label { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
@@ -666,7 +695,7 @@
           </div>
           <div class="photo-preview-wrap">
             <img id="menuPhotoPreview" src="" alt="Preview Foto Menu" class="photo-preview-img" />
-            <div style="flex:1;">
+            <div style="flex:1;min-width:0;">
               <div id="menuPhotoInfo" style="font-size:0.76rem;color:var(--muted);">Otomatis dikompres ringan untuk iPhone &amp; iPad.</div>
               <button type="button" class="btn-secondary" style="margin-top:6px;padding:5px 10px;font-size:0.76rem;" onclick="clearMenuPhoto()">Hapus Foto</button>
             </div>
@@ -762,7 +791,7 @@
       <div class="card">
         <h2>Koneksi Google Apps Script (Google Drive)</h2>
         <label style="font-size:0.78rem;font-weight:700;">Web App URL Apps Script</label>
-        <div style="display:flex;gap:8px;margin-top:6px;">
+        <div class="gas-connect-row">
           <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
           <button class="btn-secondary" onclick="saveGasUrl()">Simpan &amp; Sync</button>
         </div>
@@ -787,7 +816,7 @@
       <div id="receiptImageContainer">
         <div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk...</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
         <button class="btn-primary btn-coral" style="flex:1;" onclick="shareOrDownloadReceiptImage()">Share / Save Image</button>
         <button class="btn-secondary" onclick="closeReceiptModal()">Tutup</button>
       </div>
@@ -1876,20 +1905,22 @@
         const strikeClass = canceled ? 'order-canceled-text' : '';
         return `
           <tr>
-            <td><strong class="${strikeClass}">#${noBulan}</strong></td>
-            <td class="${strikeClass}">${tanggalBersih}</td>
+            <td class="col-nowrap"><strong class="${strikeClass}">#${noBulan}</strong></td>
+            <td class="col-nowrap ${strikeClass}">${tanggalBersih}</td>
             <td class="${strikeClass}"><strong>${custLabel}</strong></td>
             <td class="${strikeClass}">${ringkas}</td>
-            <td><span class="pay-pill ${payPillClass} ${strikeClass}">${payLabel}</span></td>
-            <td><strong class="${strikeClass}">${fmtRp(o.total)}</strong></td>
-            <td>
+            <td class="col-nowrap"><span class="pay-pill ${payPillClass} ${strikeClass}">${payLabel}</span></td>
+            <td class="col-nowrap"><strong class="${strikeClass}">${fmtRp(o.total)}</strong></td>
+            <td class="col-nowrap">
               <span class="status-pill ${canceled ? 'status-cancel' : 'status-ok'}">
                 ${canceled ? 'Dibatalkan' : (o.status_order || 'Selesai')}
               </span>
             </td>
-            <td style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn-secondary" onclick="openReceiptModal(orders[${i}])">Struk</button>
-              ${canceled ? '' : `<button class="btn-danger" onclick="cancelOrder(${i})">Cancel</button>`}
+            <td class="col-nowrap">
+              <div class="action-cell">
+                <button class="btn-secondary" onclick="openReceiptModal(orders[${i}])">Struk</button>
+                ${canceled ? '' : `<button class="btn-danger" onclick="cancelOrder(${i})">Cancel</button>`}
+              </div>
             </td>
           </tr>
         `;
@@ -1901,14 +1932,16 @@
         const imgSrc = getMenuPhotoSrc(m);
         return `
           <tr>
-            <td><img src="${imgSrc}" alt="${m.nama}" class="table-thumb" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_MENU_PHOTO}';" /></td>
+            <td class="col-nowrap"><img src="${imgSrc}" alt="${m.nama}" class="table-thumb" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_MENU_PHOTO}';" /></td>
             <td><strong>${m.nama}</strong></td>
             <td>${m.kategori}</td>
-            <td>${fmtRp(m.harga)}</td>
-            <td>${m.status}</td>
-            <td style="display:flex;gap:6px;">
-              <button class="btn-secondary" onclick="editMenu('${m.id}')">Edit</button>
-              <button class="btn-danger" onclick="deleteMenu('${m.id}')">Hapus</button>
+            <td class="col-nowrap">${fmtRp(m.harga)}</td>
+            <td class="col-nowrap">${m.status}</td>
+            <td class="col-nowrap">
+              <div class="action-cell">
+                <button class="btn-secondary" onclick="editMenu('${m.id}')">Edit</button>
+                <button class="btn-danger" onclick="deleteMenu('${m.id}')">Hapus</button>
+              </div>
             </td>
           </tr>
         `;
@@ -2030,7 +2063,7 @@
 
       const topList = Object.values(itemStats).sort((a, b) => b.qty - a.qty);
       document.getElementById('topMenuBody').innerHTML = topList.length
-        ? topList.map(x => `<tr><td>${x.nama}</td><td>${x.qty}</td><td>${fmtRp(x.omzet)}</td></tr>`).join('')
+        ? topList.map(x => `<tr><td>${x.nama}</td><td class="col-nowrap">${x.qty}</td><td class="col-nowrap">${fmtRp(x.omzet)}</td></tr>`).join('')
         : '<tr><td colspan="3">Belum ada data bulan ini.</td></tr>';
     }
 

@@ -719,8 +719,8 @@
       }
     }
 
-    /* Barcode garis vertikal acak (1D scan barcode) hitam-putih */
-    function drawRandomScanBarcode(ctx, cx, topY, width, height, seedStr) {
+    /* Barcode garis vertikal ringan (1D scan barcode) hitam-putih agar cetak secepat mungkin */
+    function drawFastScanBarcode(ctx, cx, topY, width, height, seedStr) {
       let seed = 0;
       for (let i = 0; i < seedStr.length; i++) {
         seed = ((seed << 5) - seed + seedStr.charCodeAt(i)) | 0;
@@ -732,37 +732,30 @@
       };
 
       const startX = Math.round(cx - width / 2);
-      ctx.save();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(startX - 4, topY - 2, width + 8, height + 4);
-      ctx.fillStyle = '#000000';
-
-      let x = startX;
       const endX = startX + width;
 
-      // Guard bar kiri
-      ctx.fillRect(x, topY, 2, height); x += 4;
-      ctx.fillRect(x, topY, 2, height); x += 5;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(startX, topY, 2, height);
+      ctx.fillRect(startX + 4, topY, 2, height);
 
+      let x = startX + 10;
       while (x < endX - 10) {
-        const barW = nextRand() > 0.62 ? 4 : (nextRand() > 0.25 ? 2 : 1);
-        const gapW = nextRand() > 0.65 ? 4 : (nextRand() > 0.3 ? 2 : 1);
+        const barW = nextRand() > 0.55 ? 4 : 2;
+        const gapW = nextRand() > 0.6 ? 4 : 2;
         if (x + barW <= endX - 8) {
           ctx.fillRect(x, topY, barW, height);
         }
         x += barW + gapW;
       }
 
-      // Guard bar kanan
       ctx.fillRect(endX - 6, topY, 2, height);
       ctx.fillRect(endX - 2, topY, 2, height);
-      ctx.restore();
     }
 
-    /* Native 384px, tinggi 610px -> spasi diperbesar biar proporsional & ruang putih bawah tidak kejauhan */
+    /* Native 384px, tinggi 620px -> spasi diperbesar lagi & render ringan supaya print ngebut */
     function buildFastCrispReceiptCanvas(order) {
-      const W = 384; // Lebar native head thermal 58mm (203 dpi) -> ringan & cepat
-      const H = 610; // Tinggi pas agar ruang putih bawah ringkas namun aman untuk 1–6 item
+      const W = 384; // Lebar native head thermal 58mm (203 dpi) -> paling ringan & cepat
+      const H = 620; // Tinggi pas agar spasi lega & sisa putih bawah tetap proporsional
       const padX = 10;
       const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
@@ -775,7 +768,7 @@
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: false });
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, W, H);
@@ -784,8 +777,8 @@
       ctx.textBaseline = 'top';
 
       // Ruang atas lega dari area tear-off
-      let y = 58;
-      const logoW = 176;
+      let y = 56;
+      const logoW = 172;
       const logoH = Math.round(logoW * (155 / 420));
 
       // Logo Dear Cup
@@ -861,7 +854,7 @@
       drawRotText('p', 334, 88, 48, 10);
       ctx.restore();
 
-      y += logoH + 14;
+      y += logoH + 16;
 
       const drawCentered = (txt, fontStr, rowH) => {
         ctx.font = fontStr;
@@ -872,7 +865,7 @@
       };
 
       const drawDashedLine = () => {
-        y += 8;
+        y += 10;
         ctx.save();
         ctx.setLineDash([6, 4]);
         ctx.lineWidth = 1.6;
@@ -881,24 +874,24 @@
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 12;
+        y += 14;
       };
 
       const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
 
-      drawCentered(`No: ${noBulan}`, `700 16.5px ${FONT_FAMILY}`, 27);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14.5px ${FONT_FAMILY}`, 25);
+      drawCentered(`No: ${noBulan}`, `700 16.5px ${FONT_FAMILY}`, 29);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14.5px ${FONT_FAMILY}`, 27);
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `400 15.5px ${FONT_FAMILY}`, 27);
+        drawCentered(`Customer: ${custName}`, `400 15.5px ${FONT_FAMILY}`, 29);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `700 15.5px ${FONT_FAMILY}`, 27);
+        drawCentered('*** DIBATALKAN ***', `700 15.5px ${FONT_FAMILY}`, 29);
       }
 
       drawDashedLine();
 
-      // Spasi antar item diperbesar agar proporsional & tetap muat 1–6 item
-      const itemStep = items.length >= 5 ? 25 : 29;
+      // Spasi antar item dibuat lebih besar agar lebih lega
+      const itemStep = items.length >= 5 ? 27 : 31;
       ctx.font = `400 16.5px ${FONT_FAMILY}`;
       items.forEach(it => {
         const leftTxt = `${it.qty}x ${it.nama}`;
@@ -914,7 +907,7 @@
       if (order.catatan) {
         ctx.font = `400 15px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 26;
+        y += 28;
       }
 
       drawDashedLine();
@@ -925,19 +918,19 @@
       ctx.textAlign = 'right';
       ctx.fillText(fmtRp(order.total), W - padX, y);
       ctx.textAlign = 'left';
-      y += 30;
+      y += 32;
 
       drawDashedLine();
 
-      y += 6;
-      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_FAMILY}`, 28);
+      y += 8;
+      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_FAMILY}`, 30);
 
-      // Jarak ke barcode scan acak diperbesar agar tidak mepet
-      y += 22;
+      // Jarak ke barcode scan lebih besar & ringan dicetak
+      y += 26;
       const barW = 210;
-      const barH = 40;
-      drawRandomScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
-      y += barH + 10;
+      const barH = 38;
+      drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
+      y += barH + 12;
 
       // Angka tanggal di bawah barcode (contoh: 161226)
       drawCentered(tanggalAngka, `400 14.5px ${FONT_FAMILY}`, 24);

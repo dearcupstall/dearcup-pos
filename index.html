@@ -224,11 +224,64 @@
       font-size: 0.84rem;
       cursor: pointer;
     }
+    .btn-drive-pick {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--mint-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
     .gallery-file-label {
       font-size: 0.78rem;
       color: var(--muted);
       font-weight: 600;
       word-break: break-word;
+    }
+    .drive-gallery-box {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: #fffdf8;
+    }
+    .drive-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .drive-photo-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 4px;
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .drive-photo-card:active { transform: scale(0.97); }
+    .drive-photo-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+      background: #f3ece1;
+    }
+    .drive-photo-card span {
+      font-size: 0.66rem;
+      color: var(--ink);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .photo-preview-wrap {
       display: flex;
@@ -684,26 +737,39 @@
         </div>
 
         <div class="field-group">
-          <label style="font-size:0.78rem;font-weight:700;">Foto Menu dari Gallery</label>
+          <label style="font-size:0.78rem;font-weight:700;">Foto Menu (Upload ke Drive / Pilih dari Folder Drive)</label>
           <input id="menuPhotoFile" type="file" accept="image/*,.heic,.heif" onchange="handleMenuPhotoFile(event)" style="display:none;" />
           <div class="gallery-pick-row">
-            <button type="button" class="btn-gallery" onclick="triggerGalleryPicker()">Pilih Foto dari Gallery</button>
+            <button type="button" class="btn-gallery" onclick="triggerGalleryPicker()">Upload dari Gallery</button>
+            <button type="button" class="btn-drive-pick" onclick="toggleDriveGalleryPicker()">Pilih dari Folder Drive</button>
             <span id="menuGalleryFileName" class="gallery-file-label">Belum ada foto dipilih</span>
           </div>
+
+          <div id="driveGalleryBox" class="drive-gallery-box hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong style="font-size:0.8rem;">Foto di Folder Google Drive Dear Cup</strong>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn-secondary" style="padding:4px 9px;font-size:0.74rem;" onclick="loadDriveFolderPhotos()">Muat Ulang</button>
+                <button type="button" class="btn-secondary" style="padding:4px 9px;font-size:0.74rem;" onclick="toggleDriveGalleryPicker(false)">Tutup</button>
+              </div>
+            </div>
+            <div id="drivePhotoGrid" class="drive-photo-grid"></div>
+          </div>
+
           <div style="margin-top:8px;">
             <input id="menuPhotoUrl" type="text" inputmode="url" placeholder="Atau tempel URL foto langsung (opsional, misal: https://...)" oninput="handleMenuPhotoUrl(event)" />
           </div>
           <div class="photo-preview-wrap">
             <img id="menuPhotoPreview" src="" alt="Preview Foto Menu" class="photo-preview-img" />
             <div style="flex:1;min-width:0;">
-              <div id="menuPhotoInfo" style="font-size:0.76rem;color:var(--muted);">Otomatis dikompres ringan untuk iPhone &amp; iPad.</div>
+              <div id="menuPhotoInfo" style="font-size:0.76rem;color:var(--muted);">Foto otomatis tersimpan ke Google Drive &amp; Sheets agar muncul di iPad &amp; iPhone.</div>
               <button type="button" class="btn-secondary" style="margin-top:6px;padding:5px 10px;font-size:0.76rem;" onclick="clearMenuPhoto()">Hapus Foto</button>
             </div>
           </div>
         </div>
 
         <div style="display:flex;gap:8px;margin-top:8px;">
-          <button type="submit" class="btn-primary">Simpan Menu</button>
+          <button type="submit" id="btnSaveMenu" class="btn-primary">Simpan Menu</button>
           <button type="button" class="btn-secondary" onclick="resetMenuForm()">Reset</button>
         </div>
       </form>
@@ -1119,6 +1185,7 @@
     let recipeSearchQuery = '';
     let lastReceiptBlob = null;
     let lastReceiptFileName = 'struk-dearcup-58mm.png';
+    let cachedDrivePhotos = [];
 
     const fmtRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
     const getGasUrl = () => localStorage.getItem(STORAGE_KEY_GAS) || DEFAULT_GAS_URL;
@@ -1148,10 +1215,20 @@
       renderOrders();
     }
 
+    function normalizeDriveImageUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return '';
+      const idMatch = trimmed.match(/(?:\/file\/d\/|\/d\/|[?&]id=)([a-zA-Z0-9_-]{15,})/);
+      if (idMatch && trimmed.indexOf('drive.google.com') !== -1) {
+        return `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w600`;
+      }
+      return trimmed;
+    }
+
     function getMenuPhotoSrc(menuItem) {
       const raw = menuItem && (menuItem.foto || menuItem.photo || menuItem.image || menuItem.gambar);
-      const trimmed = String(raw || '').trim();
-      return trimmed ? trimmed : FALLBACK_MENU_PHOTO;
+      const normalized = normalizeDriveImageUrl(raw);
+      return normalized ? normalized : FALLBACK_MENU_PHOTO;
     }
 
     function triggerGalleryPicker() {
@@ -1159,6 +1236,55 @@
       if (!fileInput) return;
       fileInput.value = '';
       fileInput.click();
+    }
+
+    function toggleDriveGalleryPicker(forceState) {
+      const box = document.getElementById('driveGalleryBox');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : box.classList.contains('hidden');
+      box.classList.toggle('hidden', !shouldShow);
+      if (shouldShow && !cachedDrivePhotos.length) {
+        loadDriveFolderPhotos();
+      }
+    }
+
+    async function loadDriveFolderPhotos() {
+      const grid = document.getElementById('drivePhotoGrid');
+      const url = getGasUrl();
+      if (!url) {
+        grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">URL Apps Script belum diatur di Rekap & Drive.</div>';
+        return;
+      }
+      grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">Memuat foto dari folder Drive...</div>';
+      try {
+        const res = await fetch(url + '?action=listDrivePhotos');
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.photos)) {
+          cachedDrivePhotos = data.photos;
+          if (!cachedDrivePhotos.length) {
+            grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">Belum ada file gambar di folder Drive tersebut.</div>';
+            return;
+          }
+          grid.innerHTML = cachedDrivePhotos.map((p, idx) => `
+            <button type="button" class="drive-photo-card" onclick="selectDrivePhoto(${idx})">
+              <img src="${p.url}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_MENU_PHOTO}';" />
+              <span>${p.name}</span>
+            </button>
+          `).join('');
+        } else {
+          grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--danger);">Gagal memuat folder Drive. Pastikan Apps Script sudah di-deploy ulang.</div>';
+        }
+      } catch (e) {
+        grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--danger);">Koneksi gagal saat memuat foto Drive.</div>';
+      }
+    }
+
+    function selectDrivePhoto(idx) {
+      const item = cachedDrivePhotos[idx];
+      if (!item || !item.url) return;
+      document.getElementById('menuPhotoFile').value = '';
+      document.getElementById('menuPhotoUrl').value = item.url;
+      updatePhotoPreviewUI(item.url, `Dipilih dari Drive: ${item.name}. Klik Simpan Menu.`, item.name);
+      toggleDriveGalleryPicker(false);
     }
 
     function readFileAsDataUrl(file) {
@@ -1186,7 +1312,7 @@
       });
     }
 
-    async function compressImageFileToDataUrl(file, maxSize = 280, quality = 0.68) {
+    async function compressImageFileToDataUrl(file, maxSize = 480, quality = 0.78) {
       const rawUrl = await readFileAsDataUrl(file);
       const img = await loadImageElement(rawUrl);
       let w = img.naturalWidth || img.width || maxSize;
@@ -1209,8 +1335,9 @@
     }
 
     function updatePhotoPreviewUI(src, infoText, fileNameText) {
-      const finalSrc = (src && String(src).trim()) ? String(src).trim() : FALLBACK_MENU_PHOTO;
-      document.getElementById('menuFotoData').value = (src && String(src).trim()) ? String(src).trim() : '';
+      const normalizedSrc = normalizeDriveImageUrl(src);
+      const finalSrc = normalizedSrc ? normalizedSrc : FALLBACK_MENU_PHOTO;
+      document.getElementById('menuFotoData').value = normalizedSrc;
       const previewImg = document.getElementById('menuPhotoPreview');
       previewImg.onerror = () => { previewImg.src = FALLBACK_MENU_PHOTO; };
       previewImg.src = finalSrc;
@@ -1231,20 +1358,20 @@
       infoEl.textContent = 'Memproses foto dari gallery...';
 
       try {
-        const compressed = await compressImageFileToDataUrl(file, 280, 0.68);
+        const compressed = await compressImageFileToDataUrl(file, 480, 0.78);
         document.getElementById('menuPhotoUrl').value = '';
         const approxKb = Math.max(1, Math.round((compressed.length * 3) / 4 / 1024));
-        updatePhotoPreviewUI(compressed, `Foto dari gallery siap (~${approxKb} KB). Klik Simpan Menu.`, file.name || 'Foto dari gallery');
+        updatePhotoPreviewUI(compressed, `Siap upload ke Google Drive (~${approxKb} KB). Klik Simpan Menu.`, file.name || 'Foto dari gallery');
       } catch (e) {
         try {
           const fallbackUrl = await readFileAsDataUrl(file);
           if (typeof fallbackUrl === 'string' && fallbackUrl.startsWith('data:image/')) {
             document.getElementById('menuPhotoUrl').value = '';
-            updatePhotoPreviewUI(fallbackUrl, 'Foto dari gallery dimuat. Klik Simpan Menu.', file.name || 'Foto dari gallery');
+            updatePhotoPreviewUI(fallbackUrl, 'Siap upload ke Google Drive. Klik Simpan Menu.', file.name || 'Foto dari gallery');
             return;
           }
         } catch (_) {}
-        infoEl.textContent = 'Foto tidak bisa dibaca browser (coba foto lain atau tempel URL foto).';
+        infoEl.textContent = 'Foto tidak bisa dibaca browser (coba pilih dari Folder Drive atau tempel URL foto).';
       }
     }
 
@@ -1252,9 +1379,10 @@
       const url = event.target.value.trim();
       if (url) {
         document.getElementById('menuPhotoFile').value = '';
-        updatePhotoPreviewUI(url, 'Menggunakan URL foto menu.', 'Menggunakan URL foto');
+        const normalized = normalizeDriveImageUrl(url);
+        updatePhotoPreviewUI(normalized, 'Menggunakan link foto menu.', 'Link foto siap disimpan');
       } else {
-        updatePhotoPreviewUI('', 'Otomatis dikompres ringan untuk iPhone & iPad.', 'Belum ada foto dipilih');
+        updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets agar muncul di iPad & iPhone.', 'Belum ada foto dipilih');
       }
     }
 
@@ -1373,9 +1501,10 @@
           if (Array.isArray(data.menus) && data.menus.length) {
             menus = data.menus.map(remoteM => {
               const localM = menus.find(x => String(x.id) === String(remoteM.id));
+              const chosenFoto = remoteM.foto || (localM && localM.foto) || '';
               return {
                 ...remoteM,
-                foto: remoteM.foto || (localM && localM.foto) || ''
+                foto: normalizeDriveImageUrl(chosenFoto)
               };
             });
           }
@@ -1957,12 +2086,12 @@
       document.getElementById('menuCategory').value = m.kategori;
       document.getElementById('menuStatus').value = m.status || 'tersedia';
       document.getElementById('menuPhotoFile').value = '';
-      const fotoVal = m.foto || '';
+      const fotoVal = normalizeDriveImageUrl(m.foto || '');
       document.getElementById('menuPhotoUrl').value = /^https?:\/\//i.test(fotoVal) ? fotoVal : '';
       updatePhotoPreviewUI(
         fotoVal,
         fotoVal ? 'Foto menu tersimpan.' : 'Pakai ilustrasi default.',
-        fotoVal ? (/^https?:\/\//i.test(fotoVal) ? 'Menggunakan URL foto' : 'Foto tersimpan') : 'Belum ada foto dipilih'
+        fotoVal ? (/^https?:\/\//i.test(fotoVal) ? 'Link foto Google Drive / Web' : 'Foto tersimpan') : 'Belum ada foto dipilih'
       );
     }
 
@@ -1974,17 +2103,41 @@
       document.getElementById('menuStatus').value = 'tersedia';
       document.getElementById('menuPhotoFile').value = '';
       document.getElementById('menuPhotoUrl').value = '';
-      updatePhotoPreviewUI('', 'Otomatis dikompres ringan untuk iPhone & iPad.', 'Belum ada foto dipilih');
+      updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets agar muncul di iPad & iPhone.', 'Belum ada foto dipilih');
     }
 
     async function saveMenu(e) {
       e.preventDefault();
+      const saveBtn = document.getElementById('btnSaveMenu');
+      const badge = document.getElementById('syncStatus');
+      const infoEl = document.getElementById('menuPhotoInfo');
       const existingId = document.getElementById('menuId').value;
       const nextNum = menus.length + 1;
       const id = existingId || ('B' + String(nextNum).padStart(2, '0') + '-' + String(Date.now()).slice(-3));
       const fotoData = document.getElementById('menuFotoData').value.trim();
-      const fotoUrl = document.getElementById('menuPhotoUrl').value.trim();
-      const finalFoto = fotoData || fotoUrl || '';
+      const fotoUrl = normalizeDriveImageUrl(document.getElementById('menuPhotoUrl').value.trim());
+      let finalFoto = fotoData || fotoUrl || '';
+
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Menyimpan...';
+      }
+
+      if (finalFoto.startsWith('data:image/') && getGasUrl()) {
+        if (badge) badge.textContent = 'Uploading Photo...';
+        if (infoEl) infoEl.textContent = 'Mengunggah foto ke folder Google Drive...';
+        try {
+          const upRes = await callGasPost({
+            action: 'uploadMenuPhoto',
+            menuId: id,
+            dataUrl: finalFoto
+          });
+          if (upRes && upRes.ok && upRes.url) {
+            finalFoto = upRes.url;
+            cachedDrivePhotos = [];
+          }
+        } catch (uploadErr) {}
+      }
 
       const menuObj = {
         id,
@@ -2000,23 +2153,33 @@
 
       const savedOk = saveLocal();
       if (!savedOk) {
-        alert('Penyimpanan lokal browser penuh. Foto tetap tampil di sesi ini, atau gunakan URL foto agar lebih hemat ruang.');
+        alert('Penyimpanan lokal browser penuh. Foto tetap diunggah ke Google Drive.');
       }
-      resetMenuForm();
-      renderPos();
-      renderMenuTable();
 
       if (getGasUrl()) {
-        const badge = document.getElementById('syncStatus');
         const prevText = badge ? badge.textContent : 'Drive Connected';
         if (badge) badge.textContent = 'Saving Menu...';
         try {
           const res = await callGasPost({ action: 'upsertMenu', menu: menuObj });
+          if (res && res.ok && res.menu && res.menu.foto) {
+            const localIdx = menus.findIndex(x => String(x.id) === String(id));
+            if (localIdx >= 0) menus[localIdx].foto = res.menu.foto;
+            saveLocal();
+          }
           if (badge) badge.textContent = (res && res.ok) ? 'Drive Connected' : 'Sync Error';
         } catch (err) {
           if (badge) badge.textContent = prevText;
         }
       }
+
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Simpan Menu';
+      }
+
+      resetMenuForm();
+      renderPos();
+      renderMenuTable();
     }
 
     async function deleteMenu(id) {
@@ -2123,7 +2286,7 @@
 
     document.getElementById('headerBrandLogo').src = BRAND_LOGO_DATA_URL;
     document.getElementById('gasUrlInput').value = getGasUrl();
-    updatePhotoPreviewUI('', 'Otomatis dikompres ringan untuk iPhone & iPad.', 'Belum ada foto dipilih');
+    updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets agar muncul di iPad & iPhone.', 'Belum ada foto dipilih');
     refreshAll();
   </script>
 </body>

@@ -226,7 +226,6 @@
       flex-shrink: 0;
     }
 
-    /* Tab Recipe detail takaran dari Resep_Tiap_Menu */
     .recipe-banner {
       background: var(--amber-soft);
       border: 1.5px solid var(--border);
@@ -682,7 +681,7 @@
       <div class="recipe-banner">
         <strong>Panduan Sugar &amp; Mint:</strong>
         Cokelat: No sugar = <em>tidak bisa (bubuk sudah manis)</em> • Less sugar = <em>0 gr</em> • Normal sugar = <em>5 gr</em> •
-        Mint Chocomint: <em>30 ml susu + 15 ml sirup + 2 tetes biru, lalu 90 ml sisanya (total 120 ml)</em>.
+        Mint Chocomint: <em>30 ml susu + 18 ml sirup + 2 tetes biru, lalu 90 ml sisanya (total 120 ml)</em>.
       </div>
 
       <div class="search-row">
@@ -773,7 +772,7 @@
     const STORAGE_KEY_GAS = 'dearcup_gas_url_v1';
     const STORAGE_KEY_MENUS = 'dearcup_menus_v1';
     const STORAGE_KEY_ORDERS = 'dearcup_orders_v1';
-    const STORAGE_KEY_RECIPES = 'dearcup_recipes_tiap_menu_v1';
+    const STORAGE_KEY_RECIPES = 'dearcup_recipes_tiap_menu_v2';
 
     function buildDearCupBrandLogoDataUrl() {
       const c = document.createElement('canvas');
@@ -894,7 +893,6 @@
       { id: 'B06', nama: 'Chocomint Bliss', kategori: 'Cokelat Mint', harga: 20000, status: 'tersedia', foto: '' }
     ];
 
-    /* Data persis dari Resep_Tiap_Menu: A. Reguler (14 oz) & B. Event (6,5 oz) */
     const DEFAULT_RECIPES = [
       /* A. RESEP MENU REGULER (14 OZ — DENGAN SEDOTAN) */
       {
@@ -962,7 +960,7 @@
           { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
           { item: 'Sedotan 14 oz', qty: '1 pcs' }
         ],
-        subInfo: '<strong>Cara buat mintnya:</strong> 30 ml susu + 15 ml sirup + 2 tetes biru, lalu 90 ml sisanya (total 120 ml).',
+        subInfo: '<strong>Cara buat mintnya:</strong> 30 ml susu + 18 ml sirup + 2 tetes biru, lalu 90 ml sisanya (total 120 ml).',
         cara: 'Campur 15 gr Dilco Dark Chocolate + 40 ml air biasa + 18 ml/gr Sirup Peppermint Tofico + 120 ml Susu UHT Diamond + 5 gr Krimer Max ke PET Cup 14 oz + Lid + sedotan.'
       },
 

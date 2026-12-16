@@ -206,6 +206,29 @@
       background: #faf8f5;
       display: block;
     }
+    .gallery-pick-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .btn-gallery {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .gallery-file-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      word-break: break-word;
+    }
     .photo-preview-wrap {
       display: flex;
       align-items: center;
@@ -632,10 +655,14 @@
         </div>
 
         <div class="field-group">
-          <label style="font-size:0.78rem;font-weight:700;">Foto Menu (Upload dari iPad/iPhone atau Link URL)</label>
-          <input id="menuPhotoFile" type="file" accept="image/*" onchange="handleMenuPhotoFile(event)" />
-          <div style="margin-top:6px;">
-            <input id="menuPhotoUrl" type="url" placeholder="Atau tempel URL foto (opsional, misal: https://...)" oninput="handleMenuPhotoUrl(event)" />
+          <label style="font-size:0.78rem;font-weight:700;">Foto Menu dari Gallery</label>
+          <input id="menuPhotoFile" type="file" accept="image/*,.heic,.heif" onchange="handleMenuPhotoFile(event)" style="display:none;" />
+          <div class="gallery-pick-row">
+            <button type="button" class="btn-gallery" onclick="triggerGalleryPicker()">Pilih Foto dari Gallery</button>
+            <span id="menuGalleryFileName" class="gallery-file-label">Belum ada foto dipilih</span>
+          </div>
+          <div style="margin-top:8px;">
+            <input id="menuPhotoUrl" type="text" inputmode="url" placeholder="Atau tempel URL foto langsung (opsional, misal: https://...)" oninput="handleMenuPhotoUrl(event)" />
           </div>
           <div class="photo-preview-wrap">
             <img id="menuPhotoPreview" src="" alt="Preview Foto Menu" class="photo-preview-img" />
@@ -894,7 +921,6 @@
     ];
 
     const DEFAULT_RECIPES = [
-      /* A. RESEP MENU REGULER (14 OZ — DENGAN SEDOTAN) */
       {
         id: 'A-KOPI-14',
         nama: 'Kopi Susu (Creamy / Bold)',
@@ -963,8 +989,6 @@
         subInfo: '<strong>Cara buat mintnya:</strong> 30 ml susu + 18 ml sirup + 2 tetes biru, lalu 90 ml sisanya (total 120 ml).',
         cara: 'Campur 15 gr Dilco Dark Chocolate + 40 ml air biasa + 18 ml/gr Sirup Peppermint Tofico + 120 ml Susu UHT Diamond + 5 gr Krimer Max ke PET Cup 14 oz + Lid + sedotan.'
       },
-
-      /* B. RESEP MENU EVENT (6,5 OZ — TANPA SEDOTAN) */
       {
         id: 'B-KOPI-65',
         nama: 'Kopi Susu (Creamy / Bold)',
@@ -1101,39 +1125,61 @@
       return trimmed ? trimmed : FALLBACK_MENU_PHOTO;
     }
 
-    function compressImageFileToDataUrl(file, maxSize = 320, quality = 0.72) {
+    function triggerGalleryPicker() {
+      const fileInput = document.getElementById('menuPhotoFile');
+      if (!fileInput) return;
+      fileInput.value = '';
+      fileInput.click();
+    }
+
+    function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
-          img.onload = () => {
-            let w = img.width || maxSize;
-            let h = img.height || maxSize;
-            if (w > h && w > maxSize) {
-              h = Math.round((h * maxSize) / w);
-              w = maxSize;
-            } else if (h >= w && h > maxSize) {
-              w = Math.round((w * maxSize) / h);
-              h = maxSize;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(w, 1);
-            canvas.height = Math.max(h, 1);
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
+        if (typeof FileReader !== 'undefined') {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('FileReader error'));
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        } else if (typeof URL !== 'undefined' && URL.createObjectURL) {
+          resolve(URL.createObjectURL(file));
+        } else {
+          reject(new Error('No file reader available'));
+        }
       });
     }
 
-    function updatePhotoPreviewUI(src, infoText) {
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onerror = () => reject(new Error('Image decode error'));
+        img.onload = () => resolve(img);
+        img.src = src;
+      });
+    }
+
+    async function compressImageFileToDataUrl(file, maxSize = 280, quality = 0.68) {
+      const rawUrl = await readFileAsDataUrl(file);
+      const img = await loadImageElement(rawUrl);
+      let w = img.naturalWidth || img.width || maxSize;
+      let h = img.naturalHeight || img.height || maxSize;
+      if (w > h && w > maxSize) {
+        h = Math.max(1, Math.round((h * maxSize) / w));
+        w = maxSize;
+      } else if (h >= w && h > maxSize) {
+        w = Math.max(1, Math.round((w * maxSize) / h));
+        h = maxSize;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      return canvas.toDataURL('image/jpeg', quality);
+    }
+
+    function updatePhotoPreviewUI(src, infoText, fileNameText) {
       const finalSrc = (src && String(src).trim()) ? String(src).trim() : FALLBACK_MENU_PHOTO;
       document.getElementById('menuFotoData').value = (src && String(src).trim()) ? String(src).trim() : '';
       const previewImg = document.getElementById('menuPhotoPreview');
@@ -1142,19 +1188,34 @@
       if (infoText) {
         document.getElementById('menuPhotoInfo').textContent = infoText;
       }
+      if (typeof fileNameText === 'string') {
+        document.getElementById('menuGalleryFileName').textContent = fileNameText;
+      }
     }
 
     async function handleMenuPhotoFile(event) {
-      const file = event.target.files && event.target.files[0];
+      const inputEl = event && event.target;
+      const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file) return;
-      document.getElementById('menuPhotoInfo').textContent = 'Mengompres foto...';
+      const infoEl = document.getElementById('menuPhotoInfo');
+      document.getElementById('menuGalleryFileName').textContent = file.name || 'Foto dari gallery';
+      infoEl.textContent = 'Memproses foto dari gallery...';
+
       try {
-        const compressed = await compressImageFileToDataUrl(file, 320, 0.72);
+        const compressed = await compressImageFileToDataUrl(file, 280, 0.68);
         document.getElementById('menuPhotoUrl').value = '';
-        const approxKb = Math.round((compressed.length * 3) / 4 / 1024);
-        updatePhotoPreviewUI(compressed, `Foto siap (~${approxKb} KB, hemat memori).`);
+        const approxKb = Math.max(1, Math.round((compressed.length * 3) / 4 / 1024));
+        updatePhotoPreviewUI(compressed, `Foto dari gallery siap (~${approxKb} KB). Klik Simpan Menu.`, file.name || 'Foto dari gallery');
       } catch (e) {
-        document.getElementById('menuPhotoInfo').textContent = 'Gagal memproses foto, coba gambar lain.';
+        try {
+          const fallbackUrl = await readFileAsDataUrl(file);
+          if (typeof fallbackUrl === 'string' && fallbackUrl.startsWith('data:image/')) {
+            document.getElementById('menuPhotoUrl').value = '';
+            updatePhotoPreviewUI(fallbackUrl, 'Foto dari gallery dimuat. Klik Simpan Menu.', file.name || 'Foto dari gallery');
+            return;
+          }
+        } catch (_) {}
+        infoEl.textContent = 'Foto tidak bisa dibaca browser (coba foto lain atau tempel URL foto).';
       }
     }
 
@@ -1162,16 +1223,16 @@
       const url = event.target.value.trim();
       if (url) {
         document.getElementById('menuPhotoFile').value = '';
-        updatePhotoPreviewUI(url, 'Menggunakan URL foto menu.');
+        updatePhotoPreviewUI(url, 'Menggunakan URL foto menu.', 'Menggunakan URL foto');
       } else {
-        updatePhotoPreviewUI('', 'Otomatis dikompres ringan untuk iPhone & iPad.');
+        updatePhotoPreviewUI('', 'Otomatis dikompres ringan untuk iPhone & iPad.', 'Belum ada foto dipilih');
       }
     }
 
     function clearMenuPhoto() {
       document.getElementById('menuPhotoFile').value = '';
       document.getElementById('menuPhotoUrl').value = '';
-      updatePhotoPreviewUI('', 'Foto dikosongkan (pakai ilustrasi default).');
+      updatePhotoPreviewUI('', 'Foto dikosongkan (pakai ilustrasi default).', 'Belum ada foto dipilih');
     }
 
     function formatCleanDate(rawDate, fallbackCreatedAt) {
@@ -1226,7 +1287,10 @@
         localStorage.setItem(STORAGE_KEY_MENUS, JSON.stringify(menus));
         localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
         localStorage.setItem(STORAGE_KEY_RECIPES, JSON.stringify(recipes));
-      } catch (e) {}
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
     function switchTab(tabName) {
@@ -1239,7 +1303,7 @@
       if (tabName === 'orders') renderOrders();
       if (tabName === 'menu') {
         if (!document.getElementById('menuPhotoPreview').getAttribute('src')) {
-          updatePhotoPreviewUI(document.getElementById('menuFotoData').value, null);
+          updatePhotoPreviewUI(document.getElementById('menuFotoData').value, null, null);
         }
         renderMenuTable();
       }
@@ -1862,7 +1926,11 @@
       document.getElementById('menuPhotoFile').value = '';
       const fotoVal = m.foto || '';
       document.getElementById('menuPhotoUrl').value = /^https?:\/\//i.test(fotoVal) ? fotoVal : '';
-      updatePhotoPreviewUI(fotoVal, fotoVal ? 'Foto menu tersimpan.' : 'Pakai ilustrasi default.');
+      updatePhotoPreviewUI(
+        fotoVal,
+        fotoVal ? 'Foto menu tersimpan.' : 'Pakai ilustrasi default.',
+        fotoVal ? (/^https?:\/\//i.test(fotoVal) ? 'Menggunakan URL foto' : 'Foto tersimpan') : 'Belum ada foto dipilih'
+      );
     }
 
     function resetMenuForm() {
@@ -1873,7 +1941,7 @@
       document.getElementById('menuStatus').value = 'tersedia';
       document.getElementById('menuPhotoFile').value = '';
       document.getElementById('menuPhotoUrl').value = '';
-      updatePhotoPreviewUI('', 'Otomatis dikompres ringan untuk iPhone & iPad.');
+      updatePhotoPreviewUI('', 'Otomatis dikompres ringan untuk iPhone & iPad.', 'Belum ada foto dipilih');
     }
 
     async function saveMenu(e) {
@@ -1897,7 +1965,10 @@
       if (idx >= 0) menus[idx] = menuObj;
       else menus.push(menuObj);
 
-      saveLocal();
+      const savedOk = saveLocal();
+      if (!savedOk) {
+        alert('Penyimpanan lokal browser penuh. Foto tetap tampil di sesi ini, atau gunakan URL foto agar lebih hemat ruang.');
+      }
       resetMenuForm();
       renderPos();
       renderMenuTable();
@@ -2019,7 +2090,7 @@
 
     document.getElementById('headerBrandLogo').src = BRAND_LOGO_DATA_URL;
     document.getElementById('gasUrlInput').value = getGasUrl();
-    updatePhotoPreviewUI('', 'Otomatis dikompres ringan untuk iPhone & iPad.');
+    updatePhotoPreviewUI('', 'Otomatis dikompres ringan untuk iPhone & iPad.', 'Belum ada foto dipilih');
     refreshAll();
   </script>
 </body>

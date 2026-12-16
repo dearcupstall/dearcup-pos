@@ -482,6 +482,14 @@
       return `${y}-${m}-${d}`;
     }
 
+    function formatDDMMYY(cleanDate) {
+      const parts = String(cleanDate || '').split('-');
+      if (parts.length === 3) {
+        return `${parts[2]}${parts[1]}${parts[0].slice(-2)}`;
+      }
+      return '161226';
+    }
+
     function formatCleanTime(createdAt) {
       const dt = new Date(createdAt || Date.now());
       if (isNaN(dt.getTime())) return '00.00';
@@ -609,7 +617,7 @@
 
     function addToCart(menuId) {
       const item = menus.find(m => String(m.id) === String(menuId));
-      if (!item || String(m.status || '').toLowerCase() === 'habis') return;
+      if (!item || String(item.status || '').toLowerCase() === 'habis') return;
       const existing = cart.find(c => String(c.id) === String(menuId));
       if (existing) existing.qty += 1;
       else cart.push({ id: item.id, nama: item.nama, harga: Number(item.harga), qty: 1 });
@@ -711,95 +719,47 @@
       }
     }
 
-    function drawMonoIgQrCode(ctx, cx, cy, size) {
-      const N = 25;
-      const cell = size / N;
-      const startX = Math.round(cx - size / 2);
-      const startY = Math.round(cy - size / 2);
-
-      const finder = Array.from({ length: N }, () => Array(N).fill(false));
-      const reserved = Array.from({ length: N }, () => Array(N).fill(false));
-
-      const placeFinder = (r0, c0) => {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r, cc = c0 + c;
-            if (rr >= 0 && rr < N && cc >= 0 && cc < N) {
-              reserved[rr][cc] = true;
-              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-              const border = r === 0 || r === 6 || c === 0 || c === 6;
-              const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-              finder[rr][cc] = inBox && (border || inner);
-            }
-          }
-        }
-      };
-
-      placeFinder(0, 0);
-      placeFinder(0, N - 7);
-      placeFinder(N - 7, 0);
-
-      for (let r = 9; r <= 15; r++) {
-        for (let c = 9; c <= 15; c++) {
-          reserved[r][c] = true;
-        }
+    /* Barcode garis vertikal acak (1D scan barcode) hitam-putih */
+    function drawRandomScanBarcode(ctx, cx, topY, width, height, seedStr) {
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        seed = ((seed << 5) - seed + seedStr.charCodeAt(i)) | 0;
       }
-
-      ctx.save();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(startX - 4, startY - 4, size + 8, size + 8);
-
-      ctx.fillStyle = '#000000';
-      let seed = 20261216;
+      seed = (seed ^ 0x9e3779b9) >>> 0;
       const nextRand = () => {
         seed = (seed * 1664525 + 1013904223) >>> 0;
         return seed / 4294967296;
       };
 
-      for (let r = 0; r < N; r++) {
-        for (let c = 0; c < N; c++) {
-          const x = Math.round(startX + c * cell);
-          const y = Math.round(startY + r * cell);
-          const w = Math.ceil((c + 1) * cell) - Math.floor(c * cell);
-          const h = Math.ceil((r + 1) * cell) - Math.floor(r * cell);
+      const startX = Math.round(cx - width / 2);
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(startX - 4, topY - 2, width + 8, height + 4);
+      ctx.fillStyle = '#000000';
 
-          if (finder[r][c]) {
-            ctx.fillRect(x, y, w, h);
-          } else if (!reserved[r][c] && nextRand() > 0.52) {
-            ctx.fillRect(x, y, w, h);
-          }
+      let x = startX;
+      const endX = startX + width;
+
+      // Guard bar kiri
+      ctx.fillRect(x, topY, 2, height); x += 4;
+      ctx.fillRect(x, topY, 2, height); x += 5;
+
+      while (x < endX - 10) {
+        const barW = nextRand() > 0.62 ? 4 : (nextRand() > 0.25 ? 2 : 1);
+        const gapW = nextRand() > 0.65 ? 4 : (nextRand() > 0.3 ? 2 : 1);
+        if (x + barW <= endX - 8) {
+          ctx.fillRect(x, topY, barW, height);
         }
+        x += barW + gapW;
       }
 
-      const icSize = Math.round(cell * 5.2);
-      const icX = Math.round(cx - icSize / 2);
-      const icY = Math.round(cy - icSize / 2);
-      const rad = Math.round(icSize * 0.28);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.roundRect(icX - 2, icY - 2, icSize + 4, icSize + 4, rad + 2);
-      ctx.fill();
-
-      ctx.strokeStyle = '#000000';
-      ctx.lineWidth = Math.max(1.8, cell * 0.45);
-      ctx.beginPath();
-      ctx.roundRect(icX, icY, icSize, icSize, rad);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, icSize * 0.25, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#000000';
-      ctx.beginPath();
-      ctx.arc(icX + icSize * 0.74, icY + icSize * 0.26, Math.max(1.5, cell * 0.24), 0, Math.PI * 2);
-      ctx.fill();
-
+      // Guard bar kanan
+      ctx.fillRect(endX - 6, topY, 2, height);
+      ctx.fillRect(endX - 2, topY, 2, height);
       ctx.restore();
     }
 
-    /* Native 384px, tinggi tetap 710px -> jarak atas logo lebih lega, semua tulisan sedikit diperbesar, sobekan konsisten */
+    /* Native 384px, tinggi tetap 710px -> jarak atas logo lega, tulisan besar, jarak ke barcode lega, sobekan konsisten */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384; // Lebar native head thermal 58mm (203 dpi) -> ringan & cepat
       const H = 710; // Tinggi tetap agar titik sobekan konsisten untuk 1–6 item
@@ -807,6 +767,7 @@
       const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
+      const tanggalAngka = formatDDMMYY(tanggalBersih);
       const jamBersih = formatCleanTime(order.created_at);
       const canceled = isOrderCanceled(order);
       const custName = String(order.nama_customer || '').trim();
@@ -937,7 +898,7 @@
       drawDashedLine();
 
       // Font menu & harga normal (tidak bold), diperbesar sedikit
-      const itemStep = items.length >= 5 ? 24 : 27;
+      const itemStep = items.length >= 5 ? 23 : 26;
       ctx.font = `400 16.5px ${FONT_FAMILY}`;
       items.forEach(it => {
         const leftTxt = `${it.qty}x ${it.nama}`;
@@ -953,7 +914,7 @@
       if (order.catatan) {
         ctx.font = `400 15px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 24;
+        y += 23;
       }
 
       drawDashedLine();
@@ -964,18 +925,22 @@
       ctx.textAlign = 'right';
       ctx.fillText(fmtRp(order.total), W - padX, y);
       ctx.textAlign = 'left';
-      y += 27;
+      y += 26;
 
       drawDashedLine();
 
       y += 4;
-      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_FAMILY}`, 25);
+      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_FAMILY}`, 24);
 
-      const qrSize = 84;
-      const qrCenterY = y + qrSize / 2 + 2;
-      drawMonoIgQrCode(ctx, W / 2, qrCenterY, qrSize);
-      y += qrSize + 7;
-      drawCentered('@dearcup_', `400 13.5px ${FONT_FAMILY}`, 21);
+      // Jarak lebih jauh ke barcode scan acak agar tidak mepet
+      y += 20;
+      const barW = 210;
+      const barH = 44;
+      drawRandomScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
+      y += barH + 8;
+
+      // Angka tanggal di bawah barcode (contoh: 161226)
+      drawCentered(tanggalAngka, `400 14.5px ${FONT_FAMILY}`, 22);
 
       return canvas;
     }

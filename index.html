@@ -754,10 +754,10 @@
       ctx.fillRect(endX - 2, yTop, 2, hBar);
     }
 
-    /* Native 384px, tinggi 652px -> posisi turun sedikit dari tear-off atas & font lebih tegas */
+    /* Native 384px, tinggi 652px -> bold hanya pada Nomor dan TOTAL */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384; // Lebar native head thermal 58mm (203 dpi) -> paling ringan & cepat
-      const H = 652; // Sedikit lebih tinggi agar turun dari atas tanpa sisa bawah berlebih
+      const H = 652;
       const padX = 12;
       const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
@@ -780,12 +780,10 @@
       ctx.lineCap = 'round';
       ctx.textBaseline = 'top';
 
-      // Turun sedikit dari area tear-off atas
       let y = 76;
       const logoW = 172;
       const logoH = Math.round(logoW * (155 / 420));
 
-      // Logo Dear Cup
       const lx = Math.round((W - logoW) / 2);
       const scaleLogo = logoW / 420;
       ctx.save();
@@ -859,7 +857,6 @@
 
       y = Math.round(y + logoH + 16);
 
-      // Font tegas & jelas (weight 600/700, ukuran bulat) supaya tidak berbayang saat print
       const FONT_STACK = 'Arial, Helvetica, sans-serif';
 
       const drawCentered = (txt, fontStr, rowH) => {
@@ -883,19 +880,23 @@
         y = Math.round(y + 14);
       };
 
+      // Bold hanya pada Nomor
       drawCentered(`No: ${noBulan}`, `700 17px ${FONT_STACK}`, 29);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `600 15px ${FONT_STACK}`, 27);
+      // Tanggal, jam, dan tipe order (Regular) tidak bold
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 15px ${FONT_STACK}`, 27);
+      // Nama customer tidak bold
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `600 16px ${FONT_STACK}`, 29);
+        drawCentered(`Customer: ${custName}`, `400 16px ${FONT_STACK}`, 29);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `700 16px ${FONT_STACK}`, 29);
+        drawCentered('*** DIBATALKAN ***', `400 16px ${FONT_STACK}`, 29);
       }
 
       drawDashedLine();
 
+      // Menu dan harga tidak bold
       const itemStep = items.length >= 5 ? 27 : 31;
-      ctx.font = `600 17px ${FONT_STACK}`;
+      ctx.font = `400 17px ${FONT_STACK}`;
       items.forEach(it => {
         const yRow = Math.round(y);
         const leftTxt = `${it.qty}x ${it.nama}`;
@@ -909,13 +910,14 @@
       });
 
       if (order.catatan) {
-        ctx.font = `600 15px ${FONT_STACK}`;
+        ctx.font = `400 15px ${FONT_STACK}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, Math.round(y));
         y = Math.round(y + 28);
       }
 
       drawDashedLine();
 
+      // Bold hanya pada TOTAL
       ctx.font = `700 20px ${FONT_STACK}`;
       const yTotal = Math.round(y);
       ctx.textAlign = 'left';
@@ -927,8 +929,9 @@
 
       drawDashedLine();
 
+      // Thank you & tanggal barcode tidak bold
       y = Math.round(y + 8);
-      drawCentered('Thank you for being part of us ♥︎', `600 15px ${FONT_STACK}`, 30);
+      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_STACK}`, 30);
 
       y = Math.round(y + 24);
       const barW = 210;
@@ -936,7 +939,7 @@
       drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
       y = Math.round(y + barH + 12);
 
-      drawCentered(tanggalAngka, `600 15px ${FONT_STACK}`, 24);
+      drawCentered(tanggalAngka, `400 15px ${FONT_STACK}`, 24);
 
       return canvas;
     }

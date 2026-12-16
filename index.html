@@ -759,10 +759,10 @@
       ctx.restore();
     }
 
-    /* Native 384px, tinggi tetap 710px -> jarak atas logo lega, tulisan besar, jarak ke barcode lega, sobekan konsisten */
+    /* Native 384px, tinggi 610px -> spasi diperbesar biar proporsional & ruang putih bawah tidak kejauhan */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384; // Lebar native head thermal 58mm (203 dpi) -> ringan & cepat
-      const H = 710; // Tinggi tetap agar titik sobekan konsisten untuk 1–6 item
+      const H = 610; // Tinggi pas agar ruang putih bawah ringkas namun aman untuk 1–6 item
       const padX = 10;
       const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
@@ -783,9 +783,9 @@
       ctx.strokeStyle = '#000000';
       ctx.textBaseline = 'top';
 
-      // Jarak atas diperlebar agar logo tidak mepet ke bagian tear-off atas
-      let y = 78;
-      const logoW = 180;
+      // Ruang atas lega dari area tear-off
+      let y = 58;
+      const logoW = 176;
       const logoH = Math.round(logoW * (155 / 420));
 
       // Logo Dear Cup
@@ -861,7 +861,7 @@
       drawRotText('p', 334, 88, 48, 10);
       ctx.restore();
 
-      y += logoH + 12;
+      y += logoH + 14;
 
       const drawCentered = (txt, fontStr, rowH) => {
         ctx.font = fontStr;
@@ -872,7 +872,7 @@
       };
 
       const drawDashedLine = () => {
-        y += 6;
+        y += 8;
         ctx.save();
         ctx.setLineDash([6, 4]);
         ctx.lineWidth = 1.6;
@@ -881,24 +881,24 @@
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 10;
+        y += 12;
       };
 
       const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
 
-      drawCentered(`No: ${noBulan}`, `700 16.5px ${FONT_FAMILY}`, 25);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14.5px ${FONT_FAMILY}`, 23);
+      drawCentered(`No: ${noBulan}`, `700 16.5px ${FONT_FAMILY}`, 27);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14.5px ${FONT_FAMILY}`, 25);
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `400 15.5px ${FONT_FAMILY}`, 25);
+        drawCentered(`Customer: ${custName}`, `400 15.5px ${FONT_FAMILY}`, 27);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `700 15.5px ${FONT_FAMILY}`, 25);
+        drawCentered('*** DIBATALKAN ***', `700 15.5px ${FONT_FAMILY}`, 27);
       }
 
       drawDashedLine();
 
-      // Font menu & harga normal (tidak bold), diperbesar sedikit
-      const itemStep = items.length >= 5 ? 23 : 26;
+      // Spasi antar item diperbesar agar proporsional & tetap muat 1–6 item
+      const itemStep = items.length >= 5 ? 25 : 29;
       ctx.font = `400 16.5px ${FONT_FAMILY}`;
       items.forEach(it => {
         const leftTxt = `${it.qty}x ${it.nama}`;
@@ -914,7 +914,7 @@
       if (order.catatan) {
         ctx.font = `400 15px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 23;
+        y += 26;
       }
 
       drawDashedLine();
@@ -925,22 +925,22 @@
       ctx.textAlign = 'right';
       ctx.fillText(fmtRp(order.total), W - padX, y);
       ctx.textAlign = 'left';
-      y += 26;
+      y += 30;
 
       drawDashedLine();
 
-      y += 4;
-      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_FAMILY}`, 24);
+      y += 6;
+      drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_FAMILY}`, 28);
 
-      // Jarak lebih jauh ke barcode scan acak agar tidak mepet
-      y += 20;
+      // Jarak ke barcode scan acak diperbesar agar tidak mepet
+      y += 22;
       const barW = 210;
-      const barH = 44;
+      const barH = 40;
       drawRandomScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
-      y += barH + 8;
+      y += barH + 10;
 
       // Angka tanggal di bawah barcode (contoh: 161226)
-      drawCentered(tanggalAngka, `400 14.5px ${FONT_FAMILY}`, 22);
+      drawCentered(tanggalAngka, `400 14.5px ${FONT_FAMILY}`, 24);
 
       return canvas;
     }

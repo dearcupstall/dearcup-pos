@@ -751,11 +751,11 @@
       ctx.fillRect(endX - 2, topY, 2, height);
     }
 
-    /* Plek ketiplek gaya struk kiri: 1-2 item punya 1 baris kosong berspasi; 3-6 item 0 baris kosong; sisa putih bawah dipangkas */
+    /* Layout struk ideal (IMG_4845.png): 1-2 item ada 1 baris kosong berspasi, 3-6 item 0 baris kosong, bawah dipotong rapat */
     function buildFastCrispReceiptCanvas(order) {
       const W = 384;
       const padX = 10;
-      const bottomMargin = 2; // Pangkas rapat sisa putih di bawah tanggal agar pas
+      const bottomMargin = 0; // Potong rapat di bawah teks tanggal agar tidak ada kertas putih berlebih saat di-print
       const items = (order.items || []).slice(0, 6);
       const emptyRowsCount = (items.length === 1 || items.length === 2) ? 1 : 0;
       const totalItemSlots = items.length + emptyRowsCount;
@@ -783,7 +783,7 @@
       estY += 14;
       estY += 4 + 22;
       estY += 12 + 30 + 6;
-      estY += 6;
+      estY += 14; // Tinggi baris angka tanggal DDMMYY
       const H = Math.max(240, Math.ceil(estY + bottomMargin));
 
       const canvas = document.createElement('canvas');
@@ -940,7 +940,7 @@
       drawDashedLine();
 
       y += 4;
-      drawCentered('Thank you for being part of us ♥︎', `400 14.5px ${FONT_FAMILY}`, 22);
+      drawCentered('Thank you for being part of us ♥', `400 14.5px ${FONT_FAMILY}`, 22);
 
       y += 12;
       const barW = 206;
@@ -948,7 +948,7 @@
       drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
       y += barH + 6;
 
-      drawCentered(tanggalAngka, `400 14px ${FONT_FAMILY}`, 6);
+      drawCentered(tanggalAngka, `400 14px ${FONT_FAMILY}`, 14);
 
       return canvas;
     }

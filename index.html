@@ -751,14 +751,15 @@
       ctx.fillRect(endX - 2, topY, 2, height);
     }
 
+    /* Plek ketiplek gaya struk kiri: 1-2 item punya 1 baris kosong berspasi; 3-6 item 0 baris kosong; sisa putih bawah dipangkas */
     function buildFastCrispReceiptCanvas(order) {
-      const W = 384; // Lebar native head thermal 58mm (203 dpi)
-      const padX = 12;
-      const bottomMargin = 4; // Pangkas maksimal sisa putih bawah agar fit to content
+      const W = 384;
+      const padX = 10;
+      const bottomMargin = 2; // Pangkas rapat sisa putih di bawah tanggal agar pas
       const items = (order.items || []).slice(0, 6);
       const emptyRowsCount = (items.length === 1 || items.length === 2) ? 1 : 0;
       const totalItemSlots = items.length + emptyRowsCount;
-      const slotStep = 21;
+      const itemStep = items.length >= 5 ? 20 : 22;
 
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
@@ -766,24 +767,24 @@
       const jamBersih = formatCleanTime(order.created_at);
       const canceled = isOrderCanceled(order);
       const custName = String(order.nama_customer || '').trim();
-      const FONT_FAMILY = 'Arial, Helvetica, sans-serif';
+      const FONT_FAMILY = '"Helvetica Neue", Arial, sans-serif';
 
       const logoW = 166;
       const logoH = Math.round(logoW * (155 / 420));
-      let estY = 26 + logoH + 8;
-      estY += 20 + 18;
-      if (custName) estY += 20;
-      if (canceled) estY += 20;
-      estY += 12;
-      estY += totalItemSlots * slotStep;
-      if (order.catatan) estY += 19;
-      estY += 12;
-      estY += 22;
-      estY += 12;
-      estY += 3 + 20;
-      estY += 9 + 28 + 4;
-      estY += 10;
-      const H = Math.max(220, Math.ceil(estY + bottomMargin));
+      let estY = 44 + logoH + 10;
+      estY += 22 + 20;
+      if (custName) estY += 22;
+      if (canceled) estY += 22;
+      estY += 14;
+      estY += totalItemSlots * itemStep;
+      if (order.catatan) estY += 21;
+      estY += 14;
+      estY += 24;
+      estY += 14;
+      estY += 4 + 22;
+      estY += 12 + 30 + 6;
+      estY += 6;
+      const H = Math.max(240, Math.ceil(estY + bottomMargin));
 
       const canvas = document.createElement('canvas');
       canvas.width = W;
@@ -795,9 +796,8 @@
       ctx.fillStyle = '#000000';
       ctx.strokeStyle = '#000000';
       ctx.textBaseline = 'top';
-      ctx.textAlign = 'left';
 
-      let y = 26;
+      let y = 44;
 
       // Logo Dear Cup
       const lx = Math.round((W - logoW) / 2);
@@ -872,23 +872,18 @@
       drawRotText('p', 334, 88, 48, 10);
       ctx.restore();
 
-      y += logoH + 8;
+      y += logoH + 10;
 
       const drawCentered = (txt, fontStr, rowH) => {
         ctx.font = fontStr;
-        const w = ctx.measureText(txt).width;
-        ctx.fillText(txt, Math.round((W - w) / 2), y);
+        ctx.textAlign = 'center';
+        ctx.fillText(txt, W / 2, y);
+        ctx.textAlign = 'left';
         y += rowH;
       };
 
-      const drawRight = (txt, fontStr, yPos) => {
-        ctx.font = fontStr;
-        const w = ctx.measureText(txt).width;
-        ctx.fillText(txt, Math.round(W - padX - w), yPos);
-      };
-
       const drawDashedLine = () => {
-        y += 4;
+        y += 5;
         ctx.save();
         ctx.setLineDash([6, 4]);
         ctx.lineWidth = 1.6;
@@ -897,58 +892,63 @@
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 8;
+        y += 9;
       };
 
-      drawCentered(`No: ${noBulan}`, `700 15.5px ${FONT_FAMILY}`, 20);
-      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 13.5px ${FONT_FAMILY}`, 18);
+      drawCentered(`No: ${noBulan}`, `700 16px ${FONT_FAMILY}`, 22);
+      drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'}`, `400 14px ${FONT_FAMILY}`, 20);
       if (custName) {
-        drawCentered(`Customer: ${custName}`, `400 14.5px ${FONT_FAMILY}`, 20);
+        drawCentered(`Customer: ${custName}`, `400 15px ${FONT_FAMILY}`, 22);
       }
       if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `700 14.5px ${FONT_FAMILY}`, 20);
+        drawCentered('*** DIBATALKAN ***', `700 15px ${FONT_FAMILY}`, 22);
       }
 
       drawDashedLine();
 
-      const itemFont = `400 15px ${FONT_FAMILY}`;
+      ctx.font = `400 16px ${FONT_FAMILY}`;
       for (let slot = 0; slot < totalItemSlots; slot++) {
         const it = items[slot];
         if (it) {
-          ctx.font = itemFont;
-          ctx.fillText(`${it.qty}x ${it.nama}`, padX, y);
-          drawRight(fmtRp(it.harga * it.qty), itemFont, y);
+          const leftTxt = `${it.qty}x ${it.nama}`;
+          const rightTxt = fmtRp(it.harga * it.qty);
+          ctx.textAlign = 'left';
+          ctx.fillText(leftTxt, padX, y);
+          ctx.textAlign = 'right';
+          ctx.fillText(rightTxt, W - padX, y);
+          ctx.textAlign = 'left';
         }
-        // 1 baris kosong berspasi untuk 1-2 item; 0 baris kosong untuk 3-6 item
-        y += slotStep;
+        y += itemStep;
       }
 
       if (order.catatan) {
-        ctx.font = `400 14px ${FONT_FAMILY}`;
+        ctx.font = `400 14.5px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 19;
+        y += 21;
       }
 
       drawDashedLine();
 
-      const totalFont = `700 17.5px ${FONT_FAMILY}`;
-      ctx.font = totalFont;
+      ctx.font = `700 18.5px ${FONT_FAMILY}`;
+      ctx.textAlign = 'left';
       ctx.fillText('TOTAL', padX, y);
-      drawRight(fmtRp(order.total), totalFont, y);
-      y += 22;
+      ctx.textAlign = 'right';
+      ctx.fillText(fmtRp(order.total), W - padX, y);
+      ctx.textAlign = 'left';
+      y += 24;
 
       drawDashedLine();
 
-      y += 3;
-      drawCentered('Thank you for being part of us ♥', `400 14px ${FONT_FAMILY}`, 20);
+      y += 4;
+      drawCentered('Thank you for being part of us ♥︎', `400 14.5px ${FONT_FAMILY}`, 22);
 
-      y += 9;
+      y += 12;
       const barW = 206;
-      const barH = 28;
+      const barH = 30;
       drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
-      y += barH + 4;
+      y += barH + 6;
 
-      drawCentered(tanggalAngka, `400 13.5px ${FONT_FAMILY}`, 10);
+      drawCentered(tanggalAngka, `400 14px ${FONT_FAMILY}`, 6);
 
       return canvas;
     }

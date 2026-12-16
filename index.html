@@ -751,14 +751,14 @@
       ctx.fillRect(endX - 2, topY, 2, height);
     }
 
-    /* Render struk dengan spasi persis acuan & tinggi kanvas diukur pas dari akhir angka tanggal agar tidak kepotong */
+    /* Proporsi & margin sesuai preview Express Thermal Print: 1-2 item ada 1 baris kosong berspasi, 3-6 item 0 baris kosong */
     function renderReceiptOnCanvas(canvas, order) {
       const W = 384;
-      const padX = 10;
+      const padX = 12;
       const items = (order.items || []).slice(0, 6);
       const emptyRowsCount = (items.length === 1 || items.length === 2) ? 1 : 0;
       const totalItemSlots = items.length + emptyRowsCount;
-      const itemStep = items.length >= 5 ? 20 : 22;
+      const itemStep = items.length >= 5 ? 21 : 23;
 
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
@@ -777,7 +777,7 @@
       ctx.strokeStyle = '#000000';
       ctx.textBaseline = 'top';
 
-      let y = 44;
+      let y = 26;
 
       // Logo Dear Cup
       const lx = Math.round((W - logoW) / 2);
@@ -872,7 +872,7 @@
         ctx.lineTo(W - padX, y);
         ctx.stroke();
         ctx.restore();
-        y += 9;
+        y += 10;
       };
 
       drawCentered(`No: ${noBulan}`, `700 16px ${FONT_FAMILY}`, 22);
@@ -904,7 +904,7 @@
       if (order.catatan) {
         ctx.font = `400 14.5px ${FONT_FAMILY}`;
         ctx.fillText(`Catatan: ${order.catatan}`, padX, y);
-        y += 21;
+        y += 22;
       }
 
       drawDashedLine();
@@ -915,7 +915,7 @@
       ctx.textAlign = 'right';
       ctx.fillText(fmtRp(order.total), W - padX, y);
       ctx.textAlign = 'left';
-      y += 24;
+      y += 25;
 
       drawDashedLine();
 
@@ -926,15 +926,15 @@
       const barW = 206;
       const barH = 30;
       drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
-      y += barH + 6;
+      y += barH + 7;
 
       ctx.font = `400 14px ${FONT_FAMILY}`;
       ctx.textAlign = 'center';
       ctx.fillText(tanggalAngka, W / 2, y);
       ctx.textAlign = 'left';
 
-      // Tinggi bawah tepat di bawah teks tanggal (14px font + 4px buffer) agar utuh dan tidak menyisakan kertas putih berlebih
-      return Math.ceil(y + 18);
+      // Margin bawah seimbang (18px setelah teks tanggal 14px) agar pas di bingkai preview tanpa kertas putih berlebih
+      return Math.ceil(y + 32);
     }
 
     function buildFastCrispReceiptCanvas(order) {

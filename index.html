@@ -6,15 +6,23 @@
   <title>Dear Cup — Kasir Web 58mm</title>
   <style>
     :root {
-      --bg: #f6f3ee;
+      --bg: #f6f1e9;
       --card: #ffffff;
       --ink: #1b1815;
       --muted: #6e655f;
       --accent: #2c5e3b;
       --accent-ink: #ffffff;
+      --coral: #e0533c;
+      --coral-soft: #fdebe7;
+      --amber: #f3b340;
+      --amber-soft: #fef5e2;
+      --blue: #2b6cb0;
+      --blue-soft: #e8f1fb;
+      --mint-soft: #e5f5ec;
       --danger: #b42318;
-      --border: #e4ddd3;
-      --photo-bg: #f7e6df;
+      --border: #231f1c;
+      --border-soft: #e0d7cb;
+      --photo-bg: #f8e5dd;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -25,8 +33,9 @@
       padding-bottom: 40px;
     }
     header {
-      background: var(--ink);
-      color: #fff;
+      background: #fffaf3;
+      color: var(--ink);
+      border-bottom: 2px solid var(--border);
       padding: 10px 14px;
       position: sticky;
       top: 0;
@@ -43,8 +52,9 @@
       min-width: 0;
     }
     .header-logo-box {
-      background: #fff;
-      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
       padding: 4px 8px;
       display: flex;
       align-items: center;
@@ -57,63 +67,72 @@
       display: block;
       object-fit: contain;
     }
-    .brand-sub { font-size: 0.72rem; color: #d6cfc7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .badge-sync {
-      font-size: 0.72rem;
-      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.14);
+      background: var(--mint-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--border);
       white-space: nowrap;
     }
     nav {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       padding: 10px 12px;
-      background: #efeae2;
-      border-bottom: 1px solid var(--border);
+      background: #efe7db;
+      border-bottom: 1.5px solid var(--border-soft);
       overflow-x: auto;
     }
     nav button {
-      border: 1px solid var(--border);
-      background: #fff;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
       color: var(--ink);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
       font-size: 0.85rem;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.08s ease;
     }
-    nav button.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
+    nav button:active { transform: scale(0.97); }
+    nav button[data-tab="kasir"].active { background: var(--coral); color: #fff; }
+    nav button[data-tab="orders"].active { background: var(--blue); color: #fff; }
+    nav button[data-tab="menu"].active { background: var(--amber); color: var(--ink); }
+    nav button[data-tab="recipe"].active { background: var(--accent); color: #fff; }
+    nav button[data-tab="rekap"].active { background: var(--ink); color: #fff; }
+
     main { max-width: 1040px; margin: 0 auto; padding: 12px; }
     .grid-pos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
     @media (max-width: 820px) { .grid-pos { grid-template-columns: 1fr; } }
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
       padding: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 2px 0 rgba(27,24,21,0.06);
     }
-    h2 { margin: 0 0 10px; font-size: 1rem; }
+    h2 { margin: 0 0 10px; font-size: 1.02rem; font-weight: 800; }
     .search-row { margin-bottom: 10px; }
     .cat-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .chip {
-      border: 1px solid var(--border);
-      background: #faf8f5;
-      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      background: #fffaf4;
+      color: var(--ink);
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
     .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    #recipeSizeBar .chip.active { background: var(--coral); color: #fff; border-color: var(--border); }
+    #recipeCatBar .chip.active { background: var(--accent); color: #fff; border-color: var(--border); }
 
-    /* Kartu menu dengan foto produk di atas & tombol tambah bulat di kanan bawah */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
@@ -121,7 +140,7 @@
     }
     .menu-item {
       border: 1.5px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 10px;
       background: var(--photo-bg);
       text-align: left;
@@ -130,7 +149,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      min-height: 196px;
+      min-height: 198px;
       transition: transform 0.08s ease;
     }
     .menu-item:active { transform: scale(0.985); }
@@ -138,9 +157,9 @@
     .menu-thumb-box {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
+      border-radius: 13px;
       background: #ffffff;
-      border: 1px solid rgba(27,24,21,0.08);
+      border: 1px solid rgba(27,24,21,0.12);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -152,8 +171,8 @@
       object-fit: cover;
       display: block;
     }
-    .menu-cat { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
-    .menu-name { font-weight: 700; font-size: 0.94rem; margin: 2px 0 0; line-height: 1.25; }
+    .menu-cat { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; font-weight: 700; }
+    .menu-name { font-weight: 800; font-size: 0.94rem; margin: 2px 0 0; line-height: 1.25; }
     .menu-bottom {
       display: flex;
       align-items: center;
@@ -161,10 +180,10 @@
       gap: 6px;
       margin-top: 2px;
     }
-    .menu-price { font-weight: 800; color: var(--ink); font-size: 0.9rem; }
+    .menu-price { font-weight: 800; color: var(--coral); font-size: 0.92rem; }
     .menu-plus-btn {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
       background: var(--ink);
       color: #fff;
@@ -172,7 +191,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       line-height: 1;
       flex-shrink: 0;
     }
@@ -183,7 +202,7 @@
       height: 42px;
       border-radius: 8px;
       object-fit: cover;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       background: #faf8f5;
       display: block;
     }
@@ -193,7 +212,7 @@
       gap: 10px;
       margin-top: 8px;
       padding: 8px;
-      border: 1px dashed var(--border);
+      border: 1.5px dashed var(--border-soft);
       border-radius: 12px;
       background: #faf8f5;
     }
@@ -202,55 +221,120 @@
       height: 64px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-soft);
       background: #fff;
       flex-shrink: 0;
     }
 
-    /* Tab Recipe (Read-only & Offline Ready) */
+    /* Tab Recipe detail takaran dari Resep_Tiap_Menu */
+    .recipe-banner {
+      background: var(--amber-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
     .recipe-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 12px;
     }
     .recipe-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      background: #fcfaf7;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      background: #fffdf9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
     }
     .recipe-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 6px;
     }
-    .recipe-title { font-weight: 800; font-size: 0.96rem; margin: 0; }
+    .recipe-title { font-weight: 800; font-size: 0.98rem; margin: 0; }
     .size-pill {
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: #e7f5ec;
-      color: var(--accent);
+      background: var(--coral);
+      color: #fff;
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
-    .recipe-cat { font-size: 0.74rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+    .size-pill-event {
+      background: var(--blue);
+      color: #fff;
+    }
+    .recipe-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .recipe-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--mint-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .recipe-straw-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
     .recipe-specs {
-      margin: 0 0 8px;
-      padding-left: 16px;
-      font-size: 0.84rem;
-      line-height: 1.45;
+      margin: 4px 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.83rem;
+    }
+    .recipe-specs li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      gap: 8px;
+    }
+    .recipe-specs li:last-child { border-bottom: none; }
+    .spec-qty {
+      font-weight: 800;
+      color: var(--ink);
+      background: #f3ece1;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .recipe-subbox {
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: var(--blue-soft);
+      border: 1px solid rgba(43,108,176,0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.42;
     }
     .recipe-steps {
       font-size: 0.8rem;
       color: var(--muted);
-      background: #fff;
-      border: 1px solid var(--border);
+      background: #faf6ef;
+      border: 1px solid var(--border-soft);
       border-radius: 10px;
-      padding: 8px;
-      line-height: 1.38;
+      padding: 8px 10px;
+      line-height: 1.4;
     }
 
     .cart-row {
@@ -258,28 +342,29 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 0;
-      border-bottom: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border-soft);
       gap: 8px;
     }
     .qty-box { display: flex; align-items: center; gap: 6px; }
     .btn-mini {
-      width: 28px; height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #faf8f5;
+      width: 30px; height: 30px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--amber-soft);
       font-weight: 800;
       cursor: pointer;
     }
     input, select {
       width: 100%;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
       font-size: 0.9rem;
       background: #fff;
     }
     .field-group { margin: 8px 0; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+
     .pay-toggle {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -287,64 +372,79 @@
       margin-top: 4px;
     }
     .pay-btn {
-      padding: 9px 10px;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
       border: 1.5px solid var(--border);
       background: #faf8f5;
       color: var(--ink);
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       cursor: pointer;
     }
-    .pay-btn.active {
-      background: var(--ink);
+    #btnPayQRIS.active {
+      background: var(--blue);
       color: #fff;
-      border-color: var(--ink);
+    }
+    #btnPayCash.active {
+      background: var(--accent);
+      color: #fff;
     }
     .pay-pill {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 800;
-      background: #efeae2;
-      color: var(--ink);
+      border: 1px solid var(--border);
     }
+    .pay-pill-qris { background: var(--blue-soft); color: var(--blue); }
+    .pay-pill-cash { background: var(--mint-soft); color: var(--accent); }
+
     .total-line {
       display: flex;
       justify-content: space-between;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 800;
       margin: 12px 0;
+      padding: 10px 12px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
     }
     .btn-primary {
       width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
       background: var(--accent);
       color: #fff;
       font-weight: 800;
       font-size: 0.95rem;
       cursor: pointer;
+      box-shadow: 0 2px 0 var(--border);
+    }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-coral {
+      background: var(--coral);
+      color: #fff;
     }
     .btn-secondary {
       padding: 8px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
+      border: 1.5px solid var(--border);
+      background: var(--amber-soft);
       color: var(--ink);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.82rem;
       cursor: pointer;
     }
     .btn-danger {
       padding: 8px 12px;
       border-radius: 10px;
-      border: none;
-      background: var(--danger);
+      border: 1.5px solid var(--border);
+      background: var(--coral);
       color: #fff;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.82rem;
       cursor: pointer;
     }
@@ -353,18 +453,18 @@
       padding: 3px 8px;
       border-radius: 999px;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
     }
     .status-ok { background: #e7f5ec; color: #1f5c35; }
     .status-cancel { background: #fdecea; color: #b42318; }
     .order-canceled-text { text-decoration: line-through; opacity: 0.6; }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: middle; }
     th { color: var(--muted); font-size: 0.76rem; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .kpi { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #faf8f5; }
-    .kpi-label { font-size: 0.75rem; color: var(--muted); }
+    .kpi { border: 1.5px solid var(--border); border-radius: 14px; padding: 10px; background: #fffaf4; }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
     .kpi-val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
     .hidden { display: none !important; }
 
@@ -375,7 +475,7 @@
       padding: 14px; z-index: 50;
     }
     .modal-card {
-      background: #fff; border-radius: 16px; padding: 14px;
+      background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 14px;
       max-width: 420px; width: 100%; max-height: 92vh; overflow-y: auto;
     }
     .struk-hd-img {
@@ -391,8 +491,8 @@
     .hint-box {
       font-size: 0.78rem;
       color: var(--muted);
-      background: #faf8f5;
-      border: 1px solid var(--border);
+      background: var(--amber-soft);
+      border: 1px solid var(--border-soft);
       border-radius: 10px;
       padding: 8px 10px;
       margin-bottom: 10px;
@@ -461,7 +561,7 @@
           </div>
           <div>
             <label style="font-size:0.78rem;font-weight:700;">Catatan</label>
-            <input id="orderNote" type="text" placeholder="Less ice, dll." />
+            <input id="orderNote" type="text" placeholder="Less ice, less sugar, dll." />
           </div>
         </div>
 
@@ -470,13 +570,13 @@
           <span id="cartTotal">Rp0</span>
         </div>
 
-        <button class="btn-primary" onclick="submitOrder()">Simpan Order & Buat Struk</button>
+        <button class="btn-primary btn-coral" onclick="submitOrder()">Simpan Order &amp; Buat Struk</button>
       </div>
     </section>
 
     <section id="tab-orders" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <h2 style="margin:0;">Tracking & Riwayat Order</h2>
+        <h2 style="margin:0;">Tracking &amp; Riwayat Order</h2>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="chip active" data-payfilter="Semua" onclick="setOrderPayFilter('Semua')">Semua</button>
           <button class="chip" data-payfilter="QRIS" onclick="setOrderPayFilter('QRIS')">QRIS</button>
@@ -574,13 +674,19 @@
     <section id="tab-recipe" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
         <div>
-          <h2 style="margin:0;">Panduan Recipe Tim (Offline Ready)</h2>
-          <div style="font-size:0.78rem;color:var(--muted);">Tersimpan otomatis di perangkat — tetap bisa dibuka meski tanpa sinyal.</div>
+          <h2 style="margin:0;">Resep_Tiap_Menu — Dear Cup (Offline Ready)</h2>
+          <div style="font-size:0.78rem;color:var(--muted);">Bagian A: Reguler (14 oz — dengan sedotan) &amp; Bagian B: Event (6,5 oz — tanpa sedotan).</div>
         </div>
       </div>
 
+      <div class="recipe-banner">
+        <strong>Panduan Sugar &amp; Mint:</strong>
+        Cokelat: No sugar = <em>tidak bisa (bubuk sudah manis)</em> • Less sugar = <em>0 gr</em> • Normal sugar = <em>5 gr</em> •
+        Mint Chocomint: <em>30 ml susu + 15 ml sirup + 2 tetes biru, lalu 90 ml sisanya (total 120 ml)</em>.
+      </div>
+
       <div class="search-row">
-        <input id="recipeSearchInput" type="search" placeholder="Cari resep (contoh: 14 oz, 6.5 oz, kopi susu, Chatramue, 20g cokelat, mint)..." oninput="setRecipeSearch(this.value)" />
+        <input id="recipeSearchInput" type="search" placeholder="Cari bahan atau takaran (contoh: 150, ml, 2,32 gr, Krimer Max, SKM Dairy Champ, Tofico)..." oninput="setRecipeSearch(this.value)" />
       </div>
 
       <div class="cat-bar" id="recipeSizeBar"></div>
@@ -600,13 +706,13 @@
             <div class="kpi-label">Omzet Bulan Ini (Monthly)</div>
             <div class="kpi-val" id="kpiMonthly">Rp0</div>
           </div>
-          <div class="kpi">
+          <div class="kpi" style="background:var(--blue-soft);">
             <div class="kpi-label">QRIS Bulan Ini</div>
-            <div class="kpi-val" id="kpiQrisMonthly">Rp0</div>
+            <div class="kpi-val" id="kpiQrisMonthly" style="color:var(--blue);">Rp0</div>
           </div>
-          <div class="kpi">
+          <div class="kpi" style="background:var(--mint-soft);">
             <div class="kpi-label">Cash Bulan Ini</div>
-            <div class="kpi-val" id="kpiCashMonthly">Rp0</div>
+            <div class="kpi-val" id="kpiCashMonthly" style="color:var(--accent);">Rp0</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Jumlah Customer Bulan Ini</div>
@@ -632,7 +738,7 @@
         <label style="font-size:0.78rem;font-weight:700;">Web App URL Apps Script</label>
         <div style="display:flex;gap:8px;margin-top:6px;">
           <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
-          <button class="btn-secondary" onclick="saveGasUrl()">Simpan & Sync</button>
+          <button class="btn-secondary" onclick="saveGasUrl()">Simpan &amp; Sync</button>
         </div>
       </div>
 
@@ -648,7 +754,7 @@
 
   <div id="receiptModal" class="modal-bg hidden">
     <div class="modal-card">
-      <h2 style="margin-top:0;">Struk Thermal 58mm (Cepat & Jelas)</h2>
+      <h2 style="margin-top:0;">Struk Thermal 58mm (Cepat &amp; Jelas)</h2>
       <div class="hint-box">
         Tekan &amp; tahan (<em>long-press</em>) gambar struk → pilih <strong>Share</strong> → ketuk <strong>Print Fast</strong>.
       </div>
@@ -656,7 +762,7 @@
         <div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk...</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn-primary" style="flex:1;" onclick="shareOrDownloadReceiptImage()">Share / Save Image</button>
+        <button class="btn-primary btn-coral" style="flex:1;" onclick="shareOrDownloadReceiptImage()">Share / Save Image</button>
         <button class="btn-secondary" onclick="closeReceiptModal()">Tutup</button>
       </div>
     </div>
@@ -667,9 +773,8 @@
     const STORAGE_KEY_GAS = 'dearcup_gas_url_v1';
     const STORAGE_KEY_MENUS = 'dearcup_menus_v1';
     const STORAGE_KEY_ORDERS = 'dearcup_orders_v1';
-    const STORAGE_KEY_RECIPES = 'dearcup_recipes_default_v1';
+    const STORAGE_KEY_RECIPES = 'dearcup_recipes_tiap_menu_v1';
 
-    /* Render logo brand Dear Cup untuk header */
     function buildDearCupBrandLogoDataUrl() {
       const c = document.createElement('canvas');
       c.width = 420;
@@ -789,103 +894,142 @@
       { id: 'B06', nama: 'Chocomint Bliss', kategori: 'Cokelat Mint', harga: 20000, status: 'tersedia', foto: '' }
     ];
 
-    /* Panduan resep default (offline-ready, read-only untuk kru/tim) */
+    /* Data persis dari Resep_Tiap_Menu: A. Reguler (14 oz) & B. Event (6,5 oz) */
     const DEFAULT_RECIPES = [
+      /* A. RESEP MENU REGULER (14 OZ — DENGAN SEDOTAN) */
       {
-        id: 'R-14-K1',
-        nama: 'Creamy Mood (Kopi Susu)',
+        id: 'A-KOPI-14',
+        nama: 'Kopi Susu (Creamy / Bold)',
         ukuran: '14 oz',
-        kategori: 'Kopi',
-        takaran: ['Base kopi susu standar Dear Cup (14 oz)', 'Susu & pemanis proporsi creamy', 'Es batu sesuai takaran cup + sedotan'],
-        cara: 'Tuang base kopi susu & pemanis, aduk rata, tambahkan es batu lalu tutup cup.'
+        kategori: 'Kopi Susu',
+        kemasanNote: 'Dengan sedotan',
+        bahan: [
+          { item: 'Base kopi siap racik', qty: '150 ml' },
+          { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
+          { item: 'Sedotan 14 oz', qty: '1 pcs' }
+        ],
+        subInfo: 'Standar <strong>A. Resep Menu Reguler (14 oz)</strong>.',
+        cara: 'Siapkan PET Cup 14 oz + Lid, tuang 150 ml base kopi siap racik, lengkapi dengan sedotan 14 oz.'
       },
       {
-        id: 'R-14-K2',
-        nama: 'After Hours (Kopi Strong)',
-        ukuran: '14 oz',
-        kategori: 'Kopi',
-        takaran: ['Karakter kopi lebih kuat / strong (14 oz)', 'Susu & gula proporsi strong', 'Es batu sesuai takaran cup + sedotan'],
-        cara: 'Racik base kopi strong & susu, aduk rata, beri es batu hingga penuh rapi.'
-      },
-      {
-        id: 'R-14-T1',
-        nama: 'Siam Affair (Chatramue Thai Tea)',
-        ukuran: '14 oz',
-        kategori: 'Chatramue',
-        takaran: ['Teh seduhan Chatramue Thai Tea (14 oz)', 'Susu kental manis / evaporasi sesuai standar', 'Es batu secukupnya + sedotan'],
-        cara: 'Campur Chatramue Thai tea dan susu hingga warna merata, tuang ke cup berisi es.'
-      },
-      {
-        id: 'R-14-T2',
-        nama: 'Green Siam Affair (Chatramue Green Tea)',
+        id: 'A-CHATRAMUE-14',
+        nama: 'Chatramue (Thai Tea / Green Tea)',
         ukuran: '14 oz',
         kategori: 'Chatramue',
-        takaran: ['Teh seduhan Chatramue Green Tea (14 oz)', 'Susu & pemanis sesuai standar', 'Es batu secukupnya + sedotan'],
-        cara: 'Aduk Chatramue Green tea bersama susu, tuang atas es batu lalu sajikan.'
+        kemasanNote: 'Dengan sedotan',
+        bahan: [
+          { item: 'Thai Green Tea', qty: '5 gr' },
+          { item: 'Krimer Max', qty: '10 gr' },
+          { item: 'SKM Dairy Champ', qty: '30 gr' },
+          { item: 'Gula pasir', qty: '10 gr' },
+          { item: 'Susu Evaporasi Three Cows', qty: '10 ml' },
+          { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
+          { item: 'Sedotan 14 oz', qty: '1 pcs' }
+        ],
+        subInfo: 'Standar <strong>A. Resep Menu Reguler (14 oz)</strong>.',
+        cara: 'Racik 5 gr Thai Green Tea, 10 gr Krimer Max, 30 gr SKM Dairy Champ, 10 gr gula pasir, dan 10 ml Susu Evaporasi Three Cows ke PET Cup 14 oz + Lid + sedotan.'
       },
       {
-        id: 'R-14-C1',
-        nama: 'Velvet Noir (Cokelat)',
+        id: 'A-COKELAT-14',
+        nama: 'Cokelat',
         ukuran: '14 oz',
-        kategori: 'Cokelat & Mint',
-        takaran: ['20g bubuk cokelat + 40 ml air hangat', 'Susu & larutan standar (14 oz)', 'Es batu secukupnya + sedotan'],
-        cara: 'Larutkan 20g cokelat dengan 40 ml air hingga halus tanpa gumpalan, campur susu & es batu.'
+        kategori: 'Cokelat',
+        kemasanNote: 'Dengan sedotan',
+        bahan: [
+          { item: 'Dilco Dark Chocolate', qty: '20 gr' },
+          { item: 'Air biasa (campuran cokelat)', qty: '40 ml' },
+          { item: 'Susu UHT Diamond', qty: '120 ml' },
+          { item: 'Krimer Max', qty: '5 gr' },
+          { item: 'Gula pasir', qty: '5 gr' },
+          { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
+          { item: 'Sedotan 14 oz', qty: '1 pcs' }
+        ],
+        subInfo: '<strong>Sugar:</strong> Normal 5 gr • Less sugar = 0 gr (tanpa gula) • No sugar = tidak bisa (bubuk sudah manis).',
+        cara: 'Campur 20 gr Dilco Dark Chocolate + 40 ml air biasa + 5 gr Krimer Max + 5 gr gula pasir + 120 ml Susu UHT Diamond ke PET Cup 14 oz + Lid + sedotan.'
       },
       {
-        id: 'R-14-C2',
-        nama: 'Chocomint Bliss (Cokelat Mint)',
+        id: 'A-CHOCOMINT-14',
+        nama: 'Chocomint',
         ukuran: '14 oz',
-        kategori: 'Cokelat & Mint',
-        takaran: ['15g bubuk cokelat + 18g mint + 40 ml air hangat', 'Susu & takaran standar (14 oz)', 'Es batu secukupnya + sedotan'],
-        cara: 'Larutkan 15g cokelat + 18g mint dengan 40 ml air, aduk rata bersama susu lalu beri es batu.'
+        kategori: 'Chocomint',
+        kemasanNote: 'Dengan sedotan',
+        bahan: [
+          { item: 'Dilco Dark Chocolate', qty: '15 gr' },
+          { item: 'Air biasa (campuran cokelat)', qty: '40 ml' },
+          { item: 'Sirup Peppermint Tofico', qty: '18 ml/gr' },
+          { item: 'Susu UHT Diamond', qty: '120 ml' },
+          { item: 'Krimer Max', qty: '5 gr' },
+          { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
+          { item: 'Sedotan 14 oz', qty: '1 pcs' }
+        ],
+        subInfo: '<strong>Cara buat mintnya:</strong> 30 ml susu + 15 ml sirup + 2 tetes biru, lalu 90 ml sisanya (total 120 ml).',
+        cara: 'Campur 15 gr Dilco Dark Chocolate + 40 ml air biasa + 18 ml/gr Sirup Peppermint Tofico + 120 ml Susu UHT Diamond + 5 gr Krimer Max ke PET Cup 14 oz + Lid + sedotan.'
+      },
+
+      /* B. RESEP MENU EVENT (6,5 OZ — TANPA SEDOTAN) */
+      {
+        id: 'B-KOPI-65',
+        nama: 'Kopi Susu (Creamy / Bold)',
+        ukuran: '6,5 oz',
+        kategori: 'Kopi Susu',
+        kemasanNote: 'Tanpa sedotan',
+        bahan: [
+          { item: 'Base kopi siap racik', qty: '80 ml' },
+          { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
+        ],
+        subInfo: 'Standar <strong>B. Resep Menu Event (6,5 oz — tanpa sedotan)</strong>.',
+        cara: 'Tuang 80 ml base kopi siap racik ke Paper Cup 6,5 oz (tanpa sedotan).'
       },
       {
-        id: 'R-65-K1',
-        nama: 'Creamy Mood (Kopi Susu)',
-        ukuran: '6.5 oz',
-        kategori: 'Kopi',
-        takaran: ['Porsi cup 6.5 oz (event / tasting, tanpa sedotan)', 'Base kopi susu standar Dear Cup', 'Es batu menyesuaikan ukuran cup'],
-        cara: 'Takar versi 6.5 oz dengan proporsi kopi susu yang sama, aduk dan beri es.'
-      },
-      {
-        id: 'R-65-K2',
-        nama: 'After Hours (Kopi Strong)',
-        ukuran: '6.5 oz',
-        kategori: 'Kopi',
-        takaran: ['Porsi cup 6.5 oz (event / tasting, tanpa sedotan)', 'Karakter kopi strong', 'Es batu menyesuaikan ukuran cup'],
-        cara: 'Racik porsi 6.5 oz dengan karakter strong, aduk rata lalu tambahkan es.'
-      },
-      {
-        id: 'R-65-T1',
-        nama: 'Siam Affair (Chatramue Thai Tea)',
-        ukuran: '6.5 oz',
+        id: 'B-CHATRAMUE-65',
+        nama: 'Chatramue (Thai Tea / Green Tea)',
+        ukuran: '6,5 oz',
         kategori: 'Chatramue',
-        takaran: ['Porsi cup 6.5 oz (tanpa sedotan)', 'Chatramue Thai Tea + susu standar', 'Es batu menyesuaikan ukuran cup'],
-        cara: 'Campur Chatramue Thai tea dan susu untuk cup 6.5 oz, tuang ke atas es.'
+        kemasanNote: 'Tanpa sedotan',
+        bahan: [
+          { item: 'Thai Green Tea', qty: '2,32 gr' },
+          { item: 'Krimer Max', qty: '4,64 gr' },
+          { item: 'SKM Dairy Champ', qty: '13,93 gr' },
+          { item: 'Gula pasir', qty: '4,64 gr' },
+          { item: 'Susu Evaporasi Three Cows', qty: '4,64 ml' },
+          { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
+        ],
+        subInfo: 'Standar <strong>B. Resep Menu Event (6,5 oz — tanpa sedotan)</strong>.',
+        cara: 'Racik 2,32 gr Thai Green Tea, 4,64 gr Krimer Max, 13,93 gr SKM Dairy Champ, 4,64 gr gula pasir, dan 4,64 ml Susu Evaporasi Three Cows ke Paper Cup 6,5 oz.'
       },
       {
-        id: 'R-65-T2',
-        nama: 'Green Siam Affair (Chatramue Green Tea)',
-        ukuran: '6.5 oz',
-        kategori: 'Chatramue',
-        takaran: ['Porsi cup 6.5 oz (tanpa sedotan)', 'Chatramue Green Tea + susu standar', 'Es batu menyesuaikan ukuran cup'],
-        cara: 'Campur Chatramue Green tea dan susu untuk cup 6.5 oz, tuang ke atas es.'
+        id: 'B-COKELAT-65',
+        nama: 'Cokelat',
+        ukuran: '6,5 oz',
+        kategori: 'Cokelat',
+        kemasanNote: 'Tanpa sedotan',
+        bahan: [
+          { item: 'Dilco Dark Chocolate', qty: '9,29 gr' },
+          { item: 'Air biasa (campuran cokelat)', qty: '18,57 ml' },
+          { item: 'Susu UHT Diamond', qty: '55,71 ml' },
+          { item: 'Krimer Max', qty: '2,32 gr' },
+          { item: 'Gula pasir', qty: '2,32 gr' },
+          { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
+        ],
+        subInfo: 'Standar <strong>B. Resep Menu Event (6,5 oz — tanpa sedotan)</strong>.',
+        cara: 'Racik 9,29 gr Dilco Dark Chocolate, 18,57 ml air biasa, 55,71 ml Susu UHT Diamond, 2,32 gr Krimer Max, dan 2,32 gr gula pasir ke Paper Cup 6,5 oz.'
       },
       {
-        id: 'R-65-C1',
-        nama: 'Velvet Noir (Cokelat)',
-        ukuran: '6.5 oz',
-        kategori: 'Cokelat & Mint',
-        takaran: ['20g bubuk cokelat + 40 ml air hangat', 'Disesuaikan untuk cup 6.5 oz (tanpa sedotan)', 'Es batu menyesuaikan ukuran cup'],
-        cara: 'Larutkan 20g cokelat dengan 40 ml air lalu sesuaikan susu & es untuk cup 6.5 oz.'
-      },
-      {
-        id: 'R-65-C2',
-        nama: 'Chocomint Bliss (Cokelat Mint)',
-        ukuran: '6.5 oz',
-        kategori: 'Cokelat & Mint',
-        takaran: ['15g bubuk cokelat + 18g mint + 40 ml air hangat', 'Disesuaikan untuk cup 6.5 oz (tanpa sedotan)', 'Es batu menyesuaikan ukuran cup'],
-        cara: 'Larutkan 15g cokelat + 18g mint dengan 40 ml air, aduk rata untuk cup 6.5 oz.'
+        id: 'B-CHOCOMINT-65',
+        nama: 'Chocomint',
+        ukuran: '6,5 oz',
+        kategori: 'Chocomint',
+        kemasanNote: 'Tanpa sedotan',
+        bahan: [
+          { item: 'Dilco Dark Chocolate', qty: '6,96 gr' },
+          { item: 'Air biasa (campuran cokelat)', qty: '18,57 ml' },
+          { item: 'Sirup Peppermint Tofico', qty: '8,36 ml/gr' },
+          { item: 'Susu UHT Diamond', qty: '55,71 ml' },
+          { item: 'Krimer Max', qty: '2,32 gr' },
+          { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
+        ],
+        subInfo: 'Standar <strong>B. Resep Menu Event (6,5 oz — tanpa sedotan)</strong>.',
+        cara: 'Racik 6,96 gr Dilco Dark Chocolate, 18,57 ml air biasa, 8,36 ml/gr Sirup Peppermint Tofico, 55,71 ml Susu UHT Diamond, dan 2,32 gr Krimer Max ke Paper Cup 6,5 oz.'
       }
     ];
 
@@ -906,10 +1050,6 @@
     }
 
     function loadInitialRecipes() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_RECIPES) || 'null');
-        if (Array.isArray(parsed) && parsed.length) return parsed;
-      } catch (e) {}
       try {
         localStorage.setItem(STORAGE_KEY_RECIPES, JSON.stringify(DEFAULT_RECIPES));
       } catch (e) {}
@@ -1230,7 +1370,7 @@
     }
 
     function renderRecipeTab() {
-      const sizes = ['Semua', '14 oz', '6.5 oz'];
+      const sizes = ['Semua', '14 oz', '6,5 oz'];
       document.getElementById('recipeSizeBar').innerHTML = sizes.map(sz =>
         `<button class="chip ${sz === activeRecipeSize ? 'active' : ''}" onclick="setRecipeSize('${sz.replace(/'/g, "\\'")}')">${sz}</button>`
       ).join('');
@@ -1245,24 +1385,36 @@
         const matchCat = activeRecipeCategory === 'Semua' || (r.kategori || 'Umum') === activeRecipeCategory;
         if (!matchSize || !matchCat) return false;
         if (!recipeSearchQuery) return true;
-        const hay = `${r.nama} ${r.ukuran} ${r.kategori} ${(r.takaran || []).join(' ')} ${r.cara || ''}`.toLowerCase();
+        const bahanStr = (r.bahan || []).map(b => `${b.item} ${b.qty}`).join(' ');
+        const hay = `${r.nama} ${r.ukuran} ${r.kategori} ${r.kemasanNote || ''} ${bahanStr} ${r.subInfo || ''} ${r.cara || ''}`.toLowerCase();
         return hay.includes(recipeSearchQuery);
       });
 
       document.getElementById('recipeGrid').innerHTML = filtered.length
-        ? filtered.map(r => `
-            <div class="recipe-card">
-              <div class="recipe-top">
-                <h3 class="recipe-title">${r.nama}</h3>
-                <span class="size-pill">${r.ukuran}</span>
+        ? filtered.map(r => {
+            const isEventCup = r.ukuran === '6,5 oz';
+            return `
+              <div class="recipe-card">
+                <div>
+                  <div class="recipe-top">
+                    <h3 class="recipe-title">${r.nama}</h3>
+                    <span class="size-pill ${isEventCup ? 'size-pill-event' : ''}">${r.ukuran}</span>
+                  </div>
+                  <div class="recipe-meta-row">
+                    <span class="recipe-cat">${r.kategori}</span>
+                    <span class="recipe-straw-note">${r.kemasanNote || ''}</span>
+                  </div>
+                  <ul class="recipe-specs">
+                    ${(r.bahan || []).map(b => `<li><span>${b.item}</span><span class="spec-qty">${b.qty}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  ${r.subInfo ? `<div class="recipe-subbox">${r.subInfo}</div>` : ''}
+                  <div class="recipe-steps"><strong>Cara racik:</strong> ${r.cara || '-'}</div>
+                </div>
               </div>
-              <div class="recipe-cat">${r.kategori}</div>
-              <ul class="recipe-specs">
-                ${(r.takaran || []).map(t => `<li>${t}</li>`).join('')}
-              </ul>
-              <div class="recipe-steps"><strong>Racik:</strong> ${r.cara || '-'}</div>
-            </div>
-          `).join('')
+            `;
+          }).join('')
         : '<div style="color:var(--muted);font-size:0.86rem;">Resep tidak ditemukan.</div>';
     }
 
@@ -1372,7 +1524,6 @@
       }
     }
 
-    /* Barcode garis vertikal ringan (1D scan barcode) hitam-putih agar cetak secepat mungkin */
     function drawFastScanBarcode(ctx, cx, topY, width, height, seedStr) {
       let seed = 0;
       for (let i = 0; i < seedStr.length; i++) {
@@ -1407,9 +1558,8 @@
       ctx.fillRect(endX - 2, yTop, 2, hBar);
     }
 
-    /* Native 384px, tinggi 652px -> bold hanya pada Nomor dan TOTAL */
     function buildFastCrispReceiptCanvas(order) {
-      const W = 384; // Lebar native head thermal 58mm (203 dpi) -> paling ringan & cepat
+      const W = 384;
       const H = 652;
       const padX = 12;
       const items = (order.items || []).slice(0, 6);
@@ -1534,11 +1684,8 @@
         y = Math.round(y + 14);
       };
 
-      // Bold hanya pada Nomor
       drawCentered(`No: ${noBulan}`, `700 17px ${FONT_STACK}`, 29);
-      // Tanggal, jam, dan tipe order (Regular) tidak bold
       drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'} | ${payLabel}`, `400 15px ${FONT_STACK}`, 27);
-      // Nama customer tidak bold
       if (custName) {
         drawCentered(`Customer: ${custName}`, `400 16px ${FONT_STACK}`, 29);
       }
@@ -1548,7 +1695,6 @@
 
       drawDashedLine();
 
-      // Menu dan harga tidak bold
       const itemStep = items.length >= 5 ? 27 : 31;
       ctx.font = `400 17px ${FONT_STACK}`;
       items.forEach(it => {
@@ -1571,7 +1717,6 @@
 
       drawDashedLine();
 
-      // Bold hanya pada TOTAL
       ctx.font = `700 20px ${FONT_STACK}`;
       const yTotal = Math.round(y);
       ctx.textAlign = 'left';
@@ -1583,7 +1728,6 @@
 
       drawDashedLine();
 
-      // Thank you & tanggal barcode tidak bold
       y = Math.round(y + 8);
       drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_STACK}`, 30);
 
@@ -1665,6 +1809,7 @@
         const tanggalBersih = formatCleanDate(o.tanggal, o.created_at);
         const custLabel = o.nama_customer || '-';
         const payLabel = normalizePaymentMethod(o.metode_bayar);
+        const payPillClass = payLabel === 'Cash' ? 'pay-pill-cash' : 'pay-pill-qris';
         const ringkas = (o.items || []).map(x => `${x.qty}x ${x.nama}`).join(', ');
         const strikeClass = canceled ? 'order-canceled-text' : '';
         return `
@@ -1673,7 +1818,7 @@
             <td class="${strikeClass}">${tanggalBersih}</td>
             <td class="${strikeClass}"><strong>${custLabel}</strong></td>
             <td class="${strikeClass}">${ringkas}</td>
-            <td><span class="pay-pill ${strikeClass}">${payLabel}</span></td>
+            <td><span class="pay-pill ${payPillClass} ${strikeClass}">${payLabel}</span></td>
             <td><strong class="${strikeClass}">${fmtRp(o.total)}</strong></td>
             <td>
               <span class="status-pill ${canceled ? 'status-cancel' : 'status-ok'}">

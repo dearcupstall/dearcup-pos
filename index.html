@@ -794,7 +794,7 @@
       </div>
 
       <div class="search-row">
-        <input id="recipeSearchInput" type="search" placeholder="Cari bahan atau takaran (contoh: 130 ml, SKM, frother, Krimer, Tofico)..." oninput="setRecipeSearch(this.value)" />
+        <input id="recipeSearchInput" type="search" placeholder="Cari bahan atau takaran (contoh: 130 ml, 5 gr, SKM Dairy Champ, Krimer Max)..." oninput="setRecipeSearch(this.value)" />
       </div>
 
       <div class="cat-bar" id="recipeSizeBar"></div>
@@ -881,7 +881,7 @@
     const STORAGE_KEY_GAS = 'dearcup_gas_url_v1';
     const STORAGE_KEY_MENUS = 'dearcup_menus_v1';
     const STORAGE_KEY_ORDERS = 'dearcup_orders_v1';
-    const STORAGE_KEY_RECIPES = 'dearcup_recipes_tiap_menu_v5';
+    const STORAGE_KEY_RECIPES = 'dearcup_recipes_tiap_menu_v6';
 
     function buildDearCupBrandLogoDataUrl() {
       const c = document.createElement('canvas');
@@ -1019,23 +1019,23 @@
       },
       {
         id: 'A-CHATRAMUE-14',
-        nama: 'Chatramue (Thai Tea / Green Tea)',
+        nama: 'Chatramue (Thai Green Tea / Thai Tea)',
         ukuran: '14 oz',
         kategori: 'Chatramue',
         kemasanNote: 'Dengan sedotan • Wajib frother / plotter',
         bahan: [
-          { item: 'Teh (Thai Tea / Green Tea)', qty: '130 ml' },
+          { item: 'Thai Green Tea (5 gr serving / cup)', qty: '130 ml' },
           { item: 'Air putih (larutkan gula, creamer, SKM)', qty: '20 ml' },
-          { item: 'SKM', qty: '30 ml' },
+          { item: 'SKM Dairy Champ', qty: '30 ml' },
           { item: 'Gula pasir', qty: '10 gr' },
-          { item: 'Susu evaporasi', qty: '10 ml' },
-          { item: 'Creamer', qty: '10 gr' },
+          { item: 'Susu Evaporasi Three Cows', qty: '10 ml' },
+          { item: 'Krimer Max', qty: '10 gr' },
           { item: 'Es batu', qty: '80 gr' },
           { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
           { item: 'Sedotan 14 oz', qty: '1 pcs' }
         ],
-        subInfo: '<strong>Wajib frother / plotter:</strong> Thai Tea &amp; Green Tea wajib di-frother / plotter saat peracikan.',
-        cara: 'Larutkan gula, creamer, dan SKM dengan 20 ml air putih (wajib di-frother / plotter), campurkan 130 ml teh + 10 ml susu evaporasi ke PET Cup 14 oz + Lid, tambahkan 80 gr es batu, lengkapi dengan sedotan.'
+        subInfo: '<strong>Serving teh:</strong> 5 gr / cup • <strong>Wajib frother / plotter:</strong> Thai Tea &amp; Green Tea wajib di-frother / plotter saat peracikan.',
+        cara: 'Larutkan gula pasir (10 gr), Krimer Max (10 gr), dan SKM Dairy Champ (30 ml) dengan 20 ml air putih (wajib di-frother / plotter), campurkan 130 ml Thai Green Tea (5 gr serving / cup) + 10 ml Susu Evaporasi Three Cows ke PET Cup 14 oz + Lid, tambahkan 80 gr es batu, lengkapi dengan sedotan.'
       },
       {
         id: 'A-COKELAT-14',
@@ -1088,20 +1088,20 @@
       },
       {
         id: 'B-CHATRAMUE-65',
-        nama: 'Chatramue (Thai Tea / Green Tea)',
+        nama: 'Chatramue (Thai Green Tea / Thai Tea)',
         ukuran: '6,5 oz',
         kategori: 'Chatramue',
         kemasanNote: 'Tanpa sedotan • Wajib frother / plotter',
         bahan: [
-          { item: 'Thai Green Tea', qty: '2,32 gr' },
+          { item: 'Thai Green Tea (5 gr serving / cup)', qty: '2,32 gr' },
           { item: 'Krimer Max', qty: '4,64 gr' },
           { item: 'SKM Dairy Champ', qty: '13,93 gr' },
           { item: 'Gula pasir', qty: '4,64 gr' },
           { item: 'Susu Evaporasi Three Cows', qty: '4,64 ml' },
           { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
         ],
-        subInfo: '<strong>Wajib frother / plotter:</strong> Thai Tea &amp; Green Tea wajib di-frother / plotter saat peracikan.',
-        cara: 'Racik 2,32 gr Thai Green Tea, 4,64 gr Krimer Max, 13,93 gr SKM Dairy Champ, 4,64 gr gula pasir, dan 4,64 ml Susu Evaporasi Three Cows ke Paper Cup 6,5 oz.'
+        subInfo: '<strong>Serving teh:</strong> 5 gr / cup • <strong>Wajib frother / plotter:</strong> Thai Tea &amp; Green Tea wajib di-frother / plotter saat peracikan.',
+        cara: 'Racik 2,32 gr Thai Green Tea (5 gr serving / cup), 4,64 gr Krimer Max, 13,93 gr SKM Dairy Champ, 4,64 gr gula pasir, dan 4,64 ml Susu Evaporasi Three Cows ke Paper Cup 6,5 oz.'
       },
       {
         id: 'B-COKELAT-65',
@@ -2149,134 +2149,4 @@
         const prevText = badge ? badge.textContent : 'Drive Connected';
         if (badge) badge.textContent = 'Saving Menu...';
         try {
-          const res = await callGasPost({ action: 'upsertMenu', menu: menuObj });
-          if (res && res.ok && res.menu && res.menu.foto) {
-            const localIdx = menus.findIndex(x => String(x.id) === String(id));
-            if (localIdx >= 0) menus[localIdx].foto = res.menu.foto;
-            saveLocal();
-          }
-          if (badge) badge.textContent = (res && res.ok) ? 'Drive Connected' : 'Sync Error';
-        } catch (err) {
-          if (badge) badge.textContent = prevText;
-        }
-      }
-
-      if (saveBtn) {
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'Simpan Menu';
-      }
-
-      resetMenuForm();
-      renderPos();
-      renderMenuTable();
-    }
-
-    async function deleteMenu(id) {
-      if (!confirm('Hapus menu ini?')) return;
-      menus = menus.filter(x => String(x.id) !== String(id));
-      saveLocal(); renderPos(); renderMenuTable();
-      if (getGasUrl()) callGasPost({ action: 'deleteMenu', id }).catch(() => {});
-    }
-
-    function renderRekap() {
-      const now = new Date();
-      const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-      const currentYM = formatCleanDate(now, now.toISOString()).slice(0, 7);
-
-      let weeklyTotal = 0, monthlyTotal = 0, qrisMonthly = 0, cashMonthly = 0, monthlyCount = 0;
-      const itemStats = {};
-
-      orders.forEach(o => {
-        const cleanDate = formatCleanDate(o.tanggal, o.created_at);
-        if (cleanDate.startsWith(currentYM)) monthlyCount += 1;
-        if (isOrderCanceled(o)) return;
-
-        const dt = new Date(o.created_at || `${cleanDate}T00:00:00`);
-        const total = Number(o.total) || 0;
-        const pay = normalizePaymentMethod(o.metode_bayar);
-        if (!isNaN(dt.getTime()) && dt >= sevenDaysAgo) weeklyTotal += total;
-        if (cleanDate.startsWith(currentYM)) {
-          monthlyTotal += total;
-          if (pay === 'Cash') cashMonthly += total;
-          else qrisMonthly += total;
-          (o.items || []).forEach(it => {
-            if (!itemStats[it.nama]) itemStats[it.nama] = { nama: it.nama, qty: 0, omzet: 0 };
-            itemStats[it.nama].qty += Number(it.qty) || 0;
-            itemStats[it.nama].omzet += (Number(it.qty) || 0) * (Number(it.harga) || 0);
-          });
-        }
-      });
-
-      document.getElementById('kpiWeekly').textContent = fmtRp(weeklyTotal);
-      document.getElementById('kpiMonthly').textContent = fmtRp(monthlyTotal);
-      document.getElementById('kpiQrisMonthly').textContent = fmtRp(qrisMonthly);
-      document.getElementById('kpiCashMonthly').textContent = fmtRp(cashMonthly);
-      document.getElementById('kpiCountMonthly').textContent = String(monthlyCount);
-
-      const topList = Object.values(itemStats).sort((a, b) => b.qty - a.qty);
-      document.getElementById('topMenuBody').innerHTML = topList.length
-        ? topList.map(x => `<tr><td>${x.nama}</td><td class="col-nowrap">${x.qty}</td><td class="col-nowrap">${fmtRp(x.omzet)}</td></tr>`).join('')
-        : '<tr><td colspan="3">Belum ada data bulan ini.</td></tr>';
-    }
-
-    function exportMonthlyCSV() {
-      const currentYM = formatCleanDate(new Date(), new Date().toISOString()).slice(0, 7);
-      const rows = [['no_bulan', 'order_id', 'tanggal', 'customer', 'metode_bayar', 'tipe_order', 'status_order', 'catatan', 'items', 'total']];
-      orders
-        .filter(o => formatCleanDate(o.tanggal, o.created_at).startsWith(currentYM))
-        .forEach(o => {
-          const itemsStr = (o.items || []).map(x => `${x.qty}x ${x.nama}`).join(' | ');
-          rows.push([
-            getMonthlyCustomerNumber(o),
-            o.order_id,
-            formatCleanDate(o.tanggal, o.created_at),
-            o.nama_customer || '',
-            normalizePaymentMethod(o.metode_bayar),
-            o.tipe_order || '',
-            o.status_order || 'Selesai',
-            o.catatan || '',
-            itemsStr,
-            o.total
-          ]);
-        });
-      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `rekap-dearcup-${currentYM}.csv`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    }
-
-    async function purgeOldOrders() {
-      if (!confirm('Yakin hapus transaksi lebih lama dari 6 bulan? Pastikan rekap sudah diunduh.')) return;
-      const cutoff = new Date();
-      cutoff.setMonth(cutoff.getMonth() - 6);
-
-      orders = orders.filter(o => {
-        const cleanDate = formatCleanDate(o.tanggal, o.created_at);
-        const dt = new Date(o.created_at || `${cleanDate}T00:00:00`);
-        return isNaN(dt.getTime()) || dt >= cutoff;
-      });
-      saveLocal(); renderOrders(); renderRekap();
-
-      if (getGasUrl()) {
-        try {
-          const res = await callGasPost({ action: 'purgeOldOrders', months: 6 });
-          alert('Selesai membersihkan data lama di Google Drive. Terhapus: ' + (res.deletedCount || 0) + ' baris.');
-        } catch (e) {
-          alert('Data lokal dibersihkan; cek koneksi Apps Script.');
-        }
-      } else {
-        alert('Transaksi > 6 bulan di perangkat ini sudah dibersihkan.');
-      }
-    }
-
-    document.getElementById('headerBrandLogo').src = BRAND_LOGO_DATA_URL;
-    document.getElementById('gasUrlInput').value = getGasUrl();
-    updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets agar muncul di iPad & iPhone.', 'Belum ada foto dipilih');
-    refreshAll();
-  </script>
-</body>
-</html>
+          const res = await callGasPost({ action: 'upsertMenu', menu: menu

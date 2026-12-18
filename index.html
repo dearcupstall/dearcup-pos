@@ -47,12 +47,7 @@
       align-items: center;
       gap: 10px;
     }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .header-logo-box {
       background: #ffffff;
       border: 1.5px solid var(--border);
@@ -63,12 +58,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .header-logo-img {
-      height: 30px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
+    .header-logo-img { height: 30px; width: auto; display: block; object-fit: contain; }
     .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .badge-sync {
       font-size: 0.74rem;
@@ -152,10 +142,7 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    .btn-toggle-special.active {
-      background: var(--ink);
-      color: #fff;
-    }
+    .btn-toggle-special.active { background: var(--ink); color: #fff; }
     .special-box {
       margin-top: 12px;
       padding: 10px;
@@ -163,12 +150,7 @@
       border-radius: 14px;
       background: #fff9f5;
     }
-    .special-box-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--coral);
-      margin-bottom: 8px;
-    }
+    .special-box-title { font-size: 0.8rem; font-weight: 800; color: var(--coral); margin-bottom: 8px; }
     .search-row { margin-bottom: 10px; }
     .cat-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .chip {
@@ -185,11 +167,7 @@
     #recipeSizeBar .chip.active { background: var(--coral); color: #fff; border-color: var(--border); }
     #recipeCatBar .chip.active { background: var(--accent); color: #fff; border-color: var(--border); }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-      gap: 10px;
-    }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
     .menu-item {
       border: 1.5px solid var(--border);
       border-radius: 18px;
@@ -204,17 +182,8 @@
       min-height: 198px;
       transition: transform 0.08s ease;
     }
-    .menu-item.hampers-card {
-      background: var(--hampers-bg);
-      min-height: 112px;
-      padding: 11px;
-    }
-    .menu-item.special-card {
-      background: var(--special-bg);
-      min-height: 112px;
-      padding: 11px;
-      border-color: var(--coral);
-    }
+    .menu-item.hampers-card { background: var(--hampers-bg); min-height: 112px; padding: 11px; }
+    .menu-item.special-card { background: var(--special-bg); min-height: 112px; padding: 11px; border-color: var(--coral); }
     .menu-item:active { transform: scale(0.985); }
     .menu-item.habis { opacity: 0.5; cursor: not-allowed; }
     .menu-thumb-box {
@@ -228,383 +197,83 @@
       align-items: center;
       justify-content: center;
     }
-    .menu-thumb-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .menu-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .menu-cat { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; font-weight: 700; }
     .menu-name { font-weight: 800; font-size: 0.92rem; margin: 2px 0 0; line-height: 1.25; }
-    .menu-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 2px;
-    }
+    .menu-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
     .menu-price { font-weight: 800; color: var(--coral); font-size: 0.92rem; }
     .menu-plus-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      line-height: 1;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 999px;
+      background: var(--ink); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; line-height: 1; flex-shrink: 0;
     }
     .menu-item.habis .menu-plus-btn { background: var(--muted); }
 
-    .table-thumb {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border-soft);
-      background: #faf8f5;
-      display: block;
-    }
-    .gallery-pick-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
+    .table-thumb { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-soft); background: #faf8f5; display: block; }
+    .gallery-pick-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .btn-gallery {
-      padding: 9px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--blue);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
+      padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--blue); color: #ffffff; font-weight: 800; font-size: 0.84rem; cursor: pointer;
     }
     .btn-drive-pick {
-      padding: 9px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--mint-soft);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
+      padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--mint-soft); color: var(--accent); font-weight: 800; font-size: 0.84rem; cursor: pointer;
     }
-    .gallery-file-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-      word-break: break-word;
-    }
-    .drive-gallery-box {
-      margin-top: 10px;
-      padding: 10px;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      background: #fffdf8;
-    }
-    .drive-photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-      max-height: 240px;
-      overflow-y: auto;
-    }
+    .gallery-file-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; word-break: break-word; }
+    .drive-gallery-box { margin-top: 10px; padding: 10px; border: 1.5px solid var(--border); border-radius: 14px; background: #fffdf8; }
+    .drive-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 8px; max-height: 240px; overflow-y: auto; }
     .drive-photo-card {
-      border: 1.5px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 4px;
-      background: #fff;
-      cursor: pointer;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      border: 1.5px solid var(--border-soft); border-radius: 10px; padding: 4px; background: #fff;
+      cursor: pointer; text-align: center; display: flex; flex-direction: column; gap: 4px;
     }
-    .drive-photo-card:active { transform: scale(0.97); }
-    .drive-photo-card img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 7px;
-      display: block;
-      background: #f3ece1;
-    }
-    .drive-photo-card span {
-      font-size: 0.66rem;
-      color: var(--ink);
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .photo-preview-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      padding: 8px;
-      border: 1.5px dashed var(--border-soft);
-      border-radius: 12px;
-      background: #faf8f5;
-    }
-    .photo-preview-img {
-      width: 64px;
-      height: 64px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border-soft);
-      background: #fff;
-      flex-shrink: 0;
-    }
+    .drive-photo-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 7px; display: block; background: #f3ece1; }
+    .drive-photo-card span { font-size: 0.66rem; color: var(--ink); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .photo-preview-wrap { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px; border: 1.5px dashed var(--border-soft); border-radius: 12px; background: #faf8f5; }
+    .photo-preview-img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-soft); background: #fff; flex-shrink: 0; }
 
-    .recipe-banner {
-      background: var(--amber-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-    .recipe-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 12px;
-    }
-    .recipe-card {
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      background: #fffdf9;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .recipe-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .recipe-banner { background: var(--amber-soft); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem; line-height: 1.5; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+    .recipe-card { border: 1.5px solid var(--border); border-radius: 16px; padding: 13px; background: #fffdf9; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .recipe-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .recipe-title { font-weight: 800; font-size: 0.98rem; margin: 0; }
-    .size-pill {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--coral);
-      color: #fff;
-      border: 1px solid var(--border);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .size-pill-event {
-      background: var(--blue);
-      color: #fff;
-    }
-    .recipe-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-    .recipe-cat {
-      display: inline-block;
-      font-size: 0.72rem;
-      color: var(--accent);
-      background: var(--mint-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 800;
-    }
-    .recipe-straw-note {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .recipe-specs {
-      margin: 4px 0;
-      padding: 0;
-      list-style: none;
-      font-size: 0.83rem;
-    }
-    .recipe-specs li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border-soft);
-      gap: 8px;
-    }
-    .recipe-specs li > span:first-child {
-      min-width: 0;
-      flex: 1 1 auto;
-    }
+    .size-pill { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--coral); color: #fff; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+    .size-pill-event { background: var(--blue); color: #fff; }
+    .recipe-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .recipe-cat { display: inline-block; font-size: 0.72rem; color: var(--accent); background: var(--mint-soft); padding: 2px 8px; border-radius: 999px; font-weight: 800; }
+    .recipe-straw-note { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .recipe-specs { margin: 4px 0; padding: 0; list-style: none; font-size: 0.83rem; }
+    .recipe-specs li { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--border-soft); gap: 8px; }
+    .recipe-specs li > span:first-child { min-width: 0; flex: 1 1 auto; }
     .recipe-specs li:last-child { border-bottom: none; }
-    .spec-qty {
-      font-weight: 800;
-      color: var(--ink);
-      background: #f3ece1;
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .recipe-subbox {
-      font-size: 0.8rem;
-      color: var(--ink);
-      background: var(--blue-soft);
-      border: 1px solid rgba(43,108,176,0.25);
-      border-radius: 10px;
-      padding: 8px 10px;
-      line-height: 1.42;
-    }
-    .recipe-steps {
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: #faf6ef;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 8px 10px;
-      line-height: 1.4;
-    }
+    .spec-qty { font-weight: 800; color: var(--ink); background: #f3ece1; padding: 2px 8px; border-radius: 8px; font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; }
+    .recipe-subbox { font-size: 0.8rem; color: var(--ink); background: var(--blue-soft); border: 1px solid rgba(43,108,176,0.25); border-radius: 10px; padding: 8px 10px; line-height: 1.42; }
+    .recipe-steps { font-size: 0.8rem; color: var(--muted); background: #faf6ef; border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; line-height: 1.4; }
 
-    .cart-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border-soft);
-      gap: 8px;
-    }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border-soft); gap: 8px; }
     .qty-box { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .btn-mini {
-      width: 30px; height: 30px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: var(--amber-soft);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    input, select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      font-size: 0.9rem;
-      background: #fff;
-    }
+    .btn-mini { width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--amber-soft); font-weight: 800; cursor: pointer; }
+    input, select { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 0.9rem; background: #fff; }
     .field-group { margin: 8px 0; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .gas-connect-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-    .gas-connect-row input {
-      flex: 1 1 240px;
-      min-width: 0;
-    }
+    .gas-connect-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+    .gas-connect-row input { flex: 1 1 240px; min-width: 0; }
 
-    .pay-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .pay-btn {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #faf8f5;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
+    .pay-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+    .pay-btn { padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); background: #faf8f5; color: var(--ink); font-weight: 800; font-size: 0.88rem; cursor: pointer; }
     #btnPayQRIS.active { background: var(--blue); color: #fff; }
     #btnPayCash.active { background: var(--accent); color: #fff; }
-    .pay-pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      border: 1px solid var(--border);
-      white-space: nowrap;
-    }
+    .pay-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; border: 1px solid var(--border); white-space: nowrap; }
     .pay-pill-qris { background: var(--blue-soft); color: var(--blue); }
     .pay-pill-cash { background: var(--mint-soft); color: var(--accent); }
 
-    .total-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin: 12px 0;
-      padding: 10px 12px;
-      background: var(--amber-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-    }
-    .btn-primary {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 2px 0 var(--border);
-    }
+    .total-line { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; margin: 12px 0; padding: 10px 12px; background: var(--amber-soft); border: 1.5px solid var(--border); border-radius: 12px; }
+    .btn-primary { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--accent); color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 2px 0 var(--border); }
     .btn-primary:active { transform: translateY(1px); }
     .btn-coral { background: var(--coral); color: #fff; }
-    .btn-secondary {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--amber-soft);
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 0.82rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-danger {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--coral);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.82rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .status-pill {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
+    .btn-secondary { padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--amber-soft); color: var(--ink); font-weight: 800; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+    .btn-danger { padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--coral); color: #fff; font-weight: 800; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+    .status-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
     .status-ok { background: #e7f5ec; color: #1f5c35; }
     .status-cancel { background: #fdecea; color: #b42318; }
     .order-canceled-text { text-decoration: line-through; opacity: 0.6; }
@@ -620,36 +289,10 @@
     .kpi-val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
     .hidden { display: none !important; }
 
-    .modal-bg {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.55);
-      display: flex; align-items: center; justify-content: center;
-      padding: 14px; z-index: 50;
-    }
-    .modal-card {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 14px;
-      max-width: 420px; width: 100%; max-height: 92vh; overflow-y: auto;
-    }
-    .struk-hd-img {
-      display: block;
-      width: 100%;
-      max-width: 280px;
-      height: auto;
-      margin: 0 auto 10px;
-      border: 1px dashed #999;
-      border-radius: 8px;
-      -webkit-touch-callout: default;
-    }
-    .hint-box {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--amber-soft);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      text-align: center;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+    .modal-card { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 14px; max-width: 420px; width: 100%; max-height: 92vh; overflow-y: auto; }
+    .struk-hd-img { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto 10px; border: 1px dashed #999; border-radius: 8px; -webkit-touch-callout: default; }
+    .hint-box { font-size: 0.78rem; color: var(--muted); background: var(--amber-soft); border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; text-align: center; }
   </style>
 </head>
 <body>
@@ -959,26 +602,16 @@
 
     function buildDearCupBrandLogoDataUrl() {
       const c = document.createElement('canvas');
-      c.width = 420;
-      c.height = 155;
+      c.width = 420; c.height = 155;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, c.width, c.height);
-
-      ctx.fillStyle = '#000000';
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = 4.2;
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#000000'; ctx.strokeStyle = '#ffffff';
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 4.2;
 
       const drawRotText = (txt, x, yPos, size, deg) => {
-        ctx.save();
-        ctx.translate(x, yPos);
-        ctx.rotate((deg * Math.PI) / 180);
+        ctx.save(); ctx.translate(x, yPos); ctx.rotate((deg * Math.PI) / 180);
         ctx.font = `700 ${size}px Georgia, "Times New Roman", serif`;
-        ctx.textBaseline = 'alphabetic';
-        ctx.fillText(txt, 0, 0);
-        ctx.restore();
+        ctx.textBaseline = 'alphabetic'; ctx.fillText(txt, 0, 0); ctx.restore();
       };
 
       drawRotText('D', 26, 54, 46, -8);
@@ -986,8 +619,7 @@
       drawRotText('a', 82, 84, 48, -3);
       drawRotText('r', 114, 132, 46, 4);
 
-      ctx.save();
-      ctx.translate(148, 36);
+      ctx.save(); ctx.translate(148, 36);
       ctx.beginPath();
       ctx.moveTo(12, 18);
       ctx.bezierCurveTo(25, 5, 68, 2, 88, 18);
@@ -995,8 +627,7 @@
       ctx.bezierCurveTo(77, 92, 48, 96, 24, 87);
       ctx.bezierCurveTo(12, 82, 6, 66, 7, 46);
       ctx.bezierCurveTo(8, 31, 7, 23, 12, 18);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
       ctx.beginPath();
       ctx.moveTo(96, 42);
@@ -1005,62 +636,35 @@
       ctx.lineTo(94, 65);
       ctx.bezierCurveTo(100, 69, 107, 67, 109, 60);
       ctx.bezierCurveTo(111, 53, 106, 49, 95, 50);
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
 
-      ctx.save();
-      ctx.translate(52, 24);
-      ctx.rotate((-10 * Math.PI) / 180);
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 27, 10, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      ctx.save(); ctx.translate(52, 24); ctx.rotate((-10 * Math.PI) / 180);
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(0, 0, 27, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
 
-      ctx.save();
-      ctx.translate(53, 56);
+      ctx.save(); ctx.translate(53, 56);
       ctx.beginPath();
       ctx.moveTo(0, -15); ctx.lineTo(0, 15);
       ctx.moveTo(-15, 0); ctx.lineTo(15, 0);
       ctx.moveTo(-11, -11); ctx.lineTo(11, 11);
       ctx.moveTo(-11, 11); ctx.lineTo(11, -11);
-      ctx.stroke();
-      ctx.restore();
-      ctx.restore();
+      ctx.stroke(); ctx.restore(); ctx.restore();
 
       drawRotText('c', 278, 66, 46, 6);
       drawRotText('u', 292, 124, 46, 4);
       drawRotText('p', 334, 88, 48, 10);
-
       return c.toDataURL('image/png');
     }
 
     const BRAND_LOGO_DATA_URL = buildDearCupBrandLogoDataUrl();
 
     function createDefaultCupPlaceholder(label = 'DEAR CUP') {
-      const c = document.createElement('canvas');
-      c.width = 240;
-      c.height = 240;
+      const c = document.createElement('canvas'); c.width = 240; c.height = 240;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#fffaf5';
-      ctx.fillRect(0, 0, 240, 240);
-
+      ctx.fillStyle = '#fffaf5'; ctx.fillRect(0, 0, 240, 240);
       ctx.fillStyle = '#2c5e3b';
-      ctx.beginPath();
-      ctx.moveTo(64, 76);
-      ctx.lineTo(176, 76);
-      ctx.lineTo(162, 186);
-      ctx.lineTo(78, 186);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#1b1815';
-      ctx.fillRect(58, 64, 124, 14);
-      ctx.fillRect(114, 42, 12, 22);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 15px Arial, sans-serif';
-      ctx.textAlign = 'center';
+      ctx.beginPath(); ctx.moveTo(64, 76); ctx.lineTo(176, 76); ctx.lineTo(162, 186); ctx.lineTo(78, 186); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#1b1815'; ctx.fillRect(58, 64, 124, 14); ctx.fillRect(114, 42, 12, 22);
+      ctx.fillStyle = '#ffffff'; ctx.font = '700 15px Arial, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(String(label).slice(0, 14), 120, 134);
       return c.toDataURL('image/jpeg', 0.72);
     }
@@ -1074,40 +678,28 @@
       { id: 'B04', nama: 'Green Siam Affair', kategori: 'Chatramue Green Thai Tea', harga: 15000, status: 'tersedia', foto: '' },
       { id: 'B05', nama: 'Velvet Noir', kategori: 'Cokelat', harga: 19000, status: 'tersedia', foto: '' },
       { id: 'B06', nama: 'Chocomint Bliss', kategori: 'Cokelat Mint', harga: 20000, status: 'tersedia', foto: '' },
-      // Hampers Christmas (200 ml x 2 + packing)
-      { id: 'H01', nama: 'Bundle 1 — Siam + Green Siam', kategori: 'Hampers', harga: 40000, status: 'tersedia', foto: '' },
-      { id: 'H02', nama: 'Bundle 2 — Velvet + Chocomint', kategori: 'Hampers', harga: 50000, status: 'tersedia', foto: '' },
-      { id: 'H03A', nama: 'Bundle 3A — Siam + Velvet Noir', kategori: 'Hampers', harga: 45000, status: 'tersedia', foto: '' },
-      { id: 'H03B', nama: 'Bundle 3B — Green Siam + Velvet Noir', kategori: 'Hampers', harga: 45000, status: 'tersedia', foto: '' },
-      { id: 'H04A', nama: 'Bundle 4A — Siam + Chocomint Bliss', kategori: 'Hampers', harga: 48000, status: 'tersedia', foto: '' },
-      { id: 'H04B', nama: 'Bundle 4B — Green Siam + Chocomint Bliss', kategori: 'Hampers', harga: 48000, status: 'tersedia', foto: '' },
-      // Special Bundle (khusus customer tertentu)
-      { id: 'HS01A', nama: 'Special 1A — Siam + Velvet Noir', kategori: 'Hampers Special', harga: 40000, status: 'tersedia', foto: '' },
-      { id: 'HS01B', nama: 'Special 1B — Green Siam + Velvet Noir', kategori: 'Hampers Special', harga: 40000, status: 'tersedia', foto: '' },
-      { id: 'HS02A', nama: 'Special 2A — Siam + Chocomint Bliss', kategori: 'Hampers Special', harga: 45000, status: 'tersedia', foto: '' },
-      { id: 'HS02B', nama: 'Special 2B — Green Siam + Chocomint Bliss', kategori: 'Hampers Special', harga: 45000, status: 'tersedia', foto: '' }
+      { id: 'H01', nama: 'Bundle 1 - Siam + Green Siam', kategori: 'Hampers', harga: 40000, status: 'tersedia', foto: '' },
+      { id: 'H02', nama: 'Bundle 2 - Velvet + Chocomint', kategori: 'Hampers', harga: 50000, status: 'tersedia', foto: '' },
+      { id: 'H03A', nama: 'Bundle 3A - Siam + Velvet Noir', kategori: 'Hampers', harga: 45000, status: 'tersedia', foto: '' },
+      { id: 'H03B', nama: 'Bundle 3B - Green Siam + Velvet Noir', kategori: 'Hampers', harga: 45000, status: 'tersedia', foto: '' },
+      { id: 'H04A', nama: 'Bundle 4A - Siam + Chocomint Bliss', kategori: 'Hampers', harga: 48000, status: 'tersedia', foto: '' },
+      { id: 'H04B', nama: 'Bundle 4B - Green Siam + Chocomint Bliss', kategori: 'Hampers', harga: 48000, status: 'tersedia', foto: '' },
+      { id: 'HS01A', nama: 'Special 1A - Siam + Velvet Noir', kategori: 'Hampers Special', harga: 40000, status: 'tersedia', foto: '' },
+      { id: 'HS01B', nama: 'Special 1B - Green Siam + Velvet Noir', kategori: 'Hampers Special', harga: 40000, status: 'tersedia', foto: '' },
+      { id: 'HS02A', nama: 'Special 2A - Siam + Chocomint Bliss', kategori: 'Hampers Special', harga: 45000, status: 'tersedia', foto: '' },
+      { id: 'HS02B', nama: 'Special 2B - Green Siam + Chocomint Bliss', kategori: 'Hampers Special', harga: 45000, status: 'tersedia', foto: '' }
     ];
 
     const DEFAULT_RECIPES = [
       {
-        id: 'A-KOPI-14',
-        nama: 'Kopi Susu (Creamy / Bold)',
-        ukuran: '14 oz',
-        kategori: 'Kopi Susu',
+        id: 'A-KOPI-14', nama: 'Kopi Susu (Creamy / Bold)', ukuran: '14 oz', kategori: 'Kopi Susu',
         kemasanNote: 'Dengan sedotan',
-        bahan: [
-          { item: 'Base kopi siap racik', qty: '150 ml' },
-          { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
-          { item: 'Sedotan 14 oz', qty: '1 pcs' }
-        ],
+        bahan: [{ item: 'Base kopi siap racik', qty: '150 ml' }, { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' }, { item: 'Sedotan 14 oz', qty: '1 pcs' }],
         subInfo: 'Standar <strong>A. Resep Menu Reguler (14 oz)</strong>.',
         cara: 'Siapkan PET Cup 14 oz + Lid, tuang 150 ml base kopi siap racik, lengkapi dengan sedotan 14 oz.'
       },
       {
-        id: 'A-CHATRAMUE-14',
-        nama: 'Chatramue (Thai Green Tea / Thai Tea)',
-        ukuran: '14 oz',
-        kategori: 'Chatramue',
+        id: 'A-CHATRAMUE-14', nama: 'Chatramue (Thai Green Tea / Thai Tea)', ukuran: '14 oz', kategori: 'Chatramue',
         kemasanNote: 'Dengan sedotan • Wajib frother / plotter',
         bahan: [
           { item: 'Teh', qty: '5 gr' },
@@ -1125,101 +717,63 @@
         cara: 'Larutkan gula pasir (10 gr), Krimer Max (10 gr), dan SKM Dairy Champ (30 ml) dengan 20 ml air putih (wajib di-frother / plotter), campurkan 130 ml teh (teh 5 gr) + 10 ml Susu Evaporasi Three Cows ke PET Cup 14 oz + Lid, tambahkan 80 gr es batu, lengkapi dengan sedotan.'
       },
       {
-        id: 'A-COKELAT-14',
-        nama: 'Cokelat',
-        ukuran: '14 oz',
-        kategori: 'Cokelat',
+        id: 'A-COKELAT-14', nama: 'Cokelat', ukuran: '14 oz', kategori: 'Cokelat',
         kemasanNote: 'Dengan sedotan',
         bahan: [
-          { item: 'Dilco Dark Chocolate', qty: '20 gr' },
-          { item: 'Air biasa (campuran cokelat)', qty: '40 ml' },
-          { item: 'Susu UHT Diamond', qty: '120 ml' },
-          { item: 'Krimer Max', qty: '5 gr' },
-          { item: 'Gula pasir', qty: '5 gr' },
-          { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
-          { item: 'Sedotan 14 oz', qty: '1 pcs' }
+          { item: 'Dilco Dark Chocolate', qty: '20 gr' }, { item: 'Air biasa (campuran cokelat)', qty: '40 ml' },
+          { item: 'Susu UHT Diamond', qty: '120 ml' }, { item: 'Krimer Max', qty: '5 gr' },
+          { item: 'Gula pasir', qty: '5 gr' }, { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' }, { item: 'Sedotan 14 oz', qty: '1 pcs' }
         ],
         subInfo: '<strong>Sugar:</strong> Normal 5 gr • Less sugar = 0 gr (tanpa gula) • No sugar = tidak bisa (bubuk sudah manis).',
         cara: 'Campur 20 gr Dilco Dark Chocolate + 40 ml air biasa + 5 gr Krimer Max + 5 gr gula pasir + 120 ml Susu UHT Diamond ke PET Cup 14 oz + Lid + sedotan.'
       },
       {
-        id: 'A-CHOCOMINT-14',
-        nama: 'Chocomint',
-        ukuran: '14 oz',
-        kategori: 'Chocomint',
+        id: 'A-CHOCOMINT-14', nama: 'Chocomint', ukuran: '14 oz', kategori: 'Chocomint',
         kemasanNote: 'Dengan sedotan',
         bahan: [
-          { item: 'Dilco Dark Chocolate', qty: '15 gr' },
-          { item: 'Air biasa (campuran cokelat)', qty: '40 ml' },
-          { item: 'Sirup Peppermint Tofico', qty: '18 ml/gr' },
-          { item: 'Susu UHT Diamond', qty: '120 ml' },
-          { item: 'Krimer Max', qty: '5 gr' },
-          { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
-          { item: 'Sedotan 14 oz', qty: '1 pcs' }
+          { item: 'Dilco Dark Chocolate', qty: '15 gr' }, { item: 'Air biasa (campuran cokelat)', qty: '40 ml' },
+          { item: 'Sirup Peppermint Tofico', qty: '18 ml/gr' }, { item: 'Susu UHT Diamond', qty: '120 ml' },
+          { item: 'Krimer Max', qty: '5 gr' }, { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' }, { item: 'Sedotan 14 oz', qty: '1 pcs' }
         ],
         subInfo: '<strong>Cara buat mintnya:</strong> 30 ml susu + 18 ml sirup + 2 tetes biru, lalu 90 ml sisanya (total 120 ml).',
         cara: 'Campur 15 gr Dilco Dark Chocolate + 40 ml air biasa + 18 ml/gr Sirup Peppermint Tofico + 120 ml Susu UHT Diamond + 5 gr Krimer Max ke PET Cup 14 oz + Lid + sedotan.'
       },
       {
-        id: 'B-KOPI-65',
-        nama: 'Kopi Susu (Creamy / Bold)',
-        ukuran: '6,5 oz',
-        kategori: 'Kopi Susu',
+        id: 'B-KOPI-65', nama: 'Kopi Susu (Creamy / Bold)', ukuran: '6,5 oz', kategori: 'Kopi Susu',
         kemasanNote: 'Tanpa sedotan',
-        bahan: [
-          { item: 'Base kopi siap racik', qty: '80 ml' },
-          { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
-        ],
+        bahan: [{ item: 'Base kopi siap racik', qty: '80 ml' }, { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }],
         subInfo: 'Standar <strong>B. Resep Menu Event (6,5 oz — tanpa sedotan)</strong>.',
         cara: 'Tuang 80 ml base kopi siap racik ke Paper Cup 6,5 oz (tanpa sedotan).'
       },
       {
-        id: 'B-CHATRAMUE-65',
-        nama: 'Chatramue (Thai Green Tea / Thai Tea)',
-        ukuran: '6,5 oz',
-        kategori: 'Chatramue',
+        id: 'B-CHATRAMUE-65', nama: 'Chatramue (Thai Green Tea / Thai Tea)', ukuran: '6,5 oz', kategori: 'Chatramue',
         kemasanNote: 'Tanpa sedotan • Wajib frother / plotter',
         bahan: [
-          { item: 'Thai Green Tea', qty: '2,32 gr' },
-          { item: 'Krimer Max', qty: '4,64 gr' },
-          { item: 'SKM Dairy Champ', qty: '13,93 gr' },
-          { item: 'Gula pasir', qty: '4,64 gr' },
-          { item: 'Susu Evaporasi Three Cows', qty: '4,64 ml' },
-          { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
+          { item: 'Thai Green Tea', qty: '2,32 gr' }, { item: 'Krimer Max', qty: '4,64 gr' },
+          { item: 'SKM Dairy Champ', qty: '13,93 gr' }, { item: 'Gula pasir', qty: '4,64 gr' },
+          { item: 'Susu Evaporasi Three Cows', qty: '4,64 ml' }, { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
         ],
         subInfo: '<strong>Wajib frother / plotter:</strong> Thai Tea &amp; Green Tea wajib di-frother / plotter saat peracikan.',
         cara: 'Racik 2,32 gr Thai Green Tea, 4,64 gr Krimer Max, 13,93 gr SKM Dairy Champ, 4,64 gr gula pasir, dan 4,64 ml Susu Evaporasi Three Cows ke Paper Cup 6,5 oz.'
       },
       {
-        id: 'B-COKELAT-65',
-        nama: 'Cokelat',
-        ukuran: '6,5 oz',
-        kategori: 'Cokelat',
+        id: 'B-COKELAT-65', nama: 'Cokelat', ukuran: '6,5 oz', kategori: 'Cokelat',
         kemasanNote: 'Tanpa sedotan',
         bahan: [
-          { item: 'Dilco Dark Chocolate', qty: '9,29 gr' },
-          { item: 'Air biasa (campuran cokelat)', qty: '18,57 ml' },
-          { item: 'Susu UHT Diamond', qty: '55,71 ml' },
-          { item: 'Krimer Max', qty: '2,32 gr' },
-          { item: 'Gula pasir', qty: '2,32 gr' },
-          { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
+          { item: 'Dilco Dark Chocolate', qty: '9,29 gr' }, { item: 'Air biasa (campuran cokelat)', qty: '18,57 ml' },
+          { item: 'Susu UHT Diamond', qty: '55,71 ml' }, { item: 'Krimer Max', qty: '2,32 gr' },
+          { item: 'Gula pasir', qty: '2,32 gr' }, { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
         ],
         subInfo: 'Standar <strong>B. Resep Menu Event (6,5 oz — tanpa sedotan)</strong>.',
         cara: 'Racik 9,29 gr Dilco Dark Chocolate, 18,57 ml air biasa, 55,71 ml Susu UHT Diamond, 2,32 gr Krimer Max, dan 2,32 gr gula pasir ke Paper Cup 6,5 oz.'
       },
       {
-        id: 'B-CHOCOMINT-65',
-        nama: 'Chocomint',
-        ukuran: '6,5 oz',
-        kategori: 'Chocomint',
+        id: 'B-CHOCOMINT-65', nama: 'Chocomint', ukuran: '6,5 oz', kategori: 'Chocomint',
         kemasanNote: 'Tanpa sedotan',
         bahan: [
-          { item: 'Dilco Dark Chocolate', qty: '6,96 gr' },
-          { item: 'Air biasa (campuran cokelat)', qty: '18,57 ml' },
-          { item: 'Sirup Peppermint Tofico', qty: '8,36 ml/gr' },
-          { item: 'Susu UHT Diamond', qty: '55,71 ml' },
-          { item: 'Krimer Max', qty: '2,32 gr' },
-          { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
+          { item: 'Dilco Dark Chocolate', qty: '6,96 gr' }, { item: 'Air biasa (campuran cokelat)', qty: '18,57 ml' },
+          { item: 'Sirup Peppermint Tofico', qty: '8,36 ml/gr' }, { item: 'Susu UHT Diamond', qty: '55,71 ml' },
+          { item: 'Krimer Max', qty: '2,32 gr' }, { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
         ],
         subInfo: 'Standar <strong>B. Resep Menu Event (6,5 oz — tanpa sedotan)</strong>.',
         cara: 'Racik 6,96 gr Dilco Dark Chocolate, 18,57 ml air biasa, 8,36 ml/gr Sirup Peppermint Tofico, 55,71 ml Susu UHT Diamond, dan 2,32 gr Krimer Max ke Paper Cup 6,5 oz.'
@@ -1230,11 +784,9 @@
       const c = String(cat || '').toLowerCase();
       return c === 'hampers' || c === 'hampers special';
     }
-
     function isSpecialHampersCategory(cat) {
       return String(cat || '').toLowerCase() === 'hampers special';
     }
-
     function mergeDefaultHampers(list) {
       const existingIds = new Set(list.map(m => String(m.id)));
       const merged = list.slice();
@@ -1251,7 +803,6 @@
       } catch (e) {}
       return DEFAULT_MENUS.slice();
     }
-
     function loadInitialOrders() {
       try {
         const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || '[]');
@@ -1259,11 +810,8 @@
       } catch (e) {}
       return [];
     }
-
     function loadInitialRecipes() {
-      try {
-        localStorage.setItem(STORAGE_KEY_RECIPES, JSON.stringify(DEFAULT_RECIPES));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY_RECIPES, JSON.stringify(DEFAULT_RECIPES)); } catch (e) {}
       return DEFAULT_RECIPES.slice();
     }
 
@@ -1291,17 +839,14 @@
 
     function normalizePaymentMethod(raw) {
       const v = String(raw || '').trim().toLowerCase();
-      if (v === 'cash' || v === 'tunai') return 'Cash';
-      return 'QRIS';
+      return (v === 'cash' || v === 'tunai') ? 'Cash' : 'QRIS';
     }
-
     function setPaymentMethod(method) {
       const clean = normalizePaymentMethod(method);
       document.getElementById('paymentMethodInput').value = clean;
       document.getElementById('btnPayQRIS').classList.toggle('active', clean === 'QRIS');
       document.getElementById('btnPayCash').classList.toggle('active', clean === 'Cash');
     }
-
     function toggleSpecialHampers() {
       showSpecialHampers = !showSpecialHampers;
       const btn = document.getElementById('btnToggleSpecial');
@@ -1309,7 +854,6 @@
       btn.textContent = showSpecialHampers ? 'Sembunyikan Special Case' : 'Tampilkan Special Case';
       document.getElementById('specialHampersBox').classList.toggle('hidden', !showSpecialHampers);
     }
-
     function setOrderPayFilter(filterVal) {
       orderPayFilter = filterVal;
       document.querySelectorAll('[data-payfilter]').forEach(btn => {
@@ -1327,34 +871,28 @@
       }
       return trimmed;
     }
-
     function getMenuPhotoSrc(menuItem) {
       const raw = menuItem && (menuItem.foto || menuItem.photo || menuItem.image || menuItem.gambar);
       const normalized = normalizeDriveImageUrl(raw);
       return normalized ? normalized : FALLBACK_MENU_PHOTO;
     }
-
     function triggerGalleryPicker() {
       const fileInput = document.getElementById('menuPhotoFile');
       if (!fileInput) return;
       fileInput.value = '';
       fileInput.click();
     }
-
     function toggleDriveGalleryPicker(forceState) {
       const box = document.getElementById('driveGalleryBox');
       const shouldShow = typeof forceState === 'boolean' ? forceState : box.classList.contains('hidden');
       box.classList.toggle('hidden', !shouldShow);
-      if (shouldShow && !cachedDrivePhotos.length) {
-        loadDriveFolderPhotos();
-      }
+      if (shouldShow && !cachedDrivePhotos.length) loadDriveFolderPhotos();
     }
-
     async function loadDriveFolderPhotos() {
       const grid = document.getElementById('drivePhotoGrid');
       const url = getGasUrl();
       if (!url) {
-        grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">URL Apps Script belum diatur di Rekap &amp; Drive.</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">URL Apps Script belum diatur.</div>';
         return;
       }
       grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">Memuat foto dari folder Drive...</div>';
@@ -1364,7 +902,7 @@
         if (data.ok && Array.isArray(data.photos)) {
           cachedDrivePhotos = data.photos;
           if (!cachedDrivePhotos.length) {
-            grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">Belum ada file gambar di folder Drive tersebut.</div>';
+            grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">Belum ada gambar di folder Drive.</div>';
             return;
           }
           grid.innerHTML = cachedDrivePhotos.map((p, idx) => `
@@ -1374,13 +912,12 @@
             </button>
           `).join('');
         } else {
-          grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--danger);">Gagal memuat folder Drive. Pastikan Apps Script sudah di-deploy ulang.</div>';
+          grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--danger);">Gagal memuat folder Drive.</div>';
         }
       } catch (e) {
         grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--danger);">Koneksi gagal saat memuat foto Drive.</div>';
       }
     }
-
     function selectDrivePhoto(idx) {
       const item = cachedDrivePhotos[idx];
       if (!item || !item.url) return;
@@ -1399,44 +936,29 @@
           reader.readAsDataURL(file);
         } else if (typeof URL !== 'undefined' && URL.createObjectURL) {
           resolve(URL.createObjectURL(file));
-        } else {
-          reject(new Error('No file reader available'));
-        }
+        } else reject(new Error('No file reader'));
       });
     }
-
     function loadImageElement(src) {
       return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
+        const img = new Image(); img.crossOrigin = 'anonymous';
         img.onerror = () => reject(new Error('Image decode error'));
         img.onload = () => resolve(img);
         img.src = src;
       });
     }
-
     async function compressImageFileToDataUrl(file, maxSize = 480, quality = 0.78) {
       const rawUrl = await readFileAsDataUrl(file);
       const img = await loadImageElement(rawUrl);
       let w = img.naturalWidth || img.width || maxSize;
       let h = img.naturalHeight || img.height || maxSize;
-      if (w > h && w > maxSize) {
-        h = Math.max(1, Math.round((h * maxSize) / w));
-        w = maxSize;
-      } else if (h >= w && h > maxSize) {
-        w = Math.max(1, Math.round((w * maxSize) / h));
-        h = maxSize;
-      }
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
+      if (w > h && w > maxSize) { h = Math.max(1, Math.round((h * maxSize) / w)); w = maxSize; }
+      else if (h >= w && h > maxSize) { w = Math.max(1, Math.round((w * maxSize) / h)); h = maxSize; }
+      const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
       return canvas.toDataURL('image/jpeg', quality);
     }
-
     function updatePhotoPreviewUI(src, infoText, fileNameText) {
       const normalizedSrc = normalizeDriveImageUrl(src);
       const finalSrc = normalizedSrc ? normalizedSrc : FALLBACK_MENU_PHOTO;
@@ -1444,51 +966,33 @@
       const previewImg = document.getElementById('menuPhotoPreview');
       previewImg.onerror = () => { previewImg.src = FALLBACK_MENU_PHOTO; };
       previewImg.src = finalSrc;
-      if (infoText) {
-        document.getElementById('menuPhotoInfo').textContent = infoText;
-      }
-      if (typeof fileNameText === 'string') {
-        document.getElementById('menuGalleryFileName').textContent = fileNameText;
-      }
+      if (infoText) document.getElementById('menuPhotoInfo').textContent = infoText;
+      if (typeof fileNameText === 'string') document.getElementById('menuGalleryFileName').textContent = fileNameText;
     }
-
     async function handleMenuPhotoFile(event) {
-      const inputEl = event && event.target;
-      const file = inputEl && inputEl.files && inputEl.files[0];
+      const file = event && event.target && event.target.files && event.target.files[0];
       if (!file) return;
       const infoEl = document.getElementById('menuPhotoInfo');
       document.getElementById('menuGalleryFileName').textContent = file.name || 'Foto dari gallery';
       infoEl.textContent = 'Memproses foto dari gallery...';
-
       try {
         const compressed = await compressImageFileToDataUrl(file, 480, 0.78);
         document.getElementById('menuPhotoUrl').value = '';
         const approxKb = Math.max(1, Math.round((compressed.length * 3) / 4 / 1024));
         updatePhotoPreviewUI(compressed, `Siap upload ke Google Drive (~${approxKb} KB). Klik Simpan Menu.`, file.name || 'Foto dari gallery');
       } catch (e) {
-        try {
-          const fallbackUrl = await readFileAsDataUrl(file);
-          if (typeof fallbackUrl === 'string' && fallbackUrl.startsWith('data:image/')) {
-            document.getElementById('menuPhotoUrl').value = '';
-            updatePhotoPreviewUI(fallbackUrl, 'Siap upload ke Google Drive. Klik Simpan Menu.', file.name || 'Foto dari gallery');
-            return;
-          }
-        } catch (_) {}
         infoEl.textContent = 'Foto tidak bisa dibaca browser (coba pilih dari Folder Drive atau tempel URL foto).';
       }
     }
-
     function handleMenuPhotoUrl(event) {
       const url = event.target.value.trim();
       if (url) {
         document.getElementById('menuPhotoFile').value = '';
-        const normalized = normalizeDriveImageUrl(url);
-        updatePhotoPreviewUI(normalized, 'Menggunakan link foto menu.', 'Link foto siap disimpan');
+        updatePhotoPreviewUI(normalizeDriveImageUrl(url), 'Menggunakan link foto menu.', 'Link foto siap disimpan');
       } else {
-        updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets agar muncul di iPad & iPhone.', 'Belum ada foto dipilih');
+        updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets.', 'Belum ada foto dipilih');
       }
     }
-
     function clearMenuPhoto() {
       document.getElementById('menuPhotoFile').value = '';
       document.getElementById('menuPhotoUrl').value = '';
@@ -1500,44 +1004,27 @@
       if (/^\d{4}-\d{2}-\d{2}$/.test(candidate)) return candidate;
       const dt = new Date(candidate || fallbackCreatedAt || Date.now());
       if (isNaN(dt.getTime())) return new Date().toISOString().slice(0, 10);
-      const y = dt.getFullYear();
-      const m = String(dt.getMonth() + 1).padStart(2, '0');
-      const d = String(dt.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
-
     function formatDDMMYY(cleanDate) {
-      const parts = String(cleanDate || '').split('-');
-      if (parts.length === 3) {
-        return `${parts[2]}${parts[1]}${parts[0].slice(-2)}`;
-      }
-      return '191226';
+      const p = String(cleanDate || '').split('-');
+      return p.length === 3 ? `${p[2]}${p[1]}${p[0].slice(-2)}` : '191226';
     }
-
     function formatCleanTime(createdAt) {
       const dt = new Date(createdAt || Date.now());
       if (isNaN(dt.getTime())) return '00.00';
       return dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
     }
-
-    function getMonthKey(order) {
-      const cleanDate = formatCleanDate(order.tanggal, order.created_at);
-      return cleanDate.slice(0, 7);
-    }
-
+    function getMonthKey(order) { return formatCleanDate(order.tanggal, order.created_at).slice(0, 7); }
     function getMonthlyCustomerNumber(order) {
-      if (order.no_urut_bulan) {
-        return String(order.no_urut_bulan).padStart(4, '0');
-      }
+      if (order.no_urut_bulan) return String(order.no_urut_bulan).padStart(4, '0');
       const targetMonth = getMonthKey(order);
       const targetTs = new Date(order.created_at || `${formatCleanDate(order.tanggal)}T00:00:00`).getTime();
       let count = 0;
       orders.forEach(o => {
         if (getMonthKey(o) !== targetMonth) return;
         const ts = new Date(o.created_at || `${formatCleanDate(o.tanggal)}T00:00:00`).getTime();
-        if (ts < targetTs || (ts === targetTs && String(o.order_id || '') <= String(order.order_id || ''))) {
-          count += 1;
-        }
+        if (ts < targetTs || (ts === targetTs && String(o.order_id || '') <= String(order.order_id || ''))) count += 1;
       });
       return String(Math.max(count, 1)).padStart(4, '0');
     }
@@ -1548,23 +1035,15 @@
         localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
         localStorage.setItem(STORAGE_KEY_RECIPES, JSON.stringify(recipes));
         return true;
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll('nav button').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tabName);
-      });
-      ['kasir', 'orders', 'menu', 'recipe', 'rekap'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
-      });
+      document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      ['kasir', 'orders', 'menu', 'recipe', 'rekap'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName));
       if (tabName === 'orders') renderOrders();
       if (tabName === 'menu') {
-        if (!document.getElementById('menuPhotoPreview').getAttribute('src')) {
-          updatePhotoPreviewUI(document.getElementById('menuFotoData').value, null, null);
-        }
+        if (!document.getElementById('menuPhotoPreview').getAttribute('src')) updatePhotoPreviewUI(document.getElementById('menuFotoData').value, null, null);
         renderMenuTable();
       }
       if (tabName === 'recipe') renderRecipeTab();
@@ -1605,10 +1084,7 @@
             const mapped = data.menus.map(remoteM => {
               const localM = menus.find(x => String(x.id) === String(remoteM.id));
               const chosenFoto = remoteM.foto || (localM && localM.foto) || '';
-              return {
-                ...remoteM,
-                foto: normalizeDriveImageUrl(chosenFoto)
-              };
+              return { ...remoteM, foto: normalizeDriveImageUrl(chosenFoto) };
             });
             menus = mergeDefaultHampers(mapped);
           }
@@ -1630,10 +1106,8 @@
       renderPos(); renderOrders(); renderMenuTable(); renderRecipeTab(); renderRekap();
     }
 
-    function setPosSearch(val) {
-      posSearchQuery = String(val || '').trim().toLowerCase();
-      renderPos();
-    }
+    function setPosSearch(val) { posSearchQuery = String(val || '').trim().toLowerCase(); renderPos(); }
+    function setCategory(c) { activeCategory = c; renderPos(); }
 
     function renderPos() {
       const regularMenus = menus.filter(m => !isHampersCategory(m.kategori));
@@ -1645,26 +1119,17 @@
         `<button class="chip ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
       ).join('');
 
-      const filterBySearch = (m) => {
-        if (!posSearchQuery) return true;
-        const hay = `${m.nama || ''} ${m.kategori || ''}`.toLowerCase();
-        return hay.includes(posSearchQuery);
-      };
+      const filterBySearch = (m) => !posSearchQuery || `${m.nama || ''} ${m.kategori || ''}`.toLowerCase().includes(posSearchQuery);
 
-      const filteredReg = regularMenus.filter(m => {
-        const matchCat = activeCategory === 'Semua' || (m.kategori || 'Umum') === activeCategory;
-        return matchCat && filterBySearch(m);
-      });
-
+      const filteredReg = regularMenus.filter(m => (activeCategory === 'Semua' || (m.kategori || 'Umum') === activeCategory) && filterBySearch(m));
       document.getElementById('menuGrid').innerHTML = filteredReg.length
         ? filteredReg.map(m => {
             const isHabis = String(m.status || '').toLowerCase() === 'habis';
-            const imgSrc = getMenuPhotoSrc(m);
             return `
               <button class="menu-item ${isHabis ? 'habis' : ''}" ${isHabis ? 'disabled' : ''} onclick="addToCart('${m.id}')">
                 <div>
                   <div class="menu-thumb-box">
-                    <img src="${imgSrc}" alt="${m.nama}" class="menu-thumb-img" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_MENU_PHOTO}';" />
+                    <img src="${getMenuPhotoSrc(m)}" alt="${m.nama}" class="menu-thumb-img" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_MENU_PHOTO}';" />
                   </div>
                   <div class="menu-name">${m.nama}</div>
                   <div class="menu-cat">${m.kategori || 'Menu'}</div>
@@ -1707,72 +1172,45 @@
       renderCart();
     }
 
-    function setCategory(c) {
-      activeCategory = c;
-      renderPos();
-    }
-
-    function setRecipeSearch(val) {
-      recipeSearchQuery = String(val || '').trim().toLowerCase();
-      renderRecipeTab();
-    }
-
-    function setRecipeSize(sz) {
-      activeRecipeSize = sz;
-      renderRecipeTab();
-    }
-
-    function setRecipeCategory(cat) {
-      activeRecipeCategory = cat;
-      renderRecipeTab();
-    }
+    function setRecipeSearch(val) { recipeSearchQuery = String(val || '').trim().toLowerCase(); renderRecipeTab(); }
+    function setRecipeSize(sz) { activeRecipeSize = sz; renderRecipeTab(); }
+    function setRecipeCategory(cat) { activeRecipeCategory = cat; renderRecipeTab(); }
 
     function renderRecipeTab() {
       const sizes = ['Semua', '14 oz', '6,5 oz'];
       document.getElementById('recipeSizeBar').innerHTML = sizes.map(sz =>
         `<button class="chip ${sz === activeRecipeSize ? 'active' : ''}" onclick="setRecipeSize('${sz.replace(/'/g, "\\'")}')">${sz}</button>`
       ).join('');
-
       const cats = ['Semua', ...new Set(recipes.map(r => r.kategori || 'Umum'))];
       document.getElementById('recipeCatBar').innerHTML = cats.map(cat =>
         `<button class="chip ${cat === activeRecipeCategory ? 'active' : ''}" onclick="setRecipeCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
       ).join('');
-
       const filtered = recipes.filter(r => {
-        const matchSize = activeRecipeSize === 'Semua' || r.ukuran === activeRecipeSize;
-        const matchCat = activeRecipeCategory === 'Semua' || (r.kategori || 'Umum') === activeRecipeCategory;
-        if (!matchSize || !matchCat) return false;
+        if ((activeRecipeSize !== 'Semua' && r.ukuran !== activeRecipeSize) || (activeRecipeCategory !== 'Semua' && (r.kategori || 'Umum') !== activeRecipeCategory)) return false;
         if (!recipeSearchQuery) return true;
         const bahanStr = (r.bahan || []).map(b => `${b.item} ${b.qty}`).join(' ');
-        const hay = `${r.nama} ${r.ukuran} ${r.kategori} ${r.kemasanNote || ''} ${bahanStr} ${r.subInfo || ''} ${r.cara || ''}`.toLowerCase();
-        return hay.includes(recipeSearchQuery);
+        return `${r.nama} ${r.ukuran} ${r.kategori} ${r.kemasanNote || ''} ${bahanStr} ${r.subInfo || ''} ${r.cara || ''}`.toLowerCase().includes(recipeSearchQuery);
       });
-
       document.getElementById('recipeGrid').innerHTML = filtered.length
-        ? filtered.map(r => {
-            const isEventCup = r.ukuran === '6,5 oz';
-            return `
-              <div class="recipe-card">
-                <div>
-                  <div class="recipe-top">
-                    <h3 class="recipe-title">${r.nama}</h3>
-                    <span class="size-pill ${isEventCup ? 'size-pill-event' : ''}">${r.ukuran}</span>
-                  </div>
-                  <div class="recipe-meta-row">
-                    <span class="recipe-cat">${r.kategori}</span>
-                    <span class="recipe-straw-note">${r.kemasanNote || ''}</span>
-                  </div>
-                  <ul class="recipe-specs">
-                    ${(r.bahan || []).map(b => `<li><span>${b.item}</span><span class="spec-qty">${b.qty}</span></li>`).join('')}
-                  </ul>
+        ? filtered.map(r => `
+            <div class="recipe-card">
+              <div>
+                <div class="recipe-top">
+                  <h3 class="recipe-title">${r.nama}</h3>
+                  <span class="size-pill ${r.ukuran === '6,5 oz' ? 'size-pill-event' : ''}">${r.ukuran}</span>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:6px;">
-                  ${r.subInfo ? `<div class="recipe-subbox">${r.subInfo}</div>` : ''}
-                  <div class="recipe-steps"><strong>Cara racik:</strong> ${r.cara || '-'}</div>
+                <div class="recipe-meta-row">
+                  <span class="recipe-cat">${r.kategori}</span>
+                  <span class="recipe-straw-note">${r.kemasanNote || ''}</span>
                 </div>
+                <ul class="recipe-specs">${(r.bahan || []).map(b => `<li><span>${b.item}</span><span class="spec-qty">${b.qty}</span></li>`).join('')}</ul>
               </div>
-            `;
-          }).join('')
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                ${r.subInfo ? `<div class="recipe-subbox">${r.subInfo}</div>` : ''}
+                <div class="recipe-steps"><strong>Cara racik:</strong> ${r.cara || '-'}</div>
+              </div>
+            </div>
+          `).join('')
         : '<div style="color:var(--muted);font-size:0.86rem;">Resep tidak ditemukan.</div>';
     }
 
@@ -1784,14 +1222,12 @@
       else cart.push({ id: item.id, nama: item.nama, harga: Number(item.harga), qty: 1, kategori: item.kategori || '' });
       renderCart();
     }
-
     function changeQty(idx, delta) {
       if (!cart[idx]) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       renderCart();
     }
-
     function renderCart() {
       const list = document.getElementById('cartList');
       if (!cart.length) {
@@ -1801,8 +1237,7 @@
       }
       let total = 0;
       list.innerHTML = cart.map((c, idx) => {
-        const sub = c.harga * c.qty;
-        total += sub;
+        const sub = c.harga * c.qty; total += sub;
         return `
           <div class="cart-row">
             <div>
@@ -1821,105 +1256,65 @@
     }
 
     async function submitOrder() {
-      if (!cart.length) {
-        alert('Pilih minimal 1 menu atau paket hampers terlebih dahulu.');
-        return;
-      }
+      if (!cart.length) { alert('Pilih minimal 1 menu atau paket hampers terlebih dahulu.'); return; }
       const now = new Date();
       const tanggal = formatCleanDate(now, now.toISOString());
       const monthKey = tanggal.slice(0, 7);
-      const currentMonthCount = orders.filter(o => getMonthKey(o) === monthKey).length;
-      const noUrutBulan = String(currentMonthCount + 1).padStart(4, '0');
+      const noUrutBulan = String(orders.filter(o => getMonthKey(o) === monthKey).length + 1).padStart(4, '0');
       const orderId = `DC-${monthKey.replace('-', '')}-${noUrutBulan}-${String(now.getTime()).slice(-3)}`;
-
-      const namaCustomer = document.getElementById('customerName').value.trim();
-      const metodeBayar = normalizePaymentMethod(document.getElementById('paymentMethodInput').value);
-      const tipe = document.getElementById('orderType').value;
-      const catatan = document.getElementById('orderNote').value.trim();
-      const total = cart.reduce((sum, item) => sum + item.harga * item.qty, 0);
-      const device = /iPad/i.test(navigator.userAgent) ? 'iPad' : (/iPhone/i.test(navigator.userAgent) ? 'iPhone' : 'Browser');
 
       const newOrder = {
         order_id: orderId,
         no_urut_bulan: noUrutBulan,
         tanggal,
-        nama_customer: namaCustomer,
-        metode_bayar: metodeBayar,
-        tipe_order: tipe,
-        catatan,
+        nama_customer: document.getElementById('customerName').value.trim(),
+        metode_bayar: normalizePaymentMethod(document.getElementById('paymentMethodInput').value),
+        tipe_order: document.getElementById('orderType').value,
+        catatan: document.getElementById('orderNote').value.trim(),
         items: cart.map(x => ({ id: x.id, nama: x.nama, harga: x.harga, qty: x.qty })),
-        total,
+        total: cart.reduce((sum, item) => sum + item.harga * item.qty, 0),
         status_order: 'Selesai',
-        perangkat: device,
+        perangkat: /iPad/i.test(navigator.userAgent) ? 'iPad' : (/iPhone/i.test(navigator.userAgent) ? 'iPhone' : 'Browser'),
         created_at: now.toISOString()
       };
 
       orders.unshift(newOrder);
       saveLocal();
       if (getGasUrl()) callGasPost({ action: 'createOrder', order: newOrder }).catch(() => {});
-
       cart = [];
       document.getElementById('customerName').value = '';
       document.getElementById('orderNote').value = '';
-      renderCart();
-      renderRekap();
-      openReceiptModal(newOrder);
+      renderCart(); renderRekap(); openReceiptModal(newOrder);
     }
 
     async function cancelOrder(idx) {
       const target = orders[idx];
       if (!target || isOrderCanceled(target)) return;
-      const labelCust = target.nama_customer ? ` (${target.nama_customer})` : '';
-      if (!confirm(`Batalkan No. ${getMonthlyCustomerNumber(target)}${labelCust} - ${fmtRp(target.total)}?`)) return;
-
+      if (!confirm(`Batalkan No. ${getMonthlyCustomerNumber(target)}${target.nama_customer ? ` (${target.nama_customer})` : ''} - ${fmtRp(target.total)}?`)) return;
       target.status_order = 'Dibatalkan';
-      saveLocal();
-      renderOrders();
-      renderRekap();
-
-      if (getGasUrl()) {
-        callGasPost({ action: 'updateOrderStatus', order_id: target.order_id, status_order: 'Dibatalkan' }).catch(() => {});
-      }
+      saveLocal(); renderOrders(); renderRekap();
+      if (getGasUrl()) callGasPost({ action: 'updateOrderStatus', order_id: target.order_id, status_order: 'Dibatalkan' }).catch(() => {});
     }
 
     function drawFastScanBarcode(ctx, cx, topY, width, height, seedStr) {
       let seed = 0;
-      for (let i = 0; i < seedStr.length; i++) {
-        seed = ((seed << 5) - seed + seedStr.charCodeAt(i)) | 0;
-      }
+      for (let i = 0; i < seedStr.length; i++) seed = ((seed << 5) - seed + seedStr.charCodeAt(i)) | 0;
       seed = (seed ^ 0x9e3779b9) >>> 0;
-      const nextRand = () => {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        return seed / 4294967296;
-      };
-
-      const startX = Math.round(cx - width / 2);
-      const endX = startX + width;
-      const yTop = Math.round(topY);
-      const hBar = Math.round(height);
-
+      const nextRand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      const startX = Math.round(cx - width / 2), endX = startX + width, yTop = Math.round(topY), hBar = Math.round(height);
       ctx.fillStyle = '#000000';
-      ctx.fillRect(startX, yTop, 2, hBar);
-      ctx.fillRect(startX + 4, yTop, 2, hBar);
-
+      ctx.fillRect(startX, yTop, 2, hBar); ctx.fillRect(startX + 4, yTop, 2, hBar);
       let x = startX + 10;
       while (x < endX - 10) {
-        const barW = nextRand() > 0.55 ? 4 : 2;
-        const gapW = nextRand() > 0.6 ? 4 : 2;
-        if (x + barW <= endX - 8) {
-          ctx.fillRect(x, yTop, barW, hBar);
-        }
+        const barW = nextRand() > 0.55 ? 4 : 2, gapW = nextRand() > 0.6 ? 4 : 2;
+        if (x + barW <= endX - 8) ctx.fillRect(x, yTop, barW, hBar);
         x += barW + gapW;
       }
-
-      ctx.fillRect(endX - 6, yTop, 2, hBar);
-      ctx.fillRect(endX - 2, yTop, 2, hBar);
+      ctx.fillRect(endX - 6, yTop, 2, hBar); ctx.fillRect(endX - 2, yTop, 2, hBar);
     }
 
     function buildFastCrispReceiptCanvas(order) {
-      const W = 384;
-      const H = 652;
-      const padX = 12;
+      const W = 384, H = 652, padX = 12;
       const items = (order.items || []).slice(0, 6);
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
@@ -1929,128 +1324,40 @@
       const custName = String(order.nama_customer || '').trim();
       const payLabel = normalizePaymentMethod(order.metode_bayar);
 
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
+      const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
       const ctx = canvas.getContext('2d', { alpha: false });
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#000000';
-      ctx.strokeStyle = '#000000';
-      ctx.lineJoin = 'round';
-      ctx.lineCap = 'round';
-      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#000000'; ctx.strokeStyle = '#000000';
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.textBaseline = 'top';
 
       let y = 76;
-      const logoW = 172;
-      const logoH = Math.round(logoW * (155 / 420));
-
-      const lx = Math.round((W - logoW) / 2);
-      const scaleLogo = logoW / 420;
-      ctx.save();
-      ctx.translate(lx, y);
-      ctx.scale(scaleLogo, scaleLogo);
-      ctx.fillStyle = '#000000';
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 4.2;
-
+      const logoW = 172, logoH = Math.round(logoW * (155 / 420));
+      const lx = Math.round((W - logoW) / 2), scaleLogo = logoW / 420;
+      ctx.save(); ctx.translate(lx, y); ctx.scale(scaleLogo, scaleLogo);
+      ctx.fillStyle = '#000000'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4.2;
       const drawRotText = (txt, x, yPos, size, deg) => {
-        ctx.save();
-        ctx.translate(Math.round(x), Math.round(yPos));
-        ctx.rotate((deg * Math.PI) / 180);
-        ctx.font = `700 ${size}px Georgia, "Times New Roman", serif`;
-        ctx.textBaseline = 'alphabetic';
-        ctx.fillText(txt, 0, 0);
-        ctx.restore();
+        ctx.save(); ctx.translate(Math.round(x), Math.round(yPos)); ctx.rotate((deg * Math.PI) / 180);
+        ctx.font = `700 ${size}px Georgia, "Times New Roman", serif`; ctx.textBaseline = 'alphabetic';
+        ctx.fillText(txt, 0, 0); ctx.restore();
       };
-
-      drawRotText('D', 26, 54, 46, -8);
-      drawRotText('e', 52, 122, 46, -5);
-      drawRotText('a', 82, 84, 48, -3);
-      drawRotText('r', 114, 132, 46, 4);
-
-      ctx.save();
-      ctx.translate(148, 36);
-      ctx.beginPath();
-      ctx.moveTo(12, 18);
-      ctx.bezierCurveTo(25, 5, 68, 2, 88, 18);
-      ctx.bezierCurveTo(102, 29, 103, 56, 89, 76);
-      ctx.bezierCurveTo(77, 92, 48, 96, 24, 87);
-      ctx.bezierCurveTo(12, 82, 6, 66, 7, 46);
-      ctx.bezierCurveTo(8, 31, 7, 23, 12, 18);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(96, 42);
-      ctx.bezierCurveTo(115, 40, 123, 54, 116, 69);
-      ctx.bezierCurveTo(110, 80, 96, 81, 88, 75);
-      ctx.lineTo(94, 65);
-      ctx.bezierCurveTo(100, 69, 107, 67, 109, 60);
-      ctx.bezierCurveTo(111, 53, 106, 49, 95, 50);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.save();
-      ctx.translate(52, 24);
-      ctx.rotate((-10 * Math.PI) / 180);
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 27, 10, 0, 0, Math.PI * 2);
-      ctx.fill();
+      drawRotText('D', 26, 54, 46, -8); drawRotText('e', 52, 122, 46, -5); drawRotText('a', 82, 84, 48, -3); drawRotText('r', 114, 132, 46, 4);
+      ctx.save(); ctx.translate(148, 36);
+      ctx.beginPath(); ctx.moveTo(12, 18); ctx.bezierCurveTo(25, 5, 68, 2, 88, 18); ctx.bezierCurveTo(102, 29, 103, 56, 89, 76); ctx.bezierCurveTo(77, 92, 48, 96, 24, 87); ctx.bezierCurveTo(12, 82, 6, 66, 7, 46); ctx.bezierCurveTo(8, 31, 7, 23, 12, 18); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(96, 42); ctx.bezierCurveTo(115, 40, 123, 54, 116, 69); ctx.bezierCurveTo(110, 80, 96, 81, 88, 75); ctx.lineTo(94, 65); ctx.bezierCurveTo(100, 69, 107, 67, 109, 60); ctx.bezierCurveTo(111, 53, 106, 49, 95, 50); ctx.closePath(); ctx.fill();
+      ctx.save(); ctx.translate(52, 24); ctx.rotate((-10 * Math.PI) / 180); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(0, 0, 27, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(53, 56); ctx.beginPath(); ctx.moveTo(0, -15); ctx.lineTo(0, 15); ctx.moveTo(-15, 0); ctx.lineTo(15, 0); ctx.moveTo(-11, -11); ctx.lineTo(11, 11); ctx.moveTo(-11, 11); ctx.lineTo(11, -11); ctx.stroke(); ctx.restore(); ctx.restore();
+      drawRotText('c', 278, 66, 46, 6); drawRotText('u', 292, 124, 46, 4); drawRotText('p', 334, 88, 48, 10);
       ctx.restore();
-
-      ctx.save();
-      ctx.translate(53, 56);
-      ctx.beginPath();
-      ctx.moveTo(0, -15); ctx.lineTo(0, 15);
-      ctx.moveTo(-15, 0); ctx.lineTo(15, 0);
-      ctx.moveTo(-11, -11); ctx.lineTo(11, 11);
-      ctx.moveTo(-11, 11); ctx.lineTo(11, -11);
-      ctx.stroke();
-      ctx.restore();
-      ctx.restore();
-
-      drawRotText('c', 278, 66, 46, 6);
-      drawRotText('u', 292, 124, 46, 4);
-      drawRotText('p', 334, 88, 48, 10);
-      ctx.restore();
-
       y = Math.round(y + logoH + 16);
 
       const FONT_STACK = 'Arial, Helvetica, sans-serif';
-
-      const drawCentered = (txt, fontStr, rowH) => {
-        ctx.font = fontStr;
-        ctx.textAlign = 'center';
-        ctx.fillText(txt, Math.round(W / 2), Math.round(y));
-        ctx.textAlign = 'left';
-        y = Math.round(y + rowH);
-      };
-
-      const drawDashedLine = () => {
-        y = Math.round(y + 10);
-        ctx.save();
-        ctx.setLineDash([6, 4]);
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(padX, y);
-        ctx.lineTo(W - padX, y);
-        ctx.stroke();
-        ctx.restore();
-        y = Math.round(y + 14);
-      };
+      const drawCentered = (txt, fontStr, rowH) => { ctx.font = fontStr; ctx.textAlign = 'center'; ctx.fillText(txt, Math.round(W / 2), Math.round(y)); ctx.textAlign = 'left'; y = Math.round(y + rowH); };
+      const drawDashedLine = () => { y = Math.round(y + 10); ctx.save(); ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(W - padX, y); ctx.stroke(); ctx.restore(); y = Math.round(y + 14); };
 
       drawCentered(`No: ${noBulan}`, `700 17px ${FONT_STACK}`, 29);
       drawCentered(`${tanggalBersih} ${jamBersih} | ${order.tipe_order || 'Regular'} | ${payLabel}`, `400 15px ${FONT_STACK}`, 27);
-      if (custName) {
-        drawCentered(`Customer: ${custName}`, `400 16px ${FONT_STACK}`, 29);
-      }
-      if (canceled) {
-        drawCentered('*** DIBATALKAN ***', `400 16px ${FONT_STACK}`, 29);
-      }
-
+      if (custName) drawCentered(`Customer: ${custName}`, `400 16px ${FONT_STACK}`, 29);
+      if (canceled) drawCentered('*** DIBATALKAN ***', `400 16px ${FONT_STACK}`, 29);
       drawDashedLine();
 
       const itemStep = items.length >= 5 ? 27 : 31;
@@ -2058,46 +1365,25 @@
       items.forEach(it => {
         const yRow = Math.round(y);
         const leftTxt = `${it.qty}x ${it.nama}`;
-        const clipped = leftTxt.length > 28 ? leftTxt.slice(0, 27) + '…' : leftTxt;
-        const rightTxt = fmtRp(it.harga * it.qty);
-        ctx.textAlign = 'left';
-        ctx.fillText(clipped, padX, yRow);
-        ctx.textAlign = 'right';
-        ctx.fillText(rightTxt, W - padX, yRow);
-        ctx.textAlign = 'left';
-        y = Math.round(y + itemStep);
+        ctx.textAlign = 'left'; ctx.fillText(leftTxt.length > 28 ? leftTxt.slice(0, 27) + '…' : leftTxt, padX, yRow);
+        ctx.textAlign = 'right'; ctx.fillText(fmtRp(it.harga * it.qty), W - padX, yRow);
+        ctx.textAlign = 'left'; y = Math.round(y + itemStep);
       });
-
-      if (order.catatan) {
-        ctx.font = `400 14px ${FONT_STACK}`;
-        ctx.fillText(`Catatan: ${order.catatan}`, padX, Math.round(y));
-        y = Math.round(y + 28);
-      }
-
+      if (order.catatan) { ctx.font = `400 14px ${FONT_STACK}`; ctx.fillText(`Catatan: ${order.catatan}`, padX, Math.round(y)); y = Math.round(y + 28); }
       drawDashedLine();
 
       ctx.font = `700 20px ${FONT_STACK}`;
-      const yTotal = Math.round(y);
-      ctx.textAlign = 'left';
-      ctx.fillText('TOTAL', padX, yTotal);
-      ctx.textAlign = 'right';
-      ctx.fillText(fmtRp(order.total), W - padX, yTotal);
-      ctx.textAlign = 'left';
-      y = Math.round(y + 32);
-
+      ctx.textAlign = 'left'; ctx.fillText('TOTAL', padX, Math.round(y));
+      ctx.textAlign = 'right'; ctx.fillText(fmtRp(order.total), W - padX, Math.round(y));
+      ctx.textAlign = 'left'; y = Math.round(y + 32);
       drawDashedLine();
 
       y = Math.round(y + 8);
       drawCentered('Thank you for being part of us ♥︎', `400 15px ${FONT_STACK}`, 30);
-
       y = Math.round(y + 24);
-      const barW = 210;
-      const barH = 38;
-      drawFastScanBarcode(ctx, W / 2, y, barW, barH, `${order.order_id || noBulan}-${tanggalAngka}`);
-      y = Math.round(y + barH + 12);
-
+      drawFastScanBarcode(ctx, W / 2, y, 210, 38, `${order.order_id || noBulan}-${tanggalAngka}`);
+      y = Math.round(y + 50);
       drawCentered(tanggalAngka, `400 15px ${FONT_STACK}`, 24);
-
       return canvas;
     }
 
@@ -2106,119 +1392,66 @@
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
       lastReceiptFileName = `dearcup-${tanggalBersih}-no-${noBulan}-58mm.png`;
       lastReceiptBlob = null;
-
       const imgContainer = document.getElementById('receiptImageContainer');
       imgContainer.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);">Menyiapkan gambar struk...</div>';
       document.getElementById('receiptModal').classList.remove('hidden');
-
       setTimeout(() => {
         try {
           const canvas = buildFastCrispReceiptCanvas(order);
-          const dataUrl = canvas.toDataURL('image/png');
-          imgContainer.innerHTML = `<img src="${dataUrl}" alt="Struk Dear Cup 58mm" class="struk-hd-img" />`;
+          imgContainer.innerHTML = `<img src="${canvas.toDataURL('image/png')}" alt="Struk Dear Cup 58mm" class="struk-hd-img" />`;
           canvas.toBlob(blob => { lastReceiptBlob = blob; }, 'image/png');
-        } catch (e) {
-          imgContainer.innerHTML = '<div style="text-align:center;padding:18px;color:var(--danger);">Gagal membuat gambar struk.</div>';
-        }
+        } catch (e) { imgContainer.innerHTML = '<div style="text-align:center;padding:18px;color:var(--danger);">Gagal membuat gambar struk.</div>'; }
       }, 20);
     }
-
-    function closeReceiptModal() {
-      document.getElementById('receiptModal').classList.add('hidden');
-    }
-
+    function closeReceiptModal() { document.getElementById('receiptModal').classList.add('hidden'); }
     async function shareOrDownloadReceiptImage() {
-      if (!lastReceiptBlob) {
-        alert('Gambar struk sedang disiapkan. Coba tekan & tahan gambar struk lalu pilih Share.');
-        return;
-      }
-
+      if (!lastReceiptBlob) { alert('Gambar struk sedang disiapkan.'); return; }
       const file = new File([lastReceiptBlob], lastReceiptFileName, { type: 'image/png' });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: 'Struk Dear Cup 58mm' });
-          return;
-        } catch (e) {}
+        try { await navigator.share({ files: [file], title: 'Struk Dear Cup 58mm' }); return; } catch (e) {}
       }
-
       const url = URL.createObjectURL(lastReceiptBlob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = lastReceiptFileName;
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = lastReceiptFileName; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
     function renderOrders() {
       const tbody = document.getElementById('ordersTableBody');
-      const indexed = orders
-        .map((o, idx) => ({ order: o, idx }))
-        .filter(({ order }) => {
-          if (orderPayFilter === 'Semua') return true;
-          return normalizePaymentMethod(order.metode_bayar) === orderPayFilter;
-        });
-
-      if (!indexed.length) {
-        tbody.innerHTML = '<tr><td colspan="8">Belum ada transaksi.</td></tr>';
-        return;
-      }
+      const indexed = orders.map((o, idx) => ({ order: o, idx })).filter(({ order }) => orderPayFilter === 'Semua' || normalizePaymentMethod(order.metode_bayar) === orderPayFilter);
+      if (!indexed.length) { tbody.innerHTML = '<tr><td colspan="8">Belum ada transaksi.</td></tr>'; return; }
       tbody.innerHTML = indexed.map(({ order: o, idx: i }) => {
         const canceled = isOrderCanceled(o);
-        const noBulan = getMonthlyCustomerNumber(o);
-        const tanggalBersih = formatCleanDate(o.tanggal, o.created_at);
-        const custLabel = o.nama_customer || '-';
         const payLabel = normalizePaymentMethod(o.metode_bayar);
-        const payPillClass = payLabel === 'Cash' ? 'pay-pill-cash' : 'pay-pill-qris';
-        const ringkas = (o.items || []).map(x => `${x.qty}x ${x.nama}`).join(', ');
         const strikeClass = canceled ? 'order-canceled-text' : '';
         return `
           <tr>
-            <td class="col-nowrap"><strong class="${strikeClass}">#${noBulan}</strong></td>
-            <td class="col-nowrap ${strikeClass}">${tanggalBersih}</td>
-            <td class="${strikeClass}"><strong>${custLabel}</strong></td>
-            <td class="${strikeClass}">${ringkas}</td>
-            <td class="col-nowrap"><span class="pay-pill ${payPillClass} ${strikeClass}">${payLabel}</span></td>
+            <td class="col-nowrap"><strong class="${strikeClass}">#${getMonthlyCustomerNumber(o)}</strong></td>
+            <td class="col-nowrap ${strikeClass}">${formatCleanDate(o.tanggal, o.created_at)}</td>
+            <td class="${strikeClass}"><strong>${o.nama_customer || '-'}</strong></td>
+            <td class="${strikeClass}">${(o.items || []).map(x => `${x.qty}x ${x.nama}`).join(', ')}</td>
+            <td class="col-nowrap"><span class="pay-pill ${payLabel === 'Cash' ? 'pay-pill-cash' : 'pay-pill-qris'} ${strikeClass}">${payLabel}</span></td>
             <td class="col-nowrap"><strong class="${strikeClass}">${fmtRp(o.total)}</strong></td>
-            <td class="col-nowrap">
-              <span class="status-pill ${canceled ? 'status-cancel' : 'status-ok'}">
-                ${canceled ? 'Dibatalkan' : (o.status_order || 'Selesai')}
-              </span>
-            </td>
-            <td class="col-nowrap">
-              <div class="action-cell">
-                <button class="btn-secondary" onclick="openReceiptModal(orders[${i}])">Struk</button>
-                ${canceled ? '' : `<button class="btn-danger" onclick="cancelOrder(${i})">Cancel</button>`}
-              </div>
-            </td>
+            <td class="col-nowrap"><span class="status-pill ${canceled ? 'status-cancel' : 'status-ok'}">${canceled ? 'Dibatalkan' : (o.status_order || 'Selesai')}</span></td>
+            <td class="col-nowrap"><div class="action-cell"><button class="btn-secondary" onclick="openReceiptModal(orders[${i}])">Struk</button>${canceled ? '' : `<button class="btn-danger" onclick="cancelOrder(${i})">Cancel</button>`}</div></td>
           </tr>
         `;
       }).join('');
     }
 
     function renderMenuTable() {
-      document.getElementById('menuTableBody').innerHTML = menus.map(m => {
-        const imgSrc = getMenuPhotoSrc(m);
-        return `
-          <tr>
-            <td class="col-nowrap"><img src="${imgSrc}" alt="${m.nama}" class="table-thumb" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_MENU_PHOTO}';" /></td>
-            <td><strong>${m.nama}</strong></td>
-            <td>${m.kategori}</td>
-            <td class="col-nowrap">${fmtRp(m.harga)}</td>
-            <td class="col-nowrap">${m.status}</td>
-            <td class="col-nowrap">
-              <div class="action-cell">
-                <button class="btn-secondary" onclick="editMenu('${m.id}')">Edit</button>
-                <button class="btn-danger" onclick="deleteMenu('${m.id}')">Hapus</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
+      document.getElementById('menuTableBody').innerHTML = menus.map(m => `
+        <tr>
+          <td class="col-nowrap"><img src="${getMenuPhotoSrc(m)}" alt="${m.nama}" class="table-thumb" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_MENU_PHOTO}';" /></td>
+          <td><strong>${m.nama}</strong></td>
+          <td>${m.kategori}</td>
+          <td class="col-nowrap">${fmtRp(m.harga)}</td>
+          <td class="col-nowrap">${m.status}</td>
+          <td class="col-nowrap"><div class="action-cell"><button class="btn-secondary" onclick="editMenu('${m.id}')">Edit</button><button class="btn-danger" onclick="deleteMenu('${m.id}')">Hapus</button></div></td>
+        </tr>
+      `).join('');
     }
-
     function editMenu(id) {
-      const m = menus.find(x => String(x.id) === String(id));
-      if (!m) return;
+      const m = menus.find(x => String(x.id) === String(id)); if (!m) return;
       document.getElementById('menuId').value = m.id;
       document.getElementById('menuName').value = m.nama;
       document.getElementById('menuPrice').value = m.harga;
@@ -2227,13 +1460,8 @@
       document.getElementById('menuPhotoFile').value = '';
       const fotoVal = normalizeDriveImageUrl(m.foto || '');
       document.getElementById('menuPhotoUrl').value = /^https?:\/\//i.test(fotoVal) ? fotoVal : '';
-      updatePhotoPreviewUI(
-        fotoVal,
-        fotoVal ? 'Foto menu tersimpan.' : 'Pakai ilustrasi default.',
-        fotoVal ? (/^https?:\/\//i.test(fotoVal) ? 'Link foto Google Drive / Web' : 'Foto tersimpan') : 'Belum ada foto dipilih'
-      );
+      updatePhotoPreviewUI(fotoVal, fotoVal ? 'Foto menu tersimpan.' : 'Pakai ilustrasi default.', fotoVal ? 'Foto tersimpan' : 'Belum ada foto dipilih');
     }
-
     function resetMenuForm() {
       document.getElementById('menuId').value = '';
       document.getElementById('menuName').value = '';
@@ -2242,82 +1470,34 @@
       document.getElementById('menuStatus').value = 'tersedia';
       document.getElementById('menuPhotoFile').value = '';
       document.getElementById('menuPhotoUrl').value = '';
-      updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets agar muncul di iPad & iPhone.', 'Belum ada foto dipilih');
+      updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets.', 'Belum ada foto dipilih');
     }
-
     async function saveMenu(e) {
       e.preventDefault();
       const saveBtn = document.getElementById('btnSaveMenu');
-      const badge = document.getElementById('syncStatus');
-      const infoEl = document.getElementById('menuPhotoInfo');
       const existingId = document.getElementById('menuId').value;
-      const nextNum = menus.length + 1;
-      const id = existingId || ('M' + String(nextNum).padStart(2, '0') + '-' + String(Date.now()).slice(-3));
-      const fotoData = document.getElementById('menuFotoData').value.trim();
-      const fotoUrl = normalizeDriveImageUrl(document.getElementById('menuPhotoUrl').value.trim());
-      let finalFoto = fotoData || fotoUrl || '';
-
-      if (saveBtn) {
-        saveBtn.disabled = true;
-        saveBtn.textContent = 'Menyimpan...';
-      }
-
+      const id = existingId || ('M' + String(menus.length + 1).padStart(2, '0') + '-' + String(Date.now()).slice(-3));
+      let finalFoto = document.getElementById('menuFotoData').value.trim() || normalizeDriveImageUrl(document.getElementById('menuPhotoUrl').value.trim()) || '';
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Menyimpan...'; }
       if (finalFoto.startsWith('data:image/') && getGasUrl()) {
-        if (badge) badge.textContent = 'Uploading Photo...';
-        if (infoEl) infoEl.textContent = 'Mengunggah foto ke folder Google Drive...';
         try {
-          const upRes = await callGasPost({
-            action: 'uploadMenuPhoto',
-            menuId: id,
-            dataUrl: finalFoto
-          });
-          if (upRes && upRes.ok && upRes.url) {
-            finalFoto = upRes.url;
-            cachedDrivePhotos = [];
-          }
-        } catch (uploadErr) {}
+          const upRes = await callGasPost({ action: 'uploadMenuPhoto', menuId: id, dataUrl: finalFoto });
+          if (upRes && upRes.ok && upRes.url) { finalFoto = upRes.url; cachedDrivePhotos = []; }
+        } catch (err) {}
       }
-
       const menuObj = {
-        id,
-        nama: document.getElementById('menuName').value.trim(),
+        id, nama: document.getElementById('menuName').value.trim(),
         harga: Number(document.getElementById('menuPrice').value) || 0,
         kategori: document.getElementById('menuCategory').value.trim() || 'Umum',
-        status: document.getElementById('menuStatus').value,
-        foto: finalFoto
+        status: document.getElementById('menuStatus').value, foto: finalFoto
       };
       const idx = menus.findIndex(x => String(x.id) === String(id));
-      if (idx >= 0) menus[idx] = menuObj;
-      else menus.push(menuObj);
-
+      if (idx >= 0) menus[idx] = menuObj; else menus.push(menuObj);
       saveLocal();
-
-      if (getGasUrl()) {
-        const prevText = badge ? badge.textContent : 'Drive Connected';
-        if (badge) badge.textContent = 'Saving Menu...';
-        try {
-          const res = await callGasPost({ action: 'upsertMenu', menu: menuObj });
-          if (res && res.ok && res.menu && res.menu.foto) {
-            const localIdx = menus.findIndex(x => String(x.id) === String(id));
-            if (localIdx >= 0) menus[localIdx].foto = res.menu.foto;
-            saveLocal();
-          }
-          if (badge) badge.textContent = (res && res.ok) ? 'Drive Connected' : 'Sync Error';
-        } catch (err) {
-          if (badge) badge.textContent = prevText;
-        }
-      }
-
-      if (saveBtn) {
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'Simpan Menu';
-      }
-
-      resetMenuForm();
-      renderPos();
-      renderMenuTable();
+      if (getGasUrl()) { callGasPost({ action: 'upsertMenu', menu: menuObj }).catch(() => {}); }
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Simpan Menu'; }
+      resetMenuForm(); renderPos(); renderMenuTable();
     }
-
     async function deleteMenu(id) {
       if (!confirm('Hapus menu ini?')) return;
       menus = menus.filter(x => String(x.id) !== String(id));
@@ -2329,23 +1509,19 @@
       const now = new Date();
       const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
       const currentYM = formatCleanDate(now, now.toISOString()).slice(0, 7);
-
       let weeklyTotal = 0, monthlyTotal = 0, qrisMonthly = 0, cashMonthly = 0, monthlyCount = 0;
       const itemStats = {};
-
       orders.forEach(o => {
         const cleanDate = formatCleanDate(o.tanggal, o.created_at);
         if (cleanDate.startsWith(currentYM)) monthlyCount += 1;
         if (isOrderCanceled(o)) return;
-
         const dt = new Date(o.created_at || `${cleanDate}T00:00:00`);
         const total = Number(o.total) || 0;
         const pay = normalizePaymentMethod(o.metode_bayar);
         if (!isNaN(dt.getTime()) && dt >= sevenDaysAgo) weeklyTotal += total;
         if (cleanDate.startsWith(currentYM)) {
           monthlyTotal += total;
-          if (pay === 'Cash') cashMonthly += total;
-          else qrisMonthly += total;
+          if (pay === 'Cash') cashMonthly += total; else qrisMonthly += total;
           (o.items || []).forEach(it => {
             if (!itemStats[it.nama]) itemStats[it.nama] = { nama: it.nama, qty: 0, omzet: 0 };
             itemStats[it.nama].qty += Number(it.qty) || 0;
@@ -2353,13 +1529,11 @@
           });
         }
       });
-
       document.getElementById('kpiWeekly').textContent = fmtRp(weeklyTotal);
       document.getElementById('kpiMonthly').textContent = fmtRp(monthlyTotal);
       document.getElementById('kpiQrisMonthly').textContent = fmtRp(qrisMonthly);
       document.getElementById('kpiCashMonthly').textContent = fmtRp(cashMonthly);
       document.getElementById('kpiCountMonthly').textContent = String(monthlyCount);
-
       const topList = Object.values(itemStats).sort((a, b) => b.qty - a.qty);
       document.getElementById('topMenuBody').innerHTML = topList.length
         ? topList.map(x => `<tr><td>${x.nama}</td><td class="col-nowrap">${x.qty}</td><td class="col-nowrap">${fmtRp(x.omzet)}</td></tr>`).join('')
@@ -2379,68 +1553,40 @@
       if (hasHampers) return 'Hampers';
       return 'Cup';
     }
-
     function exportMonthlyCSV() {
       const currentYM = formatCleanDate(new Date(), new Date().toISOString()).slice(0, 7);
       const rows = [['no_bulan', 'order_id', 'tanggal', 'customer', 'metode_bayar', 'tipe_order', 'tipe_item', 'status_order', 'catatan', 'qty_total', 'items', 'total']];
-      orders
-        .filter(o => formatCleanDate(o.tanggal, o.created_at).startsWith(currentYM))
-        .forEach(o => {
-          const itemsArr = o.items || [];
-          const qtyTotal = itemsArr.reduce((s, x) => s + (Number(x.qty) || 0), 0);
-          const itemsStr = itemsArr.map(x => `${x.qty}x ${x.nama}`).join(' | ');
-          rows.push([
-            getMonthlyCustomerNumber(o),
-            o.order_id,
-            formatCleanDate(o.tanggal, o.created_at),
-            o.nama_customer || '',
-            normalizePaymentMethod(o.metode_bayar),
-            o.tipe_order || '',
-            detectOrderItemType(o),
-            o.status_order || 'Selesai',
-            o.catatan || '',
-            qtyTotal,
-            itemsStr,
-            o.total
-          ]);
-        });
+      orders.filter(o => formatCleanDate(o.tanggal, o.created_at).startsWith(currentYM)).forEach(o => {
+        const itemsArr = o.items || [];
+        rows.push([
+          getMonthlyCustomerNumber(o), o.order_id, formatCleanDate(o.tanggal, o.created_at),
+          o.nama_customer || '', normalizePaymentMethod(o.metode_bayar), o.tipe_order || '',
+          detectOrderItemType(o), o.status_order || 'Selesai', o.catatan || '',
+          itemsArr.reduce((s, x) => s + (Number(x.qty) || 0), 0),
+          itemsArr.map(x => `${x.qty}x ${x.nama}`).join(' | '), o.total
+        ]);
+      });
       const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `rekap-dearcup-${currentYM}.csv`;
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = `rekap-dearcup-${currentYM}.csv`; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
     async function purgeOldOrders() {
-      if (!confirm('Yakin hapus transaksi lebih lama dari 6 bulan? Pastikan rekap sudah diunduh.')) return;
-      const cutoff = new Date();
-      cutoff.setMonth(cutoff.getMonth() - 6);
-
-      orders = orders.filter(o => {
-        const cleanDate = formatCleanDate(o.tanggal, o.created_at);
-        const dt = new Date(o.created_at || `${cleanDate}T00:00:00`);
-        return isNaN(dt.getTime()) || dt >= cutoff;
-      });
+      if (!confirm('Yakin hapus transaksi lebih lama dari 6 bulan?')) return;
+      const cutoff = new Date(); cutoff.setMonth(cutoff.getMonth() - 6);
+      orders = orders.filter(o => { const dt = new Date(o.created_at || `${formatCleanDate(o.tanggal, o.created_at)}T00:00:00`); return isNaN(dt.getTime()) || dt >= cutoff; });
       saveLocal(); renderOrders(); renderRekap();
-
       if (getGasUrl()) {
-        try {
-          const res = await callGasPost({ action: 'purgeOldOrders', months: 6 });
-          alert('Selesai membersihkan data lama di Google Drive. Terhapus: ' + (res.deletedCount || 0) + ' baris.');
-        } catch (e) {
-          alert('Data lokal dibersihkan; cek koneksi Apps Script.');
-        }
-      } else {
-        alert('Transaksi > 6 bulan di perangkat ini sudah dibersihkan.');
+        try { const res = await callGasPost({ action: 'purgeOldOrders', months: 6 }); alert('Selesai. Terhapus: ' + (res.deletedCount || 0) + ' baris.'); }
+        catch (e) { alert('Data lokal dibersihkan; cek koneksi Apps Script.'); }
       }
     }
 
     document.getElementById('headerBrandLogo').src = BRAND_LOGO_DATA_URL;
     document.getElementById('gasUrlInput').value = getGasUrl();
-    updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets agar muncul di iPad & iPhone.', 'Belum ada foto dipilih');
+    updatePhotoPreviewUI('', 'Foto otomatis tersimpan ke Google Drive & Sheets.', 'Belum ada foto dipilih');
     refreshAll();
   </script>
 </body>

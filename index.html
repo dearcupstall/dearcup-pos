@@ -1313,9 +1313,28 @@
       ctx.fillRect(endX - 6, yTop, 2, hBar); ctx.fillRect(endX - 2, yTop, 2, hBar);
     }
 
+    function wrapReceiptText(ctx, text, maxWidth) {
+      const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return [''];
+      const lines = [];
+      let line = words[0];
+      for (let i = 1; i < words.length; i++) {
+        const candidate = `${line} ${words[i]}`;
+        if (ctx.measureText(candidate).width <= maxWidth) {
+          line = candidate;
+        } else {
+          lines.push(line);
+          line = words[i];
+        }
+      }
+      lines.push(line);
+      return lines;
+    }
+
     function buildFastCrispReceiptCanvas(order) {
-      const W = 384, H = 652, padX = 12;
-      const items = (order.items || []).slice(0, 6);
+      const W = 384, padX = 12;
+      const FONT_STACK = 'Arial, Helvetica, sans-serif';
+      const items = Array.isArray(order.items) ? order.items : [];
       const noBulan = getMonthlyCustomerNumber(order);
       const tanggalBersih = formatCleanDate(order.tanggal, order.created_at);
       const tanggalAngka = formatDDMMYY(tanggalBersih);
@@ -1324,6 +1343,43 @@
       const custName = String(order.nama_customer || '').trim();
       const payLabel = normalizePaymentMethod(order.metode_bayar);
 
+      // Ukur tinggi baris wrap dulu sebelum membuat canvas akhir
+      const measureCtx = document.createElement('canvas').getContext('2d');
+      measureCtx.font = `400 15px ${FONT_STACK}`;
+      const priceColW = 92;
+      const itemMaxW = W - padX * 2 - priceColW - 8;
+      const lineStep = 21;
+      const itemGap = items.length >= 5 ? 7 : 9;
+
+      const wrappedItems = items.map(it => {
+        const leftTxt = `${it.qty}x ${it.nama}`;
+        return {
+          lines: wrapReceiptText(measureCtx, leftTxt, itemMaxW),
+          priceTxt: fmtRp(it.harga * it.qty)
+        };
+      });
+
+      measureCtx.font = `400 14px ${FONT_STACK}`;
+      const noteLines = order.catatan
+        ? wrapReceiptText(measureCtx, `Catatan: ${order.catatan}`, W - padX * 2)
+        : [];
+
+      const logoW = 172, logoH = Math.round(logoW * (155 / 420));
+      let calcY = 76 + logoH + 16;
+      calcY += 29; // No: XXXX
+      calcY += 27; // tanggal jam | tipe | bayar
+      if (custName) calcY += 29;
+      if (canceled) calcY += 29;
+      calcY += 24; // dashed line
+      wrappedItems.forEach(row => { calcY += row.lines.length * lineStep + itemGap; });
+      if (noteLines.length) calcY += noteLines.length * 20 + 10;
+      calcY += 24; // dashed line
+      calcY += 32; // TOTAL
+      calcY += 24; // dashed line
+      calcY += 8 + 30 + 24 + 50 + 24 + 28; // thank you + barcode + date + bottom space
+
+      const H = Math.max(620, Math.round(calcY));
+
       const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
       const ctx = canvas.getContext('2d', { alpha: false });
       ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
@@ -1331,7 +1387,6 @@
       ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.textBaseline = 'top';
 
       let y = 76;
-      const logoW = 172, logoH = Math.round(logoW * (155 / 420));
       const lx = Math.round((W - logoW) / 2), scaleLogo = logoW / 420;
       ctx.save(); ctx.translate(lx, y); ctx.scale(scaleLogo, scaleLogo);
       ctx.fillStyle = '#000000'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4.2;
@@ -1350,7 +1405,6 @@
       ctx.restore();
       y = Math.round(y + logoH + 16);
 
-      const FONT_STACK = 'Arial, Helvetica, sans-serif';
       const drawCentered = (txt, fontStr, rowH) => { ctx.font = fontStr; ctx.textAlign = 'center'; ctx.fillText(txt, Math.round(W / 2), Math.round(y)); ctx.textAlign = 'left'; y = Math.round(y + rowH); };
       const drawDashedLine = () => { y = Math.round(y + 10); ctx.save(); ctx.setLineDash([6, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(W - padX, y); ctx.stroke(); ctx.restore(); y = Math.round(y + 14); };
 
@@ -1360,16 +1414,26 @@
       if (canceled) drawCentered('*** DIBATALKAN ***', `400 16px ${FONT_STACK}`, 29);
       drawDashedLine();
 
-      const itemStep = items.length >= 5 ? 27 : 31;
       ctx.font = `400 15px ${FONT_STACK}`;
-      items.forEach(it => {
+      wrappedItems.forEach(row => {
         const yRow = Math.round(y);
-        const leftTxt = `${it.qty}x ${it.nama}`;
-        ctx.textAlign = 'left'; ctx.fillText(leftTxt.length > 28 ? leftTxt.slice(0, 27) + '…' : leftTxt, padX, yRow);
-        ctx.textAlign = 'right'; ctx.fillText(fmtRp(it.harga * it.qty), W - padX, yRow);
-        ctx.textAlign = 'left'; y = Math.round(y + itemStep);
+        ctx.textAlign = 'left';
+        row.lines.forEach((lineTxt, lineIdx) => {
+          ctx.fillText(lineTxt, padX, yRow + lineIdx * lineStep);
+        });
+        ctx.textAlign = 'right';
+        ctx.fillText(row.priceTxt, W - padX, yRow);
+        ctx.textAlign = 'left';
+        y = Math.round(y + row.lines.length * lineStep + itemGap);
       });
-      if (order.catatan) { ctx.font = `400 14px ${FONT_STACK}`; ctx.fillText(`Catatan: ${order.catatan}`, padX, Math.round(y)); y = Math.round(y + 28); }
+
+      if (noteLines.length) {
+        ctx.font = `400 14px ${FONT_STACK}`;
+        noteLines.forEach((lineTxt, lineIdx) => {
+          ctx.fillText(lineTxt, padX, Math.round(y + lineIdx * 20));
+        });
+        y = Math.round(y + noteLines.length * 20 + 10);
+      }
       drawDashedLine();
 
       ctx.font = `700 20px ${FONT_STACK}`;

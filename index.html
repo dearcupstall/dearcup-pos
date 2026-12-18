@@ -310,7 +310,7 @@
       padding: 10px 12px;
       margin-bottom: 12px;
       font-size: 0.82rem;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .recipe-grid {
       display: grid;
@@ -474,14 +474,8 @@
       font-size: 0.88rem;
       cursor: pointer;
     }
-    #btnPayQRIS.active {
-      background: var(--blue);
-      color: #fff;
-    }
-    #btnPayCash.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    #btnPayQRIS.active { background: var(--blue); color: #fff; }
+    #btnPayCash.active { background: var(--accent); color: #fff; }
     .pay-pill {
       display: inline-block;
       padding: 3px 9px;
@@ -518,10 +512,7 @@
       box-shadow: 0 2px 0 var(--border);
     }
     .btn-primary:active { transform: translateY(1px); }
-    .btn-coral {
-      background: var(--coral);
-      color: #fff;
-    }
+    .btn-coral { background: var(--coral); color: #fff; }
     .btn-secondary {
       padding: 8px 12px;
       border-radius: 10px;
@@ -560,12 +551,7 @@
     th, td { padding: 8px 8px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: middle; }
     th { color: var(--muted); font-size: 0.76rem; white-space: nowrap; }
     td.col-nowrap { white-space: nowrap; }
-    .action-cell {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-    }
+    .action-cell { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .kpi { border: 1.5px solid var(--border); border-radius: 14px; padding: 10px; background: #fffaf4; }
     .kpi-label { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
@@ -622,7 +608,7 @@
     <button data-tab="orders" onclick="switchTab('orders')">Tracking Order</button>
     <button data-tab="menu" onclick="switchTab('menu')">Kelola Menu</button>
     <button data-tab="recipe" onclick="switchTab('recipe')">Recipe</button>
-    <button data-tab="rekap" onclick="switchTab('rekap')">Rekap & Drive</button>
+    <button data-tab="rekap" onclick="switchTab('rekap')">Rekap &amp; Drive</button>
   </nav>
 
   <main>
@@ -801,13 +787,14 @@
       </div>
 
       <div class="recipe-banner">
+        <strong>Wajib Frother / Plotter:</strong> Thai Tea &amp; Green Tea wajib di-frother / plotter saat meracik.<br />
         <strong>Panduan Sugar &amp; Mint:</strong>
         Cokelat: No sugar = <em>tidak bisa (bubuk sudah manis)</em> • Less sugar = <em>0 gr</em> • Normal sugar = <em>5 gr</em> •
         Mint Chocomint: <em>30 ml susu + 18 ml sirup + 2 tetes biru, lalu 90 ml sisanya (total 120 ml)</em>.
       </div>
 
       <div class="search-row">
-        <input id="recipeSearchInput" type="search" placeholder="Cari bahan atau takaran (contoh: 150, ml, 2,32 gr, Krimer Max, SKM Dairy Champ, Tofico)..." oninput="setRecipeSearch(this.value)" />
+        <input id="recipeSearchInput" type="search" placeholder="Cari bahan atau takaran (contoh: 130 ml, SKM, frother, Krimer, Tofico)..." oninput="setRecipeSearch(this.value)" />
       </div>
 
       <div class="cat-bar" id="recipeSizeBar"></div>
@@ -894,7 +881,7 @@
     const STORAGE_KEY_GAS = 'dearcup_gas_url_v1';
     const STORAGE_KEY_MENUS = 'dearcup_menus_v1';
     const STORAGE_KEY_ORDERS = 'dearcup_orders_v1';
-    const STORAGE_KEY_RECIPES = 'dearcup_recipes_tiap_menu_v2';
+    const STORAGE_KEY_RECIPES = 'dearcup_recipes_tiap_menu_v5';
 
     function buildDearCupBrandLogoDataUrl() {
       const c = document.createElement('canvas');
@@ -1035,18 +1022,20 @@
         nama: 'Chatramue (Thai Tea / Green Tea)',
         ukuran: '14 oz',
         kategori: 'Chatramue',
-        kemasanNote: 'Dengan sedotan',
+        kemasanNote: 'Dengan sedotan • Wajib frother / plotter',
         bahan: [
-          { item: 'Thai Green Tea', qty: '5 gr' },
-          { item: 'Krimer Max', qty: '10 gr' },
-          { item: 'SKM Dairy Champ', qty: '30 gr' },
+          { item: 'Teh (Thai Tea / Green Tea)', qty: '130 ml' },
+          { item: 'Air putih (larutkan gula, creamer, SKM)', qty: '20 ml' },
+          { item: 'SKM', qty: '30 ml' },
           { item: 'Gula pasir', qty: '10 gr' },
-          { item: 'Susu Evaporasi Three Cows', qty: '10 ml' },
+          { item: 'Susu evaporasi', qty: '10 ml' },
+          { item: 'Creamer', qty: '10 gr' },
+          { item: 'Es batu', qty: '80 gr' },
           { item: 'PET Cup 14 oz + Lid', qty: '1 pcs' },
           { item: 'Sedotan 14 oz', qty: '1 pcs' }
         ],
-        subInfo: 'Standar <strong>A. Resep Menu Reguler (14 oz)</strong>.',
-        cara: 'Racik 5 gr Thai Green Tea, 10 gr Krimer Max, 30 gr SKM Dairy Champ, 10 gr gula pasir, dan 10 ml Susu Evaporasi Three Cows ke PET Cup 14 oz + Lid + sedotan.'
+        subInfo: '<strong>Wajib frother / plotter:</strong> Thai Tea &amp; Green Tea wajib di-frother / plotter saat peracikan.',
+        cara: 'Larutkan gula, creamer, dan SKM dengan 20 ml air putih (wajib di-frother / plotter), campurkan 130 ml teh + 10 ml susu evaporasi ke PET Cup 14 oz + Lid, tambahkan 80 gr es batu, lengkapi dengan sedotan.'
       },
       {
         id: 'A-COKELAT-14',
@@ -1102,7 +1091,7 @@
         nama: 'Chatramue (Thai Tea / Green Tea)',
         ukuran: '6,5 oz',
         kategori: 'Chatramue',
-        kemasanNote: 'Tanpa sedotan',
+        kemasanNote: 'Tanpa sedotan • Wajib frother / plotter',
         bahan: [
           { item: 'Thai Green Tea', qty: '2,32 gr' },
           { item: 'Krimer Max', qty: '4,64 gr' },
@@ -1111,7 +1100,7 @@
           { item: 'Susu Evaporasi Three Cows', qty: '4,64 ml' },
           { item: 'Paper Cup 6,5 oz', qty: '1 pcs' }
         ],
-        subInfo: 'Standar <strong>B. Resep Menu Event (6,5 oz — tanpa sedotan)</strong>.',
+        subInfo: '<strong>Wajib frother / plotter:</strong> Thai Tea &amp; Green Tea wajib di-frother / plotter saat peracikan.',
         cara: 'Racik 2,32 gr Thai Green Tea, 4,64 gr Krimer Max, 13,93 gr SKM Dairy Champ, 4,64 gr gula pasir, dan 4,64 ml Susu Evaporasi Three Cows ke Paper Cup 6,5 oz.'
       },
       {
@@ -1251,7 +1240,7 @@
       const grid = document.getElementById('drivePhotoGrid');
       const url = getGasUrl();
       if (!url) {
-        grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">URL Apps Script belum diatur di Rekap & Drive.</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">URL Apps Script belum diatur di Rekap &amp; Drive.</div>';
         return;
       }
       grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.78rem;color:var(--muted);">Memuat foto dari folder Drive...</div>';
@@ -1408,7 +1397,7 @@
       if (parts.length === 3) {
         return `${parts[2]}${parts[1]}${parts[0].slice(-2)}`;
       }
-      return '161226';
+      return '181226';
     }
 
     function formatCleanTime(createdAt) {
